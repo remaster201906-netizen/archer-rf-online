@@ -1,11 +1,11 @@
 {
   "tests": [
     {
-      "name": "GET /api/health 200 + service=aog-online",
+      "name": "GET /api/health 200 + service=arc-rift-online",
       "ok": true,
       "detail": {
         "status": 200,
-        "service": "aog-online"
+        "service": "arc-rift-online"
       }
     },
     {
@@ -21,7 +21,7 @@
       "ok": true,
       "detail": {
         "status": 200,
-        "bytes": 564728
+        "bytes": 588368
       }
     },
     {
@@ -29,7 +29,7 @@
       "ok": true,
       "detail": {
         "status": 200,
-        "bytes": 20595
+        "bytes": 25391
       }
     },
     {
@@ -48,9 +48,9 @@
       }
     },
     {
-      "name": "A create → 6자리 방 코드 발급 (AOG-###)",
+      "name": "A create → 6자리 방 코드 발급 (ARC-###)",
       "ok": true,
-      "detail": "AOG-461"
+      "detail": "ARC-451"
     },
     {
       "name": "B hello_ok · 신규 등록 LP=1100",
@@ -64,7 +64,7 @@
       "ok": true,
       "detail": {
         "uid": "test-guest-b",
-        "nick": "게스트코라",
+        "nick": "게스트녹투르나",
         "race": "demon",
         "bow": "apprentice",
         "talicSum": 3,
@@ -133,7 +133,7 @@
       "name": "호스트 start → 게스트 릴레이 (startAt/cdDur)",
       "ok": true,
       "detail": {
-        "startAt": 1798092522597,
+        "startAt": 1798095901112,
         "from": "host"
       }
     },
@@ -151,7 +151,7 @@
             }
           ],
           "from": "guest",
-          "_recvAt": 1798092521847
+          "_recvAt": 1798095900362
         },
         "a2": {
           "type": "input",
@@ -164,24 +164,24 @@
             }
           ],
           "from": "guest",
-          "_recvAt": 1798092521848
+          "_recvAt": 1798095900363
         },
         "a3": {
           "type": "input",
           "dir": 0,
           "seq": 3,
           "from": "guest",
-          "_recvAt": 1798092521848
+          "_recvAt": 1798095900363
         }
       }
     },
     {
-      "name": "state 25Hz 릴레이 (40/40 수신) · 평균 지연 0.48ms · 평균 501B",
+      "name": "state 25Hz 릴레이 (40/40 수신) · 평균 지연 0.5ms · 평균 501B",
       "ok": true,
       "detail": {
         "received": 40,
         "sent": 40,
-        "avgLatencyMs": 0.48,
+        "avgLatencyMs": 0.5,
         "avgBytes": 501,
         "rttNote": "same-process loopback"
       }
@@ -261,7 +261,7 @@
       "name": "JSON 파일 영속 저장 확인 (leaderboard.json)",
       "ok": true,
       "detail": {
-        "file": "/tmp/aog-srv-test-UeJ0Ff/leaderboard.json"
+        "file": "/tmp/aog-srv-test-XLZWT2/leaderboard.json"
       }
     },
     {
@@ -283,14 +283,14 @@
         "type": "queue",
         "in": true,
         "pos": 1,
-        "_recvAt": 1798092523667
+        "_recvAt": 1798095902150
       }
     },
     {
       "name": "D quick → FIFO 매칭 성사 (C=host, D=guest, 같은 방 코드)",
       "ok": true,
       "detail": {
-        "room": "AOG-643",
+        "room": "ARC-838",
         "cRole": "host",
         "dRole": "guest"
       }
@@ -309,6 +309,45 @@
       "detail": {
         "from": "host"
       }
+    },
+    {
+      "name": "봇 승리 → +10 LP 서버 반영 (기본)",
+      "ok": true,
+      "detail": {
+        "delta": 10,
+        "before": 1500,
+        "after": 1510
+      }
+    },
+    {
+      "name": "봇 승리(강한 상대) → +12 LP 상한 보정",
+      "ok": true,
+      "detail": {
+        "delta": 12,
+        "after": 1522
+      }
+    },
+    {
+      "name": "봇 패배 → -5 LP",
+      "ok": true,
+      "detail": {
+        "delta": -5,
+        "after": 1517
+      }
+    },
+    {
+      "name": "봇 패배 → 0 LP 하한 (3 → 0, 실제 변동 -3)",
+      "ok": true,
+      "detail": {
+        "before": 3,
+        "after": 0,
+        "actualDelta": -3
+      }
+    },
+    {
+      "name": "health.stats.botReports 누적",
+      "ok": true,
+      "detail": 4
     }
   ],
   "ok": true,
@@ -319,7 +358,7 @@
       "players": 7
     },
     "roomCodeMatch": {
-      "code": "AOG-461",
+      "code": "ARC-451",
       "peerJoined": true,
       "readyRelay": true,
       "startRelay": true
@@ -331,7 +370,7 @@
     "stateRelay": {
       "sent": 40,
       "received": 40,
-      "avgLatencyMs": 0.48,
+      "avgLatencyMs": 0.5,
       "avgBytes": 501,
       "throttleDropped": 119
     },
@@ -340,25 +379,32 @@
       "guestLp": 1088,
       "hostDelta": 12,
       "zeroSum": true,
-      "file": "/tmp/aog-srv-test-UeJ0Ff/leaderboard.json"
+      "file": "/tmp/aog-srv-test-XLZWT2/leaderboard.json"
     },
     "quickMatch": {
       "matched": true,
-      "room": "AOG-643",
+      "room": "ARC-838",
       "cRole": "host",
       "dRole": "guest"
     },
     "peerLeft": "guest_left",
+    "botLp": {
+      "win": 10,
+      "winStrong": 12,
+      "lose": -5,
+      "floor": -3
+    },
     "stats": {
-      "startedAt": 1798092521785,
-      "connections": 6,
+      "startedAt": 1798095900316,
+      "connections": 8,
       "roomsCreated": 2,
       "matches": 3,
       "relayed": 48,
       "relayedBytes": 19656,
       "stateMsgs": 42,
       "stateDropped": 119,
-      "reports": 1
+      "reports": 1,
+      "botReports": 4
     }
   }
 }

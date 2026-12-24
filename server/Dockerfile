@@ -1,4 +1,4 @@
-# 아처 오브 갓 × RF 온라인 서버 — Fly.io / Railway / Cloud Run / Docker 공용
+# 아크 리프트 (Arc Rift) 온라인 서버 — Fly.io / Railway / Cloud Run / Docker 공용
 FROM node:20-alpine
 
 WORKDIR /app

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""아처 오브 갓 × RF — 실시간 온라인 1:1 (WebSocket 서버 모드) 2탭 E2E 검증.
+"""아크 리프트 (Arc Rift) — 실시간 온라인 1:1 (WebSocket 서버 모드) 2탭 E2E 검증.
 - Node 서버(server/server.js)를 로컬 기동(정적 웹까지 같은 포트에서 서빙 → 같은 출처 자동 WS 감지)
 - 브라우저 컨텍스트 2개(호스트 / 게스트, 각각 별도 localStorage)로
   방 만들기 → 초대 링크(?room=) 자동 입장 → READY → 3→2→1→FIGHT! 동시 시작 →
@@ -119,14 +119,14 @@ def main():
 
             # ── 2) 방 만들기 → 6자리 코드 ──
             host.click('[data-act="onlineCreate"]')
-            code_el, _ = wait_js(host, "(() => { const e = document.querySelector('.online-code'); return e && /^AOG-\\d{3}$/.test(e.textContent.trim()) ? e.textContent.trim() : ''; })()", 12000, desc='room code')
+            code_el, _ = wait_js(host, "(() => { const e = document.querySelector('.online-code'); return e && /^ARC-\\d{3}$/.test(e.textContent.trim()) ? e.textContent.trim() : ''; })()", 12000, desc='room code')
             code = code_el
             inv_link = host.evaluate("document.querySelector('[data-online-link]').textContent")
             inf_h = info(host)
             step('방 만들기 → 6자리 방 코드 발급 ' + code, bool(code) and ('room=' + code) in inv_link and inf_h['role'] == 'host',
                  {'code': code, 'inviteLink': inv_link, 'transport': inf_h['transport'], 'status': inf_h['status']})
 
-            # ── 3) 게스트: 초대 링크(?room=AOG-###)로 자동 입장 ──
+            # ── 3) 게스트: 초대 링크(?room=ARC-###)로 자동 입장 ──
             guest.goto(inv_link)
             wait_js(guest, "window.__aog && window.__aog.online.info().phase === 'room' ? true : false", 12000, desc='guest in room')
             wait_js(host, "window.__aog.online.info().phase === 'room' && window.__aog.online.info().peer ? true : false", 12000, desc='host sees peer')

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""아처 오브 갓 × RF — 실시간 온라인 1:1 (WebRTC P2P 모드) 2탭 E2E 검증.
+"""아크 리프트 (Arc Rift) — 실시간 온라인 1:1 (WebRTC P2P 모드) 2탭 E2E 검증.
 - Node 서버 없이 '정적 호스팅'만 사용(정적 http.server + /api/* 스텁 200) → 클라이언트는 P2P 모드로 동작
 - PeerJS 공용 시그널링(CDN) + 내장 WebRTC DataChannel 직결:
   호스트 '방 만들기'(6자리 코드) → 게스트가 코드 직접 입력해 입장 → READY → 3→2→1→FIGHT! →
@@ -126,7 +126,7 @@ def main():
             t0 = time.time()
             host.click('[data-act="onlineCreate"]')
             try:
-                code_el = wait_js(host, "(() => { const e = document.querySelector('.online-code'); return e && /^AOG-\\d{3}$/.test(e.textContent.trim()) ? e.textContent.trim() : ''; })()", 30000, desc='p2p room code')
+                code_el = wait_js(host, "(() => { const e = document.querySelector('.online-code'); return e && /^ARC-\\d{3}$/.test(e.textContent.trim()) ? e.textContent.trim() : ''; })()", 30000, desc='p2p room code')
             except AssertionError as e:
                 inf = info(host)
                 step('P2P 방 만들기 (PeerJS 공개 시그널링 + WebRTC 대기)', False, {'error': str(e), 'netStatus': inf['status'], 'netError': inf['error']})

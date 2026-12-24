@@ -1,8 +1,8 @@
 'use strict';
 /* =====================================================================
-   아처 오브 갓 × RF — 실시간 온라인 1:1 WebSocket 서버
+   아크 리프트 (Arc Rift) — 실시간 온라인 1:1 WebSocket 서버
    · Node 20+ / Express + ws
-   · 6자리 방 코드(AOG-742) 매칭 · 랜덤 퀵매치 FIFO 큐
+   · 6자리 방 코드(ARC-742) 매칭 · 랜덤 퀵매치 FIFO 큐
    · 릴레이(state/input/start/ready/result/clock…) — state 는 초당 30Hz 상한 스로틀
    · 하트비트 ping/pong · 이탈 감지(상대에게 peerLeft → 클라이언트 몰수승 처리)
    · 서버 권한 랭킹(ELO·LP·티어·전적) — JSON 파일 영속 + GET /api/leaderboard
@@ -38,9 +38,9 @@ const TIERS = [
 const DEFAULT_DECK = ['fireball', 'double', 'jumpshot', 'shield', 'haste'];
 
 const SEED_PLAYERS = [
-  { id: 'seed-1', nick: '천공의 벨라토', race: 'angel', bow: 'radiant', talicSum: 20, deck: ['fireball', 'double', 'jumpshot', 'haste', 'shield'], lp: 2085, wins: 142, losses: 61, pvpWins: 60, pvpLosses: 24, seed: true },
-  { id: 'seed-2', nick: '검붉은 코라', race: 'demon', bow: 'artemis', talicSum: 18, deck: ['freeze', 'lightning', 'horizontal', 'shield', 'haste'], lp: 1860, wins: 118, losses: 74, pvpWins: 44, pvpLosses: 28, seed: true },
-  { id: 'seed-3', nick: '강철의 아크레시아', race: 'armor', bow: 'radiant', talicSum: 15, deck: ['turret', 'double', 'stonewall', 'spears', 'shield'], lp: 1655, wins: 96, losses: 70, pvpWins: 30, pvpLosses: 30, seed: true },
+  { id: 'seed-1', nick: '천공의 솔라리스', race: 'angel', bow: 'radiant', talicSum: 20, deck: ['fireball', 'double', 'jumpshot', 'haste', 'shield'], lp: 2085, wins: 142, losses: 61, pvpWins: 60, pvpLosses: 24, seed: true },
+  { id: 'seed-2', nick: '검붉은 녹투르나', race: 'demon', bow: 'artemis', talicSum: 18, deck: ['freeze', 'lightning', 'horizontal', 'shield', 'haste'], lp: 1860, wins: 118, losses: 74, pvpWins: 44, pvpLosses: 28, seed: true },
+  { id: 'seed-3', nick: '강철의 아이언코어', race: 'armor', bow: 'radiant', talicSum: 15, deck: ['turret', 'double', 'stonewall', 'spears', 'shield'], lp: 1655, wins: 96, losses: 70, pvpWins: 30, pvpLosses: 30, seed: true },
   { id: 'seed-4', nick: '달빛 궁수 루나', race: 'angel', bow: 'twin', talicSum: 11, deck: ['fireball', 'lightning', 'jumpshot', 'freeze', 'haste'], lp: 1480, wins: 71, losses: 52, pvpWins: 18, pvpLosses: 31, seed: true }
 ];
 
@@ -76,6 +76,14 @@ function eloDelta(myLp, oppLp) {
   const me = clamp(Number(myLp) || 1000, 0, 4000), op = clamp(Number(oppLp) || 1000, 0, 4000);
   const Ea = 1 / (1 + Math.pow(10, (op - me) / 400));
   return clamp(Math.round(32 * (1 - Ea)), 10, 35);
+}
+/* v11: AI 봇 연습 매치 LP — 승리 +8~+12(기본 +10, 상대가 강할수록 가산) / 패배 -5 (최소 0 LP 하한) */
+function botWinDelta(myLp, botLp) {
+  const diff = (Number(botLp) || 1000) - (Number(myLp) || 1000);
+  return clamp(10 + Math.round(diff / 120), 8, 12);
+}
+function botLoseDelta(myLp) {
+  return -Math.min(5, Math.max(0, Math.floor(Number(myLp) || 0)));
 }
 
 /* ---------- 영속 JSON 리더보드 ---------- */
@@ -162,7 +170,7 @@ app.use(express.json({ limit: '16kb' }));
 
 const stats = {
   startedAt: Date.now(), connections: 0, roomsCreated: 0, matches: 0,
-  relayed: 0, relayedBytes: 0, stateMsgs: 0, stateDropped: 0, reports: 0
+  relayed: 0, relayedBytes: 0, stateMsgs: 0, stateDropped: 0, reports: 0, botReports: 0
 };
 let connSeq = 0;
 const clients = new Set();
@@ -177,7 +185,7 @@ function onlineIds() {
 
 app.get('/api/health', (req, res) => {
   res.json({
-    ok: true, service: 'aog-online', version: VERSION, serverTime: Date.now(),
+    ok: true, service: 'arc-rift-online', version: VERSION, serverTime: Date.now(),
     rooms: rooms.size, queued: queue.length, online: clients.size,
     uptimeSec: Math.floor((Date.now() - stats.startedAt) / 1000),
     stats: Object.assign({}, stats)
@@ -223,9 +231,9 @@ function send(conn, obj) {
   try { conn.ws.send(JSON.stringify(obj)); return true; } catch (e) { return false; }
 }
 function normCode(raw) {
-  const s = String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^AOG/, '');
+  const s = String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^(?:ARC|AOG)/, '');
   const m = s.match(/\d{3,4}/);
-  return m ? ('AOG-' + m[0].slice(-3)) : '';
+  return m ? ('ARC-' + m[0].slice(-3)) : '';
 }
 function peerInfo(conn) {
   const pl = conn.uid ? db.players[conn.uid] : null;
@@ -253,7 +261,7 @@ function handleHello(conn, msg) {
 function makeRoom(host) {
   let code = '';
   for (let i = 0; i < 300; i++) {
-    code = 'AOG-' + (100 + Math.floor(Math.random() * 900));
+    code = 'ARC-' + (100 + Math.floor(Math.random() * 900));
     if (!rooms.has(code)) break;
   }
   const room = { code, host, guest: null, createdAt: Date.now(), state: 'waiting', reported: false, stateMsgs: 0 };
@@ -392,6 +400,26 @@ function handleReport(conn, msg) {
   send(room.guest, payload);
 }
 
+/* v11: AI 봇 연습 매치 결과 — 서버 랭킹(LP)에 반영하고 갱신된 플레이어를 돌려준다 */
+function handleBotResult(conn, msg) {
+  if (!ensureHello(conn, msg)) return;
+  const pl = conn.uid ? db.players[conn.uid] : null;
+  if (!pl) { send(conn, { type: 'error', code: 'not_registered' }); return; }
+  const before = pl.lp | 0;
+  const win = !!msg.win;
+  const delta = win ? botWinDelta(before, msg.botLp) : botLoseDelta(before);
+  pl.lp = clamp(before + delta, 0, 4000);
+  if (win) { pl.wins = (pl.wins | 0) + 1; pl.botWins = (pl.botWins | 0) + 1; }
+  else { pl.losses = (pl.losses | 0) + 1; pl.botLosses = (pl.botLosses | 0) + 1; }
+  pl.lastSeen = Date.now();
+  stats.botReports++;
+  saveDbSoon();
+  send(conn, {
+    type: 'botRankUpdate', delta, before, actualDelta: (pl.lp | 0) - before, win,
+    me: publicPlayer(pl, rankOf(pl.id), true), serverTime: Date.now()
+  });
+}
+
 wss.on('connection', (ws) => {
   const conn = { id: ++connSeq, ws, uid: '', nick: '', profile: null, room: null, role: null, alive: true, lastStateAt: 0, joinedAt: Date.now() };
   clients.add(conn); stats.connections++;
@@ -412,6 +440,7 @@ wss.on('connection', (ws) => {
       case 'cancel': handleCancel(conn); return;
       case 'leave': handleLeave(conn, true); return;
       case 'report': handleReport(conn, msg); return;
+      case 'botResult': handleBotResult(conn, msg); return;
       case 'list': send(conn, { type: 'rooms', rooms: [...rooms.values()].map(r => ({ room: r.code, state: r.state, host: r.host ? r.host.nick : null, guest: r.guest ? r.guest.nick : null })) }); return;
       default: relayToPeer(conn, msg); return;
     }
@@ -440,7 +469,7 @@ if (gc.unref) gc.unref();
 
 if (require.main === module) {
   server.listen(PORT, () => {
-    console.log(`[aog-online] listening on :${PORT} — ws://<host>:${PORT}/ws · GET /api/leaderboard · health /api/health · data=${LB_PATH}`);
+    console.log(`[arc-rift] listening on :${PORT} — ws://<host>:${PORT}/ws · GET /api/leaderboard · health /api/health · data=${LB_PATH}`);
   });
 }
 

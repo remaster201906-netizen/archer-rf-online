@@ -1,4 +1,4 @@
-# 아처 오브 갓 × RF — 전용 WebSocket 서버 (`server/`)
+# 아크 리프트 (Arc Rift) — 전용 WebSocket 서버 (`server/`)
 
 Node **20+** · Express 4 + ws 8. 방 코드 매칭 · 랜덤 퀵매치 FIFO 큐 · 20~30Hz 릴레이 · 하트비트 · 이탈 처리 · **서버 권한 LP(ELO) 랭킹(JSON 영속)**.
 
@@ -61,7 +61,7 @@ docker run -d -p 8080:8080 -v aogdata:/data -e PORT=8080 aog-online
 
 | 메서드 | 경로 | 설명 |
 |---|---|---|
-| GET | `/api/health` | `{ok:true, service:'aog-online', rooms, queued, online, stats}` — 클라이언트 자동 감지·헬스체크 |
+| GET | `/api/health` | `{ok:true, service:'arc-rift-online', rooms, queued, online, stats}` — 클라이언트 자동 감지·헬스체크 |
 | GET | `/api/leaderboard` | `{season, total, online, players:[{id,nick,race,bow,deck,lp,wins,losses,pvpWins,pvpLosses,skin,tier,rank,online}], updatedAt}` |
 | GET | `/api/players/:id` | 단일 플레이어 |
 | POST | `/api/profile` | 프로필 등록/갱신 (`X-User: <uid>` 또는 body `id`) → `{me}` |
@@ -72,7 +72,7 @@ docker run -d -p 8080:8080 -v aogdata:/data -e PORT=8080 aog-online
 **클라이언트 → 서버 제어**
 - `{type:'hello', uid, nick, profile}` → `hello_ok{player}` (프로필 등록/동기화, LP 는 서버 유지)
 - `{type:'ping', t, te}` → `pong{t, te, ht}` (RTT)
-- `{type:'create', uid, nick, profile}` → `room{room:'AOG-742', role:'host'}`
+- `{type:'create', uid, nick, profile}` → `room{room:'ARC-742', role:'host'}`
 - `{type:'join', room, uid, nick, profile}` → `room{room, role:'guest', peer:{호스트 프로필}}`, 호스트에 `peerJoined{peer}` (없는 방 `error code:'no_room'`, 같은 uid 는 슬롯 재부착)
 - `{type:'quick', uid, nick, profile}` → 큐 대기 `queue{in:true, pos}` / 2명이면 양쪽에 `matched{room, role, peer}` (FIFO)
 - `{type:'cancel'}` → `queue{in:false}` · `{type:'leave'}` → 상대에게 `peerLeft`

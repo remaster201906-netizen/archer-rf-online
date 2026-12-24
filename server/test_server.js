@@ -2,7 +2,7 @@
 /* =====================================================================
    server/server.js 자동 검증 (Node 20, 로컬 기동)
    1) GET /api/health · GET /api/leaderboard 200 OK
-   2) WebSocket 클라이언트 2개: hello → create(AOG-xxx) → join → peerJoined/room
+   2) WebSocket 클라이언트 2개: hello → create(ARC-xxx) → join → peerJoined/room
    3) ready 릴레이 · start(호스트→게스트) 릴레이
    4) input(게스트→호스트) 릴레이 · state(호스트→게스트) 25Hz 릴레이 + 30Hz 상한 스로틀
    5) report → rankUpdate(ELO LP 변동, 제로섬) · GET /api/leaderboard 반영 확인
@@ -74,7 +74,7 @@ const profile = (nick, race, lp, deck, skin) => ({ nick, race, bow: 'apprentice'
 
   /* 1) HTTP API */
   const health = await httpGetJson(port, '/api/health');
-  check('GET /api/health 200 + service=aog-online', health.status === 200 && health.json && health.json.service === 'aog-online' && health.json.ok === true, { status: health.status, service: health.json && health.json.service });
+  check('GET /api/health 200 + service=arc-rift-online', health.status === 200 && health.json && health.json.service === 'arc-rift-online' && health.json.ok === true, { status: health.status, service: health.json && health.json.service });
   const lb0 = await httpGetJson(port, '/api/leaderboard');
   check('GET /api/leaderboard 200 (초기 시드)', lb0.status === 200 && lb0.json && Array.isArray(lb0.json.players) && lb0.json.players.length >= 4, { status: lb0.status, total: lb0.json && lb0.json.total });
   const idx = await new Promise((resolve) => http.get({ host: '127.0.0.1', port, path: '/index.html' }, (res) => { let n = 0; res.on('data', d => n += d.length); res.on('end', () => resolve({ status: res.statusCode, bytes: n })); }));
@@ -94,22 +94,22 @@ const profile = (nick, race, lp, deck, skin) => ({ nick, race, bow: 'apprentice'
   check('A hello_ok · 신규 등록 LP=1200', !!hA.player && hA.player.lp === 1200 && hA.player.nick === '호스트윤', { lp: hA.player.lp, rank: hA.player.rank });
   A.send({ type: 'create', uid: 'test-host-a', nick: '호스트윤', profile: profile('호스트윤', 'angel', 1200, ['fireball', 'double', 'jumpshot', 'shield', 'haste'], 'angel_solar') });
   const roomMsg = await A.next('room');
-  check('A create → 6자리 방 코드 발급 (AOG-###)', /^AOG-\d{3}$/.test(roomMsg.room) && roomMsg.role === 'host', roomMsg.room);
+  check('A create → 6자리 방 코드 발급 (ARC-###)', /^ARC-\d{3}$/.test(roomMsg.room) && roomMsg.role === 'host', roomMsg.room);
   const code = roomMsg.room;
 
-  B.send({ type: 'hello', uid: 'test-guest-b', nick: '게스트코라', profile: profile('게스트코라', 'demon', 1100, ['freeze', 'lightning', 'double', 'shield', 'haste'], 'demon_blood') });
+  B.send({ type: 'hello', uid: 'test-guest-b', nick: '게스트녹투르나', profile: profile('게스트녹투르나', 'demon', 1100, ['freeze', 'lightning', 'double', 'shield', 'haste'], 'demon_blood') });
   const hB = await B.next('hello_ok');
   check('B hello_ok · 신규 등록 LP=1100', !!hB.player && hB.player.lp === 1100, { lp: hB.player.lp });
-  B.send({ type: 'join', room: code, uid: 'test-guest-b', nick: '게스트코라', profile: profile('게스트코라', 'demon', 1100, ['freeze', 'lightning', 'double', 'shield', 'haste'], 'demon_blood') });
+  B.send({ type: 'join', room: code, uid: 'test-guest-b', nick: '게스트녹투르나', profile: profile('게스트녹투르나', 'demon', 1100, ['freeze', 'lightning', 'double', 'shield', 'haste'], 'demon_blood') });
   const [pj, roomB] = await Promise.all([A.next('peerJoined'), B.next('room')]);
-  check('A가 peerJoined 수신 (게스트 프로필)', pj.peer && pj.peer.nick === '게스트코라' && pj.peer.race === 'demon' && pj.peer.skin === 'demon_blood', pj.peer);
+  check('A가 peerJoined 수신 (게스트 프로필)', pj.peer && pj.peer.nick === '게스트녹투르나' && pj.peer.race === 'demon' && pj.peer.skin === 'demon_blood', pj.peer);
   check('B가 room(role=guest) + 호스트 프로필 수신', roomB.role === 'guest' && roomB.room === code && roomB.peer && roomB.peer.nick === '호스트윤' && roomB.peer.race === 'angel', roomB.peer);
 
   /* 없는 방 코드 */
   const X = makeClient(port, 'X');
   await X.open;
   await X.next('server_hello');
-  X.send({ type: 'join', room: 'AOG-000', uid: 'test-x', nick: '엑스', profile: profile('엑스', 'armor', 1000, undefined, 'armor_titan') });
+  X.send({ type: 'join', room: 'ARC-000', uid: 'test-x', nick: '엑스', profile: profile('엑스', 'armor', 1000, undefined, 'armor_titan') });
   const errX = await X.next('error');
   check('없는 방 코드 → error no_room', errX.code === 'no_room', errX.code);
   X.close();
@@ -212,11 +212,36 @@ const profile = (nick, race, lp, deck, skin) => ({ nick, race, bow: 'apprentice'
   check('C quick → FIFO 큐 대기(queue in=true, pos=1)', qC.in === true && qC.pos === 1, qC);
   Dc.send({ type: 'quick', uid: 'test-quick-d', nick: '퀵D', profile: profile('퀵D', 'demon', 1000, undefined, 'demon_frost') });
   const [mC, mD] = await Promise.all([C.next('matched'), Dc.next('matched')]);
-  check('D quick → FIFO 매칭 성사 (C=host, D=guest, 같은 방 코드)', mC.role === 'host' && mD.role === 'guest' && mC.room === mD.room && /^AOG-\d{3}$/.test(mC.room), { room: mC.room, cRole: mC.role, dRole: mD.role });
+  check('D quick → FIFO 매칭 성사 (C=host, D=guest, 같은 방 코드)', mC.role === 'host' && mD.role === 'guest' && mC.room === mD.room && /^ARC-\d{3}$/.test(mC.room), { room: mC.room, cRole: mC.role, dRole: mD.role });
   check('매칭된 상대 프로필 교환', mC.peer.nick === '퀵D' && mD.peer.nick === '퀵C' && mC.peer.race === 'demon' && mD.peer.race === 'angel', { cPear: mC.peer.nick, dPeer: mD.peer.nick });
   C.send({ type: 'state', s: { v: 1, quickTest: 1 } });
   const qs = await Dc.next('state');
   check('퀵매치 방 state 릴레이 (C→D)', qs.s && qs.s.quickTest === 1 && qs.from === 'host', { from: qs.from });
+
+
+  /* 8) v11: AI 봇 연습 매치 결과 — 승리 +8~+12 / 패배 -5 (최소 0 LP 하한) 서버 랭킹 반영 */
+  const E = makeClient(port, 'E(bot)');
+  await E.open; await E.next('server_hello');
+  E.send({ type: 'hello', uid: 'test-bot-e', nick: '봇테스터', profile: profile('봇테스터', 'armor', 1500, undefined, 'armor_titan') });
+  const helloE = await E.next('hello_ok');
+  const lp0 = helloE.player.lp;
+  E.send({ type: 'botResult', win: true, botLp: lp0 - 40, uid: 'test-bot-e' });
+  const br1 = await E.next('botRankUpdate');
+  check('봇 승리 → +10 LP 서버 반영 (기본)', br1.win === true && br1.delta === 10 && br1.actualDelta === 10 && br1.me.lp === lp0 + 10, { delta: br1.delta, before: br1.before, after: br1.me.lp });
+  E.send({ type: 'botResult', win: true, botLp: lp0 + 300, uid: 'test-bot-e' });
+  const br2 = await E.next('botRankUpdate');
+  check('봇 승리(강한 상대) → +12 LP 상한 보정', br2.delta === 12 && br2.actualDelta === 12 && br2.me.lp === br1.me.lp + 12, { delta: br2.delta, after: br2.me.lp });
+  E.send({ type: 'botResult', win: false, uid: 'test-bot-e' });
+  const br3 = await E.next('botRankUpdate');
+  check('봇 패배 → -5 LP', br3.delta === -5 && br3.actualDelta === -5 && br3.me.lp === br2.me.lp - 5, { delta: br3.delta, after: br3.me.lp });
+  const F = makeClient(port, 'F(floor)');
+  await F.open; await F.next('server_hello');
+  F.send({ type: 'hello', uid: 'test-bot-f', nick: '바닥테스터', profile: profile('바닥테스터', 'angel', 3, undefined, 'angel_light') });
+  const helloF = await F.next('hello_ok');
+  F.send({ type: 'botResult', win: false, uid: 'test-bot-f' });
+  const brF = await F.next('botRankUpdate');
+  check('봇 패배 → 0 LP 하한 (3 → 0, 실제 변동 -3)', helloF.player.lp === 3 && brF.actualDelta === -3 && brF.me.lp === 0, { before: brF.before, after: brF.me.lp, actualDelta: brF.actualDelta });
+  check('health.stats.botReports 누적', stats.botReports === 4, stats.botReports);
 
   /* 결과 요약 */
   results.summary = {
@@ -227,6 +252,7 @@ const profile = (nick, race, lp, deck, skin) => ({ nick, race, bow: 'apprentice'
     ranking: { hostLp: ruA.host.lp, guestLp: ruA.guest.lp, hostDelta: D, zeroSum: ruA.result.hostDelta === -ruA.result.guestDelta, file: path.join(TMP, 'leaderboard.json') },
     quickMatch: { matched: true, room: mC.room, cRole: mC.role, dRole: mD.role },
     peerLeft: pl.reason,
+    botLp: { win: br1.delta, winStrong: br2.delta, lose: br3.delta, floor: brF.actualDelta },
     stats: Object.assign({}, stats)
   };
   console.log('\n=== SUMMARY ===');
@@ -236,7 +262,7 @@ const profile = (nick, race, lp, deck, skin) => ({ nick, race, bow: 'apprentice'
   fs.writeFileSync(outPath, JSON.stringify(results, null, 2));
   console.log('\n결과 저장:', outPath, '—', results.ok ? 'ALL PASS' : 'FAILURES');
 
-  A.close(); B2.close(); C.close(); Dc.close();
+  A.close(); B2.close(); C.close(); Dc.close(); E.close(); F.close();
   await sleep(150);
   server.close();
   wss.close && wss.close();

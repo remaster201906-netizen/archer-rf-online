@@ -1,15 +1,26 @@
-# 🌐 아처 오브 갓 × RF — 실시간 온라인 1:1 (archer-rf-online)
+# 🌐 아크 리프트 (Arc Rift) — 실시간 온라인 1:1 (archer-rf-online)
 
-v9(일러스트 스킨 12종 · 5단계 활 발사 모션 · `3→2→1→FIGHT!` 카운트다운 · +4/+5 발광 · 고각 포물선 · 뒤회피/점프/앞회피 · 자동 가로 회전 · 정제소/강화/상점/테스트 패널)를 기반으로 **진짜 실시간 동시 접속 1:1 온라인 멀티플레이**를 얹은 버전(v10)입니다. 기존의 광산전·일반 1:1·랭킹전(비동기 PvP)·광산·정제·강화·상점은 그대로 플레이할 수 있습니다.
+v9(일러스트 스킨 12종 · 5단계 활 발사 모션 · `3→2→1→FIGHT!` 카운트다운 · +4/+5 발광 · 고각 포물선 · 뒤회피/점프/앞회피 · 자동 가로 회전 · 정제소/강화/상점/테스트 패널)를 기반으로 **진짜 실시간 동시 접속 1:1 온라인 멀티플레이**를 얹은 버전(v11)입니다. **v11에서 오리지널 타이틀 `아크 리프트 (Arc Rift)`로 리브랜딩**(아처 오브 갓/RF/벨라토/코라/아크레시아/탈릭 → 아크 리프트/솔라리스/녹투르나/아이언코어/각인석, 방 코드 `ARC-###` — 기존 `aog.*` localStorage 키는 그대로 보존)하고 **원탭 자동 매칭 + 10초 AI 봇 폴백 + LP 상승 배지**, **기갑족(아이언코어) 활 당기기 포즈(`*_draw.webp`)**, **Google Play 정식판 준비물**을 추가했습니다.
 
 - **라이브(정적 — WebRTC P2P 모드)**: https://remaster201906-netizen.github.io/archer-rf-online/
+- **개인정보처리방침**: https://remaster201906-netizen.github.io/archer-rf-online/privacy.html
 - **저장소**: https://github.com/remaster201906-netizen/archer-rf-online
 - **전용 WebSocket 서버(선택)**: `server/` 폴더 — Render / Railway / Fly.io 3분 무료 배포 가이드 포함
+- **Google Play 정식판 패키지**: `playstore/` (스토어 문구·등급·테스터 체크리스트·아이콘·그래픽) · `android-app/` (Capacitor 7 · `com.dazi.arcrift`) · `.github/workflows/android-build.yml`
 
-## 🎮 온라인 1:1 사용법
+## ⚡ 원탭 실시간 온라인 대전 (v11 자동 매칭)
+
+1. 로비 상단 카드의 **⚡ 자동 매칭** 또는 **온라인 1:1 탭 최상단의 `⚡ 실시간 온라인 대전 — 원탭 자동 매칭`** 버튼을 누릅니다.
+2. 누르는 즉시 **"실시간 상대 찾는 중… (0/10초)"** 오버레이와 **매칭 취소** 버튼이 표시됩니다.
+   - **WS 서버 연결 시**: 즉시 `quick` 큐 전송 → 같은 타이밍에 누른 실제 유저와 FIFO 퀵매치 → 양쪽 **자동 READY** → `3→2→1→FIGHT!`
+   - **P2P 모드(서버 미연결)**: 고정 로비 큐 슬롯 **`ARC-901`/`ARC-902`/`ARC-903`** 의 Peer ID 를 먼저 선점하면 호스트 대기, 이미 선점자가 있으면 그 호스트에게 게스트로 직결을 시도합니다.
+3. **10초** 안에 실제 사람이 매칭되지 않으면 내 LP 와 비슷한(±70) **상대 종족·스킨·닉네임**을 가진 **AI 봇**과의 연습 매치로 전환됩니다. **"상대 발견!"**(0.6초) → `3→2→1→FIGHT!`. 상대가 봇임은 **전투 HUD 배지(`🤖 AI 봇 연습 매치`)·결과 모달·배너**에 정직하게 표시됩니다.
+4. 봇 연습 매치 보상: **승리 +8~+12 LP(기본 +10, 상대가 강할수록 가산) · 패배 -5 LP(0 LP 하한)** + 골드/다이아. 결과 모달에 **큰 `+10 LP ↑` 배지와 티어/LP 게이지 변화**가 표시되고, WS 서버 연결 시 `botResult` 로 **서버 리더보드에도 반영**됩니다. 봇 연습은 온라인 전적(pvpWins/pvpLosses)에 포함되지 않습니다.
+
+## 🎮 온라인 1:1 사용법 (방 코드·초대 링크)
 
 1. 하단 탭 **🌐 온라인 1:1** (또는 로비 상단의 **실시간 온라인 1:1** 카드)로 이동
-2. **🏠 방 만들기** → 6자리 방 코드(`AOG-742`) 발급 + 초대 링크 `…/?room=AOG-742` 복사
+2. **🏠 방 만들기** → 6자리 방 코드(`ARC-742`, 기존 `AOG-###` 호환 파싱 유지) 발급 + 초대 링크 `…/?room=ARC-742` 복사
 3. 친구는 **초대 링크를 열거나** 방 코드를 입력해 입장 → 상대 프로필(닉네임·종족·스킨·LP·티어)이 양쪽에 표시
 4. 양쪽 **⚔️ READY** → **`3 → 2 → 1 → FIGHT!` 동시 카운트다운** → 실시간 대전
 5. KO/시간 종료 → **승패 · LP(ELO) 변동 · 전적**이 양쪽에 동기화 (WS 서버 연결 시 서버 권한 리더보드에 영구 저장)
@@ -18,8 +29,8 @@ v9(일러스트 스킨 12종 · 5단계 활 발사 모션 · `3→2→1→FIGHT!
 
 | 모드 | 조건 | 매칭 | 랭킹 |
 |---|---|---|---|
-| **WebRTC P2P 직결** (기본, GitHub Pages에서 바로 동작) | 서버 주소 없음 | 방 코드 / 초대 링크 (`PeerJS` 공용 시그널링 CDN + 내장 `RTCPeerConnection` DataChannel) | 로컬 저장(양쪽 LP 제로섬 ELO 동일 공식) |
-| **WebSocket 서버** | `?ws=wss://…/ws` · 로비에서 서버 주소 저장 · 서버가 페이지를 직접 서빙하면 자동 감지 | 방 코드 + **⚡ 랜덤 퀵매치 FIFO 큐** | **서버 권한** 리더보드 (`GET /api/leaderboard`) |
+| **WebRTC P2P 직결** (기본, GitHub Pages에서 바로 동작) | 서버 주소 없음 | **원탭 자동 매칭(고정 슬롯 ARC-901~903)** / 방 코드 / 초대 링크 (`PeerJS` 공용 시그널링 CDN + 내장 `RTCPeerConnection` DataChannel) | 로컬 저장(양쪽 LP 제로섬 ELO 동일 공식 · 봇 +8~+12/−5) |
+| **WebSocket 서버** | `?ws=wss://…/ws` · 로비에서 서버 주소 저장 · 서버가 페이지를 직접 서빙하면 자동 감지 | **원탭 자동 매칭(`quick` FIFO 큐)** + 방 코드 | **서버 권한** 리더보드 (`GET /api/leaderboard`, `botResult` 봇 LP 포함) |
 
 ### 동기화 구조 (호스트 권한 + 게스트 보간)
 
@@ -33,13 +44,15 @@ v9(일러스트 스킨 12종 · 5단계 활 발사 모션 · `3→2→1→FIGHT!
 
 | 검증 | 결과 |
 |---|---|
-| `node server/test_server.js` (Node 20 · Express+ws 로컬 기동) | **31/31 PASS** — `/api/health` 200, `/api/leaderboard` 200, 방 코드 매칭·ready/start/input/state 릴레이(40/40, 같은 프로세스 평균 0.48ms)·30Hz 스로틀(버스트 119 드롭)·ELO 제로섬·JSON 영속·이탈 peerLeft·퀵매치 FIFO |
-| Playwright **2탭 동시 접속 (WS 서버 모드)** `tests/test_online_2tab.py` | **15/15 PASS** — 방 만들기 → 초대 링크 자동 입장 → READY → 동시 카운트다운(시작 편차 ~25ms) → 게스트 이동/점프/스킬/활 발사 모션이 호스트·게스트 양쪽 화면에 반영(입력→호스트 이동 ~45ms, 호스트→게스트 shotFx ~80ms) → KO → LP +12/−12 제로섬 & 서버 리더보드 반영 → 콘솔/JS 에러 0 |
+| `node server/test_server.js` (Node 20 · Express+ws 로컬 기동) | **34/34 PASS** — `/api/health` 200(`service=arc-rift-online`), 방 코드 `ARC-###` 발급·매칭·ready/start/input/state 릴레이·30Hz 스로틀·ELO 제로섬·JSON 영속·이탈 peerLeft·퀵매치 FIFO + **v11 봇 `botResult` LP (+10/+12/-5/0 하한, botReports 누적)** |
+| Playwright **원탭 자동 매칭 E2E** `tests/test_automatch.py` | **19/19 PASS** — ① WS 2탭 동시 클릭 → 실제 유저 자동 매칭(769ms, 같은 방 `ARC-###`, 자동 READY, 스냅샷 75개 동기화) ② 1탭 단독 → (0/10초)~(9/10초) 카운트다운 → **10.1s AI 봇 폴백**(“상대 발견!”) → HUD `AI 봇` 표시 → 승리 **`+10 LP ↑` 배지·게이지·서버 리더보드 1290 LP 반영** → 패배 `-5 LP ↓` ③ 정적 P2P 모드에서도 10s 후 봇 폴백 → FIGHT! · 콘솔/JS 에러 0 |
+| Playwright **2탭 동시 접속 (WS 서버 모드)** `tests/test_online_2tab.py` | **15/15 PASS** — 방 만들기(`ARC-###`) → 초대 링크 자동 입장 → READY → 동시 카운트다운(시작 편차 ~24ms) → 실시간 전투 → KO → LP +12/−12 제로섬 & 서버 리더보드 반영 → 콘솔/JS 에러 0 |
 | Playwright 2탭 (P2P 모드) `tests/test_online_p2p.py` | 시그널링(PeerJS 공개 클라우드) 성공·방 코드 0.6s 발급, 콘솔 에러 0 — **단 이 샌드박스는 UDP 이그레스가 차단되어 ICE 가 `checking` 에서 정체(DataChannel 미개통)**. 실제 기기에서는 검증 필요 (아래 한계 참고) |
-| GitHub Pages 라이브 | HTTP 200 · 콘솔/JS 에러 0 (Playwright 실브라우저 로드 검증) |
+| GitHub Pages 라이브 | HTTP 200 · 콘솔/JS 에러 0 · 개인정보처리방침/매니페스트/아이콘 200 (Playwright 실브라우저 로드 검증) |
+| 미니앱(v11) `2026-12-24-archer-rf-miniapp-tests/test_v11_arcrift.py` | **PASS** — 타이틀 `아크 리프트 (Arc Rift)` · 기존 명칭 0 · `*_draw.webp` 4종 로드 · idle→draw→release→recover 자세 전환(픽셀 diff) · v9 회귀 0 |
 
-스크린샷: `tests/online_01_lobby.png`, `tests/online_02_realtime_2p_upright.png`, `tests/online_02a_countdown_upright.png`, `tests/online_03_result_host_upright.png` 등
-결과 JSON: `tests/online_2tab_result.json`, `tests/online_p2p_result.json`, `server/test_result.json`
+스크린샷: `tests/arcrift_automatch_search.png`, `tests/arcrift_automatch_result_lp_upright.png`, `tests/arcrift_automatch_human_battle_upright.png`, `tests/online_01_lobby.png` 등
+결과 JSON: `tests/automatch_result.json`, `tests/online_2tab_result.json`, `tests/online_p2p_result.json`, `tests/live_pages_result.json`, `server/test_result.json`
 
 ## ⚠️ 알려진 한계 (솔직하게)
 
@@ -55,7 +68,7 @@ v9(일러스트 스킨 12종 · 5단계 활 발사 모션 · `3→2→1→FIGHT!
 cd server
 npm install
 npm start            # PORT=8787 (기본) · GET /api/leaderboard · ws://localhost:8787/ws
-npm test             # 자동 검증 31 항목
+npm test             # 자동 검증 34 항목 (v11 봇 LP 포함)
 ```
 
 클라이언트에서 쓰는 법: 배포 후 `https://your-app.onrender.com/` 를 직접 열면 자동 감지(WS 모드), GitHub Pages 에서는 온라인 탭의 **WS 서버 주소** 칸에 `wss://your-app.onrender.com/ws` 를 저장하거나 `?ws=wss://your-app.onrender.com/ws` 로 엽니다. 자세한 배포 가이드는 [`server/README.md`](server/README.md).
@@ -63,9 +76,14 @@ npm test             # 자동 검증 31 항목
 ## 📁 구조
 
 ```
-index.html            게임 본체 (v9 베이스 + v10 온라인 1:1 레이어)
-net.js                듀얼 트랜스포트 (WebRTC P2P via PeerJS CDN / WebSocket)
-assets/skins/*.webp   일러스트 스킨 12종
+index.html            게임 본체 (v9 베이스 + v10 온라인 1:1 + v11 자동매칭/봇폴백/LP배지/기갑 활 당기기 포즈)
+net.js                듀얼 트랜스포트 (WebRTC P2P via PeerJS CDN / WebSocket) + P2P 고정 로비 슬롯 자동 매칭
+assets/skins/*.webp   일러스트 스킨 12종 (+ 기갑족 4종 활 당기기 포즈 *_draw.webp)
+privacy.html          Google Play 개인정보처리방침 (GitHub Pages 공개 URL)
+manifest.webmanifest  PWA 매니페스트 · icon-192.png / icon-512.png
 server/               Node 20 Express+ws 전용 서버 (server.js · Dockerfile · render.yaml · fly.toml · test_server.js · README)
-tests/                Playwright 2탭 E2E (WS / P2P) + 스크린샷 + 결과 JSON
+tests/                Playwright E2E (자동매칭/WS/P2P/라이브) + 스크린샷 + 결과 JSON
+playstore/            Google Play 등록 패키지 (STORE_LISTING.md · privacy.html · 아이콘 · 피처 그래픽)
+android-app/          Capacitor 7 Android 프로젝트 (package.json · capacitor.config.json · BUILD_GUIDE.md · www/)
+.github/workflows/    android-build.yml — 서명된 .aab / debug APK 자동 빌드
 ```

@@ -1,0 +1,19 @@
+{
+  "name": "아크 리프트 (Arc Rift)",
+  "short_name": "아크 리프트",
+  "description": "빛의 천사족·어둠의 악마족·강철의 기갑족 3세력이 맞붙는 1:1 횡스크롤 활 광산전. 원탭 온라인 대전, 각인석 강화, 스킨과 랭킹.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#07060e",
+  "theme_color": "#07060e",
+  "categories": ["games", "action"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -3,13 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>아처 오브 갓 × RF 광산전</title>
+<title>아크 리프트 (Arc Rift)</title>
+<meta name="description" content="아크 리프트 (Arc Rift) — 빛의 천사족 솔라리스·어둠의 악마족 녹투르나·강철의 기갑족 아이언코어 3세력이 맞붙는 1:1 횡스크롤 활 광산전. 실시간 1:1 온라인 대전·각인석 강화·정제·스킨·랭킹전.">
+<meta name="theme-color" content="#07060e">
+<meta name="application-name" content="아크 리프트">
+<meta name="apple-mobile-web-app-title" content="아크 리프트">
+<meta property="og:title" content="아크 리프트 (Arc Rift)">
+<meta property="og:description" content="3세력 1:1 횡스크롤 활 광산전 — 실시간 온라인 대전과 랭킹 LP.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="icon-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
 /*
   이 페이지가 될 수 있는 세 가지:
   1) 달빛 광산 동굴의 수정 제단 — 검푸른 밤 광산, 청록·자홍 수정빛, 황동 기계.
   2) 아케이드 캐비닛의 CRT 화면 — 스캔라인, 픽셀 폰트, 형광 버튼.
-  3) RF 온라인 오어 제련소의 용광로 — 녹아내리는 주황 오어와 강철 도가니.
+  3) 균열 광산전 오어 제련소의 용광로 — 녹아내리는 주황 오어와 강철 도가니.
   고른 것: 1)과 2)를 합친 ‘달빛 광산 아케이드 제련기’.
   바탕은 검보랏빛 밤 광산(#07060e), 수정빛(하늘·자홍)·황동·백금 포인트.
   화면 한가운데 픽셀 아레나가 놓이고, 그 아래로 강철 패널(정제·강화·장비)이 이어진다.
@@ -354,9 +365,9 @@ main{flex:1; padding:8px 6px calc(74px + env(safe-area-inset-bottom)); min-width
 .core-hp{font-family:Galmuri11, Pretendard, monospace; font-size:10px; color:var(--dim); min-width:30px; text-align:right;}
 .arena-wrap{position:relative; border:2px solid var(--line2); border-radius:10px; overflow:hidden; background:#080612; box-shadow:0 4px 0 rgba(0,0,0,.4), inset 0 0 30px rgba(0,0,0,.6);}
 #arena{display:block; width:100%; height:auto; aspect-ratio:360/320; touch-action:none;}
-.battle-overlay{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:12px; background:rgba(5,4,12,.74); backdrop-filter:blur(2px); z-index:5;}
+.battle-overlay{position:absolute; inset:0; display:flex; align-items:flex-start; justify-content:center; padding:12px; background:rgba(5,4,12,.74); backdrop-filter:blur(2px); z-index:9; overflow-y:auto;}
 .battle-overlay.hidden{display:none;}
-.ov-card{background:var(--grad-panel); border:2px solid var(--line2); border-radius:12px; padding:14px 12px; text-align:center; max-width:330px; width:100%; box-shadow:0 6px 0 var(--shadow);}
+.ov-card{background:var(--grad-panel); border:2px solid var(--line2); border-radius:12px; padding:14px 12px; text-align:center; max-width:330px; width:100%; box-shadow:0 6px 0 var(--shadow); margin:auto;}
 .ov-card h2{font-family:Galmuri11, Pretendard, monospace; font-size:19px; color:var(--gold); margin-bottom:5px; line-height:1.25;}
 .ov-card h2.bad{color:#ff8b9a;}
 .ov-card p{font-size:11.5px; color:var(--dim); margin:3px 0; line-height:1.45;}
@@ -885,6 +896,44 @@ body.rot-stage.ui-narrow .skill-slot .sk-cdtext{font-size:13px;}
 .online-board .ob-lp{font-family:Galmuri11, monospace; color:#ffe9a8;}
 .online-board .ob-on{width:7px; height:7px; border-radius:50%; background:#3a3550; flex:0 0 auto;}
 .online-board .ob-on.on{background:#6df2a5; box-shadow:0 0 6px #6df2a5;}
+/* ===== v11: 원탭 자동 매칭 오버레이 + 결과 LP 상승 배지/게이지 ===== */
+.online-cta-btns{display:flex; flex-direction:column; gap:6px; flex:0 0 auto;}
+.online-cta-btns .btn{min-height:40px;}
+.automm-overlay{position:fixed; inset:0; z-index:130; display:flex; align-items:center; justify-content:center; padding:18px; background:rgba(5,4,12,.8); backdrop-filter:blur(3px);}
+.automm-overlay.hidden{display:none;}
+.automm-card{width:100%; max-width:330px; background:var(--grad-panel); border:2px solid rgba(143,216,255,.55); border-radius:14px; padding:18px 14px 14px; text-align:center; box-shadow:0 8px 0 var(--shadow), 0 0 26px rgba(143,216,255,.18);}
+.automm-ring{width:62px; height:62px; margin:0 auto 8px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:28px; border:3px solid rgba(143,216,255,.35); border-top-color:#8fd8ff; animation:autommSpin 1s linear infinite;}
+.automm-card.found .automm-ring{animation:none; border-color:#ffd166; color:#ffd166; font-size:30px;}
+@keyframes autommSpin{to{transform:rotate(360deg);}}
+.automm-card h3{font-family:Galmuri11, Pretendard, monospace; font-size:17px; color:#bfe8ff; margin:0 0 4px;}
+.automm-card.found h3{color:#ffd166;}
+.automm-clock{font-family:Galmuri11, Pretendard, monospace; font-size:24px; color:#ffe27a; margin:2px 0 6px;}
+.automm-sub{font-size:11px; color:var(--dim); line-height:1.5; margin:4px 0 10px;}
+.automm-opp{font-size:12px; color:var(--text); margin:4px 0 8px; line-height:1.5;}
+.automm-tag{display:inline-block; margin-left:4px; padding:1px 6px; border-radius:999px; font-size:10px; border:1px solid #8a6a1f; color:#ffe27a; background:rgba(60,46,10,.5);}
+.automm-card .btn{min-height:46px; width:100%; justify-content:center;}
+.lp-big-badge{display:flex; align-items:center; justify-content:center; gap:6px; margin:5px auto 6px; padding:7px 18px; border-radius:12px; font-family:Galmuri11, Pretendard, monospace; font-size:27px; font-weight:900; letter-spacing:.5px; border:2px solid; line-height:1.1; max-width:220px;}
+.lp-big-badge.up{color:#1d1402; background:linear-gradient(180deg,#ffe27a,#f5b83d); border-color:#fff3bf; box-shadow:0 0 18px rgba(255,209,102,.55);}
+.lp-big-badge.down{color:#fff0f0; background:linear-gradient(180deg,#7a2a3a,#4a1622); border-color:#ff8b9a;}
+.lp-gauge{margin:5px 0 4px;}
+.lp-gauge-row{display:flex; justify-content:space-between; gap:6px; font-family:Galmuri11, Pretendard, monospace; font-size:9.5px; color:var(--dim); margin-bottom:3px;}
+.lp-gauge-bar{position:relative; height:12px; border-radius:999px; border:1.5px solid var(--line2); background:rgba(8,6,20,.75); overflow:hidden;}
+.lp-gauge-bar i{position:absolute; left:0; top:0; bottom:0; border-radius:999px; background:linear-gradient(90deg,#8fd8ff,#ffd166);}
+.lp-gauge-bar b{position:absolute; top:0; bottom:0; width:2px; background:#fff;}
+.ov-btns-row{display:flex; gap:6px;}
+.ov-btns-row .btn{flex:1; min-height:40px; justify-content:center;}
+/* 온라인/봇 결과 카드 — 가로 회전 전투 화면(높이 ~390px)에도 배지·게이지·버튼이 모두 보이도록 압축 */
+.ov-card.online-result{padding:10px 10px 9px;}
+.ov-card.online-result h2{font-size:17px; margin-bottom:2px;}
+.ov-card.online-result .ov-sub{font-size:9.5px;}
+.ov-card.online-result .lp-big-badge{font-size:22px; padding:4px 14px; margin:3px auto 4px;}
+.ov-card.online-result .lp-gauge{margin:2px 0 3px;}
+.ov-card.online-result .lp-gauge-row{font-size:9px;}
+.ov-card.online-result .lp-gauge-bar{height:10px;}
+.ov-card.online-result .ov-rewards{margin:4px 0;}
+.ov-card.online-result .ov-note{font-size:9.5px; line-height:1.4; margin-top:3px;}
+.ov-card.online-result .ov-btns{flex-direction:column; gap:5px; margin-top:6px;}
+.ov-card.online-result .ov-btns .btn{flex:0 0 auto; min-height:42px; justify-content:center;}
 </style>
 </head>
 <body>
@@ -893,7 +942,7 @@ body.rot-stage.ui-narrow .skill-slot .sk-cdtext{font-size:13px;}
     <div class="top-row">
       <div class="brand">
         <span class="brand-mark">🏹</span>
-        <span class="brand-name">아처 오브 갓 <em>×</em> RF</span>
+        <span class="brand-name">아크 리프트 <em>Arc Rift</em></span>
       </div>
       <div class="res">
         <span class="chip gold" id="chipGold" title="골드">🪙 0</span>
@@ -981,6 +1030,7 @@ body.rot-stage.ui-narrow .skill-slot .sk-cdtext{font-size:13px;}
 </div>
 <div id="raceGate" class="race-gate" hidden></div>
 <div id="toastWrap"></div>
+<div id="autoMatchOverlay" class="automm-overlay hidden" aria-live="polite"></div>
 <div id="modalRoot" aria-hidden="true"></div>
 <div id="gachaRoot" aria-hidden="true"></div>
 <div id="enhanceFx" aria-hidden="true"></div>
@@ -994,7 +1044,7 @@ body.rot-stage.ui-narrow .skill-slot .sk-cdtext{font-size:13px;}
 const RACE_IDS = ['angel', 'demon', 'armor'];
 const RACES = {
   angel: {
-    id: 'angel', name: '빛의 천사족', short: '천사', epithet: '벨라토 감성', mark: '✦',
+    id: 'angel', name: '빛의 천사족', short: '천사', epithet: '솔라리스', mark: '✦',
     color: '#8fd8ff', glow: '#d9f3ff',
     hp: 980, atk: 65, aspd: 1.06, spd: 1.12,
     dodge: .16, crit: .14, acc: .04, block: .03, blockPen: .02, stun: 0, defense: 0, skillBonus: 0,
@@ -1002,7 +1052,7 @@ const RACES = {
     look: '백금·하늘빛 날개 · 이동 시 깃털 잔상 · 회피 시 EVADE!'
   },
   demon: {
-    id: 'demon', name: '어둠의 악마족', short: '악마', epithet: '코라 감성', mark: '☠',
+    id: 'demon', name: '어둠의 악마족', short: '악마', epithet: '녹투르나', mark: '☠',
     color: '#ff4d8d', glow: '#ff86b4',
     hp: 960, atk: 71, aspd: .98, spd: 1.00,
     dodge: .04, crit: .15, acc: .04, block: .02, blockPen: .14, stun: .08, defense: 0, skillBonus: .15,
@@ -1010,7 +1060,7 @@ const RACES = {
     look: '자홍·검붉은 오라 · 번개 화살 · 스턴/크리 적중 시 진동 + STUN!'
   },
   armor: {
-    id: 'armor', name: '강철의 기갑족', short: '기갑', epithet: '아크레시아 감성', mark: '⛨',
+    id: 'armor', name: '강철의 기갑족', short: '기갑', epithet: '아이언코어', mark: '⛨',
     color: '#86b4e6', glow: '#cfe4ff',
     hp: 1040, atk: 62, aspd: .96, spd: .94,
     dodge: .02, crit: .08, acc: .16, block: .16, blockPen: .04, stun: 0, defense: .09, skillBonus: 0,
@@ -1052,14 +1102,14 @@ const SLOT_ICON = { bow: '🏹', armor: '🛡', gloves: '🧤', boots: '🥾', s
 
 const TALIC_IDS = ['ignorant', 'chaos', 'favor', 'mercy', 'grace', 'darkness', 'destruction', 'restoration'];
 const TALICS = {
-  ignorant:    { name: '무지의 탈릭',   short: '무지', key: 'Ignorant',    slots: ['bow'],               vals: [6, 14, 26, 45, 180], stat: '데미지 강화' },
-  chaos:       { name: '혼돈의 탈릭',   short: '혼돈', key: 'Chaos',       slots: ['bow'],               vals: [4, 8, 12, 16, 55],  stat: '스턴 확률 (0.6초)' },
-  favor:       { name: '은총의 탈릭',   short: '은총', key: 'Favor',       slots: ['armor', 'shield'],   vals: [5, 11, 18, 27, 95], stat: '피해 감소' },
-  mercy:       { name: '자비의 탈릭',   short: '자비', key: 'Mercy',       slots: ['boots'],             vals: [5, 10, 16, 23, 75], stat: '회피율' },
-  grace:       { name: '은혜의 탈릭',   short: '은혜', key: 'Grace',       slots: ['gloves'],            vals: [8, 16, 26, 38, 130], stat: '명중률' },
-  darkness:    { name: '암흑의 탈릭',   short: '암흑', key: 'Darkness',    slots: ['gloves', 'shield'],  vals: [7, 15, 24, 35, 120], stat: '방패블럭 관통' },
-  destruction: { name: '파괴의 탈릭',   short: '파괴', key: 'Destruction', slots: ['bow'],               vals: [4, 8, 12, 17, 55],  stat: '피해량 HP 흡수(흡혈)' },
-  restoration: { name: '회복의 탈릭',   short: '회복', key: 'Restoration', slots: [],                    vals: [],                  stat: '마지막 장착 탈릭 안전 제거', consumable: true }
+  ignorant:    { name: '무지의 각인석',   short: '무지', key: 'Ignorant',    slots: ['bow'],               vals: [6, 14, 26, 45, 180], stat: '데미지 강화' },
+  chaos:       { name: '혼돈의 각인석',   short: '혼돈', key: 'Chaos',       slots: ['bow'],               vals: [4, 8, 12, 16, 55],  stat: '스턴 확률 (0.6초)' },
+  favor:       { name: '은총의 각인석',   short: '은총', key: 'Favor',       slots: ['armor', 'shield'],   vals: [5, 11, 18, 27, 95], stat: '피해 감소' },
+  mercy:       { name: '자비의 각인석',   short: '자비', key: 'Mercy',       slots: ['boots'],             vals: [5, 10, 16, 23, 75], stat: '회피율' },
+  grace:       { name: '은혜의 각인석',   short: '은혜', key: 'Grace',       slots: ['gloves'],            vals: [8, 16, 26, 38, 130], stat: '명중률' },
+  darkness:    { name: '암흑의 각인석',   short: '암흑', key: 'Darkness',    slots: ['gloves', 'shield'],  vals: [7, 15, 24, 35, 120], stat: '방패블럭 관통' },
+  destruction: { name: '파괴의 각인석',   short: '파괴', key: 'Destruction', slots: ['bow'],               vals: [4, 8, 12, 17, 55],  stat: '피해량 HP 흡수(흡혈)' },
+  restoration: { name: '회복의 각인석',   short: '회복', key: 'Restoration', slots: [],                    vals: [],                  stat: '마지막 장착 각인석 안전 제거', consumable: true }
 };
 
 const GEMS = {
@@ -1068,7 +1118,7 @@ const GEMS = {
   3: { name: '크리스탈', en: 'Crystal',  color: '#8fe4ff' },
   4: { name: '토파즈',   en: 'Topaz',    color: '#ffd166' }
 };
-/* v6: RF 하드코어 강화 확률 — +1(장착) 100% / +2 45% / +3 20% / +4 1.00% / +5 0.01% */
+/* v6: 아크 리프트 하드코어 강화 확률 — +1(장착) 100% / +2 45% / +3 20% / +4 1.00% / +5 0.01% */
 const BASE_RATE = { 1: 1, 2: .45, 3: .20, 4: .01, 5: .0001 };
 const RATE_CAP = { 2: .65, 3: .35, 4: .03, 5: .0005 }; // 보석 투입 상한 (+2 65% · +3 35% · +4 3.00% · +5 0.05%)
 const MAX_GEMS_PER_TRY = 4;
@@ -1168,18 +1218,26 @@ function equippedSkinFor(raceId) { return (state && state.skinsEquipped && state
 function equippedSkinDef(raceId) { return findSkin(equippedSkinFor(raceId)) || SKINS[raceId][0]; }
 
 /* ===== v8: 일러스트 스킨 스프라이트 (assets/skins/{id}.webp) ===== */
+/* ===== v11: 기갑족(아이언코어) 활 당기기 포즈 스프라이트 (assets/skins/{id}_draw.webp) ===== */
 const SKIN_SPRITES = {};
+const SKIN_DRAW_SPRITES = {};
+const SKIN_DRAW_IDS = ['armor_titan', 'armor_neon', 'armor_valkyrie', 'armor_imperial'];
 const SKIN_SILHOUETTES = {};
-function skinSpriteSrc(id) { return 'assets/skins/' + id + '.webp'; }
+function skinSpriteSrc(id, variant) { return 'assets/skins/' + id + (variant === 'draw' ? '_draw' : '') + '.webp'; }
 function skinSprite(id) {
   const img = SKIN_SPRITES[id];
   return (img && img.complete && img.naturalWidth > 0) ? img : null;
 }
-function skinSilhouette(id, color) {
-  const img = skinSprite(id);
+function skinDrawSprite(id) {
+  if (SKIN_DRAW_IDS.indexOf(id) < 0) return null;
+  const img = SKIN_DRAW_SPRITES[id];
+  return (img && img.complete && img.naturalWidth > 0) ? img : null;
+}
+function skinSilhouette(id, color, isDraw) {
+  const img = isDraw ? skinDrawSprite(id) : skinSprite(id);
   if (!img) return null;
   color = color || '#ffffff';
-  const key = id + '|' + color;
+  const key = id + (isDraw ? '|draw|' : '|') + color;
   let cv = SKIN_SILHOUETTES[key];
   if (!cv) {
     cv = document.createElement('canvas');
@@ -1202,6 +1260,14 @@ function preloadSkinSprites() {
     img.src = skinSpriteSrc(sk.id);
     SKIN_SPRITES[sk.id] = img;
   }
+  for (const id of SKIN_DRAW_IDS) {
+    if (SKIN_DRAW_SPRITES[id]) continue;
+    const img = new Image();
+    img.decoding = 'async';
+    img.onload = () => { SKIN_DRAW_SPRITES[id] = img; };
+    img.src = skinSpriteSrc(id, 'draw');
+    SKIN_DRAW_SPRITES[id] = img;
+  }
 }
 
 const SKILLS = [
@@ -1211,7 +1277,7 @@ const SKILLS = [
   { id: 'horizontal', name: '수평 직선 화살',  short: '수평화살', rarity: 'rare',      cd: 8,   type: 'attack', icon: '➡️', desc: '바닥 낮게 빠르게 직선 관통 (140). 점프 샷으로만 회피 가능.' },
   { id: 'jumpshot',   name: '점프 샷',         short: '점프샷',   rarity: 'normal',    cd: 6.5, type: 'move',   icon: '🦘', desc: '0.7초 공중 도약 + 하향 사격 (110). 수평 화살·지뢰 회피.' },
   { id: 'fade',       name: '페이드 스텝',     short: '페이드',   rarity: 'rare',      cd: 8,   type: 'move',   icon: '💨', desc: '0.25초 무적 대시 + 잔상 1개로 상대 에임 유도.' },
-  { id: 'turret',     name: '아처 터렛',       short: '터렛',     rarity: 'rare',      cd: 12,  type: 'summon', icon: '🗼', desc: '7초간 1.2초마다 소형 화살 (35) 자동 발사.' },
+  { id: 'turret',     name: '화살 터렛',       short: '터렛',     rarity: 'rare',      cd: 12,  type: 'summon', icon: '🗼', desc: '7초간 1.2초마다 소형 화살 (35) 자동 발사.' },
   { id: 'stonewall',  name: '스톤 월',         short: '스톤월',   rarity: 'normal',    cd: 10,  type: 'summon', icon: '🧱', desc: '4초간 바위 소환. 이동 폭 제한 + 화살 1회 차단.' },
   { id: 'spears',     name: '천벌·지옥 창',    short: '천벌창',   rarity: 'legendary', cd: 14,  type: 'summon', icon: '🔻', desc: '0.6초 예고 후 3연속 창 낙하 (각 80). 안 움직이면 즉사급.' },
   { id: 'freeze',     name: '프리즈 키',       short: '프리즈',   rarity: 'rare',      cd: 11,  type: 'cc',     icon: '❄️', desc: '적중 시 1.6초 제자리 빙결. 콤보 시동기.' },
@@ -2018,7 +2084,7 @@ function renderLobby() {
         <button class="mode-card normal ${battleMode === 'normal' ? 'sel' : ''}" data-act="mode" data-mode="normal" aria-pressed="${battleMode === 'normal'}">
           <span class="mc-name">일반 1:1</span>
           <span class="mc-sub">순수 실력 · 전쟁 보정 OFF</span>
-          <span class="mc-desc">1라운드 1:1 승부. 종족 상성·장비·탈릭·컨트롤만. 연승/언더독 보정 없음.</span>
+          <span class="mc-desc">1라운드 1:1 승부. 종족 상성·장비·각인석·컨트롤만. 연승/언더독 보정 없음.</span>
         </button>
         <button class="mode-card war ${battleMode === 'war' ? 'sel' : ''}" data-act="mode" data-mode="war" aria-pressed="${battleMode === 'war'}">
           <span class="mc-name">광산전 (전쟁 모드)</span>
@@ -2054,7 +2120,7 @@ function renderLobby() {
 }
 
 /* =====================================================================
-   F. 정제소 (오어 → 보석 + 탈릭)
+   F. 정제소 (오어 → 보석 + 각인석)
    ===================================================================== */
 /* v7: 정제 가공량 대폭 하향 — 1회 최대 1개 이하(60% 빈 정제/광재), 추가 2개 드롭 0% */
 const REFINE_GEM_TABLE = {
@@ -2086,7 +2152,7 @@ function rollTalicForOre(tier) {
   for (const k in weights) { r -= weights[k]; if (r <= 0) return k; }
   return Object.keys(weights)[0];
 }
-/* v7: 정제 탈릭 확률 대폭 하향 — 기본(5%)에서 +1 0.8% / +2 1.5% / +3 2.5% / +4 4.0% */
+/* v7: 정제 각인석 확률 대폭 하향 — 기본(5%)에서 +1 0.8% / +2 1.5% / +3 2.5% / +4 4.0% */
 const TALIC_DROP_MULT = { 1: .16, 2: .30, 3: .50, 4: .80 };
 function talicChanceForOre(tier) {
   return Math.min(.85, state.dropRate * (TALIC_DROP_MULT[tier] || 1));
@@ -2108,7 +2174,7 @@ function refineCardHtml(t) {
   </div>`;
 }
 function refineResultHtml() {
-  if (!lastRefine) return `<div class="result-chips"><span class="rchip muted">아직 정제한 오어가 없습니다. 오어를 정제해 보석과 탈릭을 획득하세요.</span></div>`;
+  if (!lastRefine) return `<div class="result-chips"><span class="rchip muted">아직 정제한 오어가 없습니다. 오어를 정제해 보석과 각인석을 획득하세요.</span></div>`;
   return `<div class="result-chips">${lastRefine.chips.map(c => `<span class="rchip ${c.cls}">${esc(c.text)}</span>`).join('')}</div>
     <div class="hint-text">${ORE_INFO[lastRefine.tier].name} +${lastRefine.tier} ×${lastRefine.times} 정제${lastRefine.usedRevenge ? ' · ⚡ 복수 버프 보너스 적용!' : ''}</div>`;
 }
@@ -2124,21 +2190,21 @@ function renderRefinery(pop) {
     <div class="panel">
       <div class="panel-title">💎 오어 정제소 <small>오어 1개 → 보석 최대 1개(60% 광재) · 일괄 최대 ×2 · 1주일 파밍 기준 +4 도전 설계</small></div>
       <div class="ore-row">${[1, 2, 3, 4].map(t => `<div class="ore-tile t${t}" data-tier="${t}"><span class="ot-name">오어 +${t}</span><span class="ot-num">${state.ores[t]}</span></div>`).join('')}</div>
-      <div class="buff-note">현재 오어 획득 배율: 보상 ${state.rewardMult}× · 전쟁 보정 ${RACES[state.race].short}족 ${m.label} (<b>×${oreM}</b>) · 탈릭 확률 ${fmtPct(talicChanceForOre(1), 1)}(+1)~${fmtPct(talicChanceForOre(4), 1)}(+4)</div>
+      <div class="buff-note">현재 오어 획득 배율: 보상 ${state.rewardMult}× · 전쟁 보정 ${RACES[state.race].short}족 ${m.label} (<b>×${oreM}</b>) · 각인석 확률 ${fmtPct(talicChanceForOre(1), 1)}(+1)~${fmtPct(talicChanceForOre(4), 1)}(+4)</div>
       <div class="buff-note">⏳ 1주일 파밍 기준 +4 도전 설계 — 정제 1회: 60% 광재 · 보석 40%(단일) · +4 오어 T4 토파즈 2%</div>
       ${state.revengeBuff ? '<div class="buff-note">⚡ 복수 버프: 다음 정제 1회 결과 보너스!</div>' : ''}
       <div class="refine-list">${[1, 2, 3, 4].map(t => refineCardHtml(t)).join('')}</div>
     </div>
     <div class="panel ${pop ? 'pop' : ''}" id="refineResultPanel">
-      <div class="panel-title">정제 결과 <small>탈릭 드롭률 설정: ${Math.round(state.dropRate * 100)}% (× 오어 등급 배율)</small></div>
+      <div class="panel-title">정제 결과 <small>각인석 드롭률 설정: ${Math.round(state.dropRate * 100)}% (× 오어 등급 배율)</small></div>
       ${refineResultHtml()}
     </div>
     <div class="panel">
-      <div class="panel-title">보유 보석 <small>탈릭 강화 투입용</small></div>
+      <div class="panel-title">보유 보석 <small>각인석 강화 투입용</small></div>
       <div class="gem-row">${[1, 2, 3, 4].map(g => `<div class="gem-tile g${g}"><span class="gt-name">T${g} ${GEMS[g].name}</span><span class="gt-num">${state.gems[g]}</span></div>`).join('')}</div>
     </div>
     <div class="panel">
-      <div class="panel-title">보유 탈릭 <small>탈릭 8종 · 강화 탭에서 장착</small></div>
+      <div class="panel-title">보유 각인석 <small>각인석 8종 · 강화 탭에서 장착</small></div>
       <div class="talic-inv">${TALIC_IDS.map(id => { const t = TALICS[id]; return `<div class="ti-row"><b>${t.name}</b><span>${t.stat}${t.vals.length ? ' · +' + t.vals[0] + '% → +' + t.vals[4] + '%' : ''}</span><i>×${state.talics[id] || 0}</i></div>`; }).join('')}</div>
     </div>`;
   updateAutoMineViews();
@@ -2179,7 +2245,7 @@ function doRefine(tier, times) {
 }
 
 /* =====================================================================
-   G. 탈릭 강화
+   G. 각인석 강화
    ===================================================================== */
 function getSlotTalic(slot) { return slot === 'bow' ? state.bowTalics[state.bow] : state.gearTalic[slot]; }
 function setSlotTalic(slot, val) {
@@ -2230,17 +2296,17 @@ function renderEnhance() {
   const rar = RARITY[rarity];
   let detail = '';
   if (destroyed) {
-    detail = `<div class="warn-box">💥 이 부위 장비는 하드코어 강화 실패로 파괴되었습니다. 재구입해야 탈릭을 다시 장착할 수 있습니다.</div>
+    detail = `<div class="warn-box">💥 이 부위 장비는 하드코어 강화 실패로 파괴되었습니다. 재구입해야 각인석을 다시 장착할 수 있습니다.</div>
       <button class="btn danger" data-act="restoreGear" data-slot="${slot}">${GEAR[slot].name} 재구입 (${GEAR[slot].restoreCost}G)</button>`;
   } else if (!talic) {
     const list = TALIC_IDS.filter(id => !TALICS[id].consumable && TALICS[id].slots.includes(slot));
-    detail = `<div class="sub-title">장착 가능한 탈릭 <small>보유 수량에서 1개를 장착합니다 (+1)</small></div>
+    detail = `<div class="sub-title">장착 가능한 각인석 <small>보유 수량에서 1개를 장착합니다 (+1)</small></div>
       <div class="talic-equip-list">${list.map(id => {
         const t = TALICS[id]; const cnt = state.talics[id] || 0;
         return `<button class="talic-chip ${id}" data-act="equipTalic" data-type="${id}" ${cnt < 1 ? 'disabled' : ''}>
           <span class="tc-name">${t.name}</span><span class="tc-eff">${t.stat} +${t.vals[0]}% → +${t.vals[4]}%</span><span class="tc-cnt">×${cnt}</span></button>`;
       }).join('')}</div>
-      <div class="hint-text">${list.length ? '보유 탈릭이 없으면 정제소에서 오어를 정제하세요. 탈릭은 장착 시 +1부터 시작합니다.' : '이 부위에 장착할 수 있는 탈릭이 없습니다.'}</div>`;
+      <div class="hint-text">${list.length ? '보유 각인석이 없으면 정제소에서 오어를 정제하세요. 각인석은 장착 시 +1부터 시작합니다.' : '이 부위에 장착할 수 있는 각인석이 없습니다.'}</div>`;
   } else {
     const def = TALICS[talic.type];
     const curVal = def.vals[talic.lv - 1];
@@ -2272,17 +2338,17 @@ function renderEnhance() {
       <div class="rate-display"><span>${er.inSafe ? '안전 강화 성공률' : '+' + er.targetLv + ' 강화 성공률'}</span><b class="${er.inSafe || er.rate >= .9 ? 'ok' : (er.rate < .35 ? 'low' : '')}">${fmtPct(er.rate, rDec)}</b></div>
       ${rateTableHtml(er.targetLv)}
       <div class="protect-toggle ${enhanceProtect && state.protectTickets > 0 ? 'on' : ''}" data-act="toggleProtect" role="button" tabindex="0" aria-pressed="${enhanceProtect && state.protectTickets > 0}">
-        <span>🛡 <b>강화 보호권</b> — 다음 강화 실패 시 탈릭/장비 파괴 방지 (보유 ×${state.protectTickets})</span>
+        <span>🛡 <b>강화 보호권</b> — 다음 강화 실패 시 각인석/장비 파괴 방지 (보유 ×${state.protectTickets})</span>
         <button class="btn small ${enhanceProtect && state.protectTickets > 0 ? 'on' : ''}" data-act="toggleProtect">${enhanceProtect && state.protectTickets > 0 ? '사용 ON' : (state.protectTickets > 0 ? '사용 OFF' : '없음')}</button>
       </div>
       <button class="btn primary big" data-act="enhance" ${enhanceBusy ? 'disabled' : ''}>🔨 +${er.targetLv} 강화 시도 (성공 ${fmtPct(er.rate, rDec)})</button>`}
       <div class="hint-text">기본 성공률: +1 100% · +2 45% · +3 20% · +4 1.00% · +5 0.01% — 보석을 투입하면 오르지만 상한은 +2 65% · +3 35% · +4 3.00% · +5 0.05%.</div>
-      ${(state.talics.restoration || 0) > 0 ? `<div style="margin-top:6px"><button class="btn small" data-act="useRestoration">🧹 회복의 탈릭 사용 (×${state.talics.restoration}) — 탈릭 안전 제거</button></div>` : ''}`;
+      ${(state.talics.restoration || 0) > 0 ? `<div style="margin-top:6px"><button class="btn small" data-act="useRestoration">🧹 회복의 각인석 사용 (×${state.talics.restoration}) — 각인석 안전 제거</button></div>` : ''}`;
   }
   const penOpt = (mode, title, desc, danger) => `<button class="pen-opt ${danger ? 'danger' : ''} ${state.penalty === mode ? 'sel' : ''}" data-act="penalty" data-mode="${mode}" aria-pressed="${state.penalty === mode}"><b>${title}</b><small>${desc}</small></button>`;
   root.innerHTML = `
     <div class="panel">
-      <div class="panel-title">🔨 탈릭 강화 <small>장비 5부위 · 탈릭 8종 · 보석 투입</small></div>
+      <div class="panel-title">🔨 각인석 강화 <small>장비 5부위 · 각인석 8종 · 보석 투입</small></div>
       <div class="slots-row">${SLOT_IDS.map(slotChipHtml).join('')}</div>
       <div class="gear-line"><span class="gear-name">${slotIconOf(slot)} ${slotGearName(slot)}</span><span class="rar ${rarity}">${rar.name} · 안전 +${rar.safe}</span></div>
       ${lastEnhance ? `<div class="last-enhance ${lastEnhance.ok ? 'ok' : 'fail'}">${esc(lastEnhance.msg)}</div>` : ''}
@@ -2291,13 +2357,13 @@ function renderEnhance() {
     <div class="panel">
       <div class="panel-title">실패 패널티 모드 <small>위험 구간 실패 시 적용</small></div>
       <div class="pen-row">
-        ${penOpt('comfort', '편안 모드 (기본)', '강화 단계 유지 · 탈릭만 소실', false)}
+        ${penOpt('comfort', '편안 모드 (기본)', '강화 단계 유지 · 각인석만 소실', false)}
         ${penOpt('hardcore', '원작 하드코어', '고강화 실패 시 장비 파괴!', true)}
       </div>
-      <div class="hint-text">${state.penalty === 'hardcore' ? '⚠ 하드코어 모드가 켜져 있습니다. 위험 구간 강화 실패 시 탈릭과 장비(활 포함)가 파괴됩니다.' : '편안 모드: 실패해도 장비는 남고 탈릭만 사라집니다.'}</div>
+      <div class="hint-text">${state.penalty === 'hardcore' ? '⚠ 하드코어 모드가 켜져 있습니다. 위험 구간 강화 실패 시 각인석과 장비(활 포함)가 파괴됩니다.' : '편안 모드: 실패해도 장비는 남고 각인석만 사라집니다.'}</div>
     </div>
     <div class="panel">
-      <div class="panel-title">보유 탈릭 <small>정제소에서 획득</small></div>
+      <div class="panel-title">보유 각인석 <small>정제소에서 획득</small></div>
       <div class="talic-inv">${TALIC_IDS.map(id => { const t = TALICS[id]; return `<div class="ti-row"><b>${t.name}</b><span>${t.stat}${t.vals.length ? ' · +' + t.vals[0] + '% → +' + t.vals[4] + '%' : ''}</span><i>×${state.talics[id] || 0}</i></div>`; }).join('')}</div>
     </div>
     <div class="panel">
@@ -2359,7 +2425,7 @@ function useRestoration() {
   setSlotTalic(slot, null);
   state.talics.restoration--; lsSet('talic.restoration', state.talics.restoration);
   state.talics[talic.type] = (state.talics[talic.type] || 0) + 1; lsSet('talic.' + talic.type, state.talics[talic.type]);
-  lastEnhance = { ok: true, msg: `🧹 회복의 탈릭으로 ${def.name} 안전 제거 — 인벤토리로 회수했습니다.` };
+  lastEnhance = { ok: true, msg: `🧹 회복의 각인석으로 ${def.name} 안전 제거 — 인벤토리로 회수했습니다.` };
   sfx('refine');
   renderEnhance();
   updateHeader();
@@ -2439,7 +2505,7 @@ function testGrantResources() {
   for (const id of TALIC_IDS) { state.talics[id] = (state.talics[id] || 0) + 50; lsSet('talic.' + id, state.talics[id]); }
   state.protectTickets = (state.protectTickets || 0) + 100; lsSet('protectTickets', state.protectTickets);
   try { sfx('diamond'); } catch (e) {}
-  toast('🧪 테스트 재화 지급! 💎+500,000 · 🪙+10,000,000 · 오어·보석 각 +100 · 탈릭 8종 +50 · 보호권 +100', 'gold');
+  toast('🧪 테스트 재화 지급! 💎+500,000 · 🪙+10,000,000 · 오어·보석 각 +100 · 각인석 8종 +50 · 보호권 +100', 'gold');
   updateHeader();
   renderSettings();
 }
@@ -2469,7 +2535,7 @@ function renderSettings() {
   if (!root) return;
   const diffOpts = Object.values(AI_SETS).map(a => `<button class="opt-btn ${state.diff === a.id ? 'on' : ''}" data-act="diff" data-diff="${a.id}">${a.name.replace('·', '·')}<small>${a.desc}</small></button>`).join('');
   const multOpts = [1, 2, 5, 10].map(m => `<button class="opt-btn ${state.rewardMult === m ? 'on' : ''}" data-act="mult" data-mult="${m}">${m}×<small>${m === 1 ? '기본' : m === 10 ? '시원하게' : '증가'}</small></button>`).join('');
-  const dropOpts = [[.05, '기본(5%)'], [.20, '상향(20%)'], [.50, '시원하게(50%)']].map(([v, l]) => `<button class="opt-btn ${state.dropRate === v ? 'on' : ''}" data-act="drop" data-drop="${v}">${l}<small>탈릭·전설 확률</small></button>`).join('');
+  const dropOpts = [[.05, '기본(5%)'], [.20, '상향(20%)'], [.50, '시원하게(50%)']].map(([v, l]) => `<button class="opt-btn ${state.dropRate === v ? 'on' : ''}" data-act="drop" data-drop="${v}">${l}<small>각인석·전설 확률</small></button>`).join('');
   root.innerHTML = `
     <div class="panel">
       <div class="set-block">
@@ -2483,8 +2549,8 @@ function renderSettings() {
         <div class="opts">${multOpts}</div>
       </div>
       <div class="set-block">
-        <div class="set-label">전설 · 탈릭 드롭률</div>
-        <div class="set-desc">오어 정제 시 탈릭과 아르테미스 사냥활이 나올 확률입니다.</div>
+        <div class="set-label">전설 · 각인석 드롭률</div>
+        <div class="set-desc">오어 정제 시 각인석과 아르테미스 사냥활이 나올 확률입니다.</div>
         <div class="opts">${dropOpts}</div>
       </div>
       <div class="set-block">
@@ -2499,7 +2565,7 @@ function renderSettings() {
         <div class="set-label">실패 패널티 모드</div>
         <div class="set-desc">강화 탭에서도 변경할 수 있습니다.</div>
         <div class="opts">
-          <button class="opt-btn ${state.penalty === 'comfort' ? 'on' : ''}" data-act="penalty" data-mode="comfort">편안 모드<small>탈릭만 소실 (기본)</small></button>
+          <button class="opt-btn ${state.penalty === 'comfort' ? 'on' : ''}" data-act="penalty" data-mode="comfort">편안 모드<small>각인석만 소실 (기본)</small></button>
           <button class="opt-btn ${state.penalty === 'hardcore' ? 'on' : ''}" data-act="penalty" data-mode="hardcore">원작 하드코어<small>장비 파괴!</small></button>
         </div>
       </div>
@@ -2512,8 +2578,8 @@ function renderSettings() {
         <button class="btn test-btn glow4" data-act="testGlow4">🤍 전 부위 +4 발광 세팅</button>
         <button class="btn test-btn glow5" data-act="testGlow5">💜 전 부위 +5 신화 발광 세팅</button>
       </div>
-      <div class="hint-text">지급 내역: 💎 다이아 +500,000 · 🪙 골드 +10,000,000 · ◆ 오어 +1~+4 각 +100 · 💠 보석 T1~T4 각 +100 · 🔮 탈릭 8종 각 +50 · 🛡 강화 보호권 +100</div>
-      <div class="hint-text">발광 세팅: 착용 활 + 방어구·장갑·부츠·방패 5부위 탈릭을 지정 단계로 맞추고 파괴 상태를 복구합니다. (활=무지 탈릭 기준)</div>
+      <div class="hint-text">지급 내역: 💎 다이아 +500,000 · 🪙 골드 +10,000,000 · ◆ 오어 +1~+4 각 +100 · 💠 보석 T1~T4 각 +100 · 🔮 각인석 8종 각 +50 · 🛡 강화 보호권 +100</div>
+      <div class="hint-text">발광 세팅: 착용 활 + 방어구·장갑·부츠·방패 5부위 각인석을 지정 단계로 맞추고 파괴 상태를 복구합니다. (활=무지 각인석 기준)</div>
     </div>
     <div class="panel">
       <div class="panel-title">진행도 <small>localStorage 키별 자동 저장</small></div>
@@ -2521,7 +2587,7 @@ function renderSettings() {
       <div class="record-row" style="margin-top:4px"><span>전투 전적</span><b>${state.wins}승 ${state.losses}패</b></div>
       <div class="record-row" style="margin-top:4px"><span>광산전 DAY</span><b>DAY ${state.warDay}</b></div>
       <div class="record-row" style="margin-top:4px"><span>광산전(전쟁) 플레이어 전적</span><b>${state.warWinsAsPlayer}승 ${state.warLossesAsPlayer}패</b></div>
-      <div class="hint-text">종족·골드·오어·보석·탈릭·활·장비·덱·전쟁 일차/전황은 변경될 때마다 각각의 키에 저장됩니다. 종족은 첫 선택 후 고정이며, 다른 종족으로 바꾸려면 아래 진행 초기화로만 재선택할 수 있습니다.</div>
+      <div class="hint-text">종족·골드·오어·보석·각인석·활·장비·덱·전쟁 일차/전황은 변경될 때마다 각각의 키에 저장됩니다. 종족은 첫 선택 후 고정이며, 다른 종족으로 바꾸려면 아래 진행 초기화로만 재선택할 수 있습니다.</div>
       <div style="margin-top:8px"><button class="btn small danger" data-act="resetAll">진행 초기화 (종족 다시 선택)</button></div>
     </div>
     <div class="panel">
@@ -2535,7 +2601,7 @@ function renderSettings() {
    ===================================================================== */
 const ARENA_W = 640, ARENA_H = 300, GROUND = 244;
 const WINDUP = 0.22, FIRE_INTERVAL = 0.78, ARROW_FLIGHT = 1.18, BASE_SPEED = 140;
-/* v3: 좌·우 언덕 분리 지형 (아처 오브 갓 구도) — 중앙은 깊은 협곡으로 절대 건널 수 없다 */
+/* v3: 좌·우 언덕 분리 지형 (아크 리프트 구도) — 중앙은 깊은 협곡으로 절대 건널 수 없다 */
 const HILL_L = { x0: 0, x1: 215 };       // 아군 언덕(땅) — 평평한 발판 24~215
 const HILL_R = { x0: 425, x1: 640 };     // 상대 언덕(땅) — 평평한 발판 425~616
 const CHASM = { x0: 215, x1: 425 };      // 중앙 깊은 협곡
@@ -3111,7 +3177,7 @@ function updateBattleChrome() {
   const pn = document.getElementById('hudPlayerName'), en = document.getElementById('hudEnemyName');
   if (pn) { pn.textContent = RACES[p.race].short + '족'; pn.style.color = RACES[p.race].color; }
   if (en) { en.textContent = RACES[e.race].short + '족'; en.style.color = RACES[e.race].color; }
-  const dayEl = document.getElementById('hudDay'); if (dayEl) dayEl.textContent = G.mode === 'war' ? 'DAY ' + G.day : (G.mode === 'rank' ? '랭킹' : (G.mode === 'online' ? '온라인' : '연습'));
+  const dayEl = document.getElementById('hudDay'); if (dayEl) dayEl.textContent = G.mode === 'war' ? 'DAY ' + G.day : (G.mode === 'rank' ? '랭킹' : (G.mode === 'online' ? (G.online && G.online.bot ? '봇 연습' : '온라인') : '연습'));
   const pb = document.getElementById('hudPlayerBadges'), eb = document.getElementById('hudEnemyBadges');
   if (G.mode === 'war' && G.war) {
     const pm = G.war.playerMod, em = G.war.enemyMod;
@@ -3124,10 +3190,15 @@ function updateBattleChrome() {
     if (eb) eb.innerHTML = `<span class="hud-badge day">랭킹전</span><span class="hud-badge neu">비동기 PvP</span>`;
   } else if (G.mode === 'online' && G.online) {
     const opp = G.online.opp || {}; const stk = G.online.stakes || {};
+    const isBot = !!G.online.bot;
     if (pn) pn.textContent = (state.nick || '나') + ' · ' + RACES[p.race].short + '족';
     if (en) en.textContent = (opp.nick || '상대') + ' · ' + RACES[e.race].short + '족';
-    if (pb) pb.innerHTML = `<span class="hud-badge day">🌐 ${G.online.role === 'host' ? '호스트' : '게스트'}</span><span class="hud-badge neu">승 +${stk.myWin || 0} · 패 ${stk.myLose || 0}</span>`;
-    if (eb) eb.innerHTML = `<span class="hud-badge day">${opp.lp || 1000} LP</span><span class="hud-badge neu">${ONLINE.transport === 'ws' ? 'WS 서버' : 'P2P 직결'}</span>`;
+    if (pb) pb.innerHTML = isBot
+      ? `<span class="hud-badge day">🤖 AI 봇 연습 매치</span><span class="hud-badge neu">승 +${stk.myWin || 0} · 패 ${stk.myLose || 0}</span>`
+      : `<span class="hud-badge day">🌐 ${G.online.role === 'host' ? '호스트' : '게스트'}</span><span class="hud-badge neu">승 +${stk.myWin || 0} · 패 ${stk.myLose || 0}</span>`;
+    if (eb) eb.innerHTML = isBot
+      ? `<span class="hud-badge day">${opp.lp || 1000} LP</span><span class="hud-badge neu">AI 봇 · 연습</span>`
+      : `<span class="hud-badge day">${opp.lp || 1000} LP</span><span class="hud-badge neu">${ONLINE.transport === 'ws' ? 'WS 서버' : 'P2P 직결'}</span>`;
   } else {
     if (pb) pb.innerHTML = `<span class="hud-badge neu">전쟁 보정 없음</span>`;
     if (eb) eb.innerHTML = `<span class="hud-badge neu">순수 실력 1:1</span>`;
@@ -3950,7 +4021,7 @@ function updateGame(dt, realDt) {
     }
     if (G.timeLeft <= 0) { handleTimeout(); updateHud(); return; }
     G.player.moveDir = (input.right ? 1 : 0) - (input.left ? 1 : 0);
-    if (G.mode === 'online' && G.online && G.online.role === 'host') onlineApplyRemote(dt);
+    if (G.mode === 'online' && G.online && G.online.role === 'host' && !G.online.bot) onlineApplyRemote(dt);
     else updateEnemyAI(G.enemy, dt);
     updateFighter(G.player, dt);
     if (G.phase === 'fight' && G.enemy.hp > 0 && !G.enemy.down) updateFighter(G.enemy, dt);
@@ -3981,7 +4052,7 @@ function gameLoop(ts) {
       let simDt = dt;
       if (G.slowmo > 0) { G.slowmo = Math.max(0, G.slowmo - dt); if (G.phase === 'fight') simDt = dt * 0.22; }
       updateGame(simDt, dt);
-      if (G && G.mode === 'online' && G.online && G.online.role === 'host') onlineHostTick(performance.now());
+      if (G && G.mode === 'online' && G.online && G.online.role === 'host' && !G.online.bot) onlineHostTick(performance.now());
       renderArena();
     }
   }
@@ -3990,7 +4061,7 @@ function gameLoop(ts) {
 function startLoop() { if (!rafId) { lastFrame = 0; rafId = requestAnimationFrame(gameLoop); } }
 
 /* =====================================================================
-   K. 캔버스 렌더링 v2 — 아처 오브 갓 스타일 횡스크롤 아레나
+   K. 캔버스 렌더링 v2 — 아크 리프트 스타일 횡스크롤 아레나
    ===================================================================== */
 const OUTLINE = '#0d0a1c';
 const HERO_PAL = {
@@ -4700,7 +4771,15 @@ const BOW_ANCHOR = {
   armor_titan: [0.74, 0.52], armor_neon: [0.69, 0.53], armor_valkyrie: [0.71, 0.55], armor_imperial: [0.68, 0.51]
 };
 const BOW_ANCHOR_RACE = { angel: [0.63, 0.48], demon: [0.62, 0.58], armor: [0.70, 0.53] };
-function bowAnchorFrac(skinId, raceId) { return BOW_ANCHOR[skinId] || BOW_ANCHOR_RACE[raceId] || [0.63, 0.50]; }
+/* v11: 기갑족(아이언코어) 활 당기기 포즈(*_draw.webp, 360px 정규화 캔버스) 전용 앵커 — 그려진 화살촉 끝 */
+const BOW_ANCHOR_DRAW = {
+  armor_titan: [0.9717, 0.7405], armor_neon: [0.9604, 0.7484], armor_valkyrie: [0.956, 0.7529], armor_imperial: [0.93, 0.7451]
+};
+const BOW_ANCHOR_DRAW_RACE = { armor: [0.955, 0.747] };
+function bowAnchorFrac(skinId, raceId, drawPose) {
+  if (drawPose) return BOW_ANCHOR_DRAW[skinId] || BOW_ANCHOR_DRAW_RACE[raceId] || BOW_ANCHOR[skinId] || BOW_ANCHOR_RACE[raceId] || [0.63, 0.50];
+  return BOW_ANCHOR[skinId] || BOW_ANCHOR_RACE[raceId] || [0.63, 0.50];
+}
 function bowFxPal(glowMap, fallback) {
   let lv = 0;
   if (glowMap) {
@@ -4726,11 +4805,19 @@ function bowLaunchAngle(f, arcOverride) {
   const dy0 = (aim.y - y0) - 4 * arc;    // 포물선 초기 접선 기울기 (고각)
   return Math.atan2(dy0, dx);
 }
+/* v11: 활을 당기거나 쏘는 중(draw/aim/release/recover)이고 *_draw 스프라이트가 있으면 그 포즈를 쓴다 */
+function fighterDrawPoseActive(f) {
+  if (!f) return false;
+  if (!(f.windup > 0.02 || (f.shotFx && f.shotFx.t < BOW_REL_T + BOW_REC_T))) return false;
+  const sid = f.skinId || equippedSkinFor(f.race);
+  return !!skinDrawSprite(sid);
+}
 function bowAnchorLocal(f) {
   const skinId = f.skinId || equippedSkinFor(f.race);
-  const img = skinSprite(skinId);
-  const rect = img ? spriteDrawRect(img) : { w: 72, h: 66 };
-  const fr = bowAnchorFrac(skinId, f.race);
+  const drawPose = fighterDrawPoseActive(f);
+  const img = drawPose ? skinDrawSprite(skinId) : skinSprite(skinId);
+  const rect = img ? (drawPose ? drawSpriteRect(img) : spriteDrawRect(img)) : { w: 72, h: 66 };
+  const fr = bowAnchorFrac(skinId, f.race, drawPose);
   return { x: rect.w * (fr[0] - 0.5) * 1.06, y: -rect.h * fr[1] * 1.06 };
 }
 function bowAnchorWorld(f) {
@@ -4783,10 +4870,22 @@ function spriteDrawRect(img) {
   if (w > SPRITE_WMAX) { const k = SPRITE_WMAX / w; w *= k; h *= k; }
   return { w, h };
 }
+const SPRITE_DRAW_K = 1.39;   // v11: *_draw.webp(본체 250/360 정규화) → 대기 스프라이트와 몸집 일치 배율
+function drawSpriteRect(img) {
+  const ar = img.naturalWidth / img.naturalHeight;
+  const h = SPRITE_H * SPRITE_DRAW_K, w = h * ar;
+  return { w, h };
+}
 function drawHeroSprite(c, raceId, img, pal, t, pose) {
   const skinId = pose.skinId || equippedSkinFor(raceId);
+  const drawImg = pose.drawPose ? skinDrawSprite(skinId) : null;
+  const drawFade = drawImg ? clamp(pose.drawFade != null ? pose.drawFade : 1, 0, 1) : 0;
+  const showDraw = !!drawImg && drawFade > 0.001;
+  const showIdle = !drawImg || drawFade < 0.999;
+  const drawFront = showDraw && drawFade >= 0.5;
   const rect = spriteDrawRect(img);
-  const w = rect.w, h = rect.h;
+  const dRect = drawImg ? drawSpriteRect(drawImg) : null;
+  const w = drawFront ? dRect.w : rect.w, h = drawFront ? dRect.h : rect.h;
   const bob = pose.bob || 0, crouch = pose.crouch || 0, lean = pose.lean || 0, recoil = pose.recoil || 0;
   const st = pose.state || 'idle';
   const victory = st === 'victory', defeat = st === 'defeat';
@@ -4800,7 +4899,7 @@ function drawHeroSprite(c, raceId, img, pal, t, pose) {
   const topPulse = topGd ? (.72 + .28 * Math.sin(t * (topLv >= 5 ? 5.2 : 3.6))) : 0;
 
   /* 실루엣 외곽 발광 (+4 화이트 / +5 퍼플) — 캐릭터 뒤쪽 */
-  const sil = topGd ? skinSilhouette(skinId, topGd.col) : null;
+  const sil = topGd ? (drawFront ? (skinSilhouette(skinId, topGd.col, true) || skinSilhouette(skinId, topGd.col)) : skinSilhouette(skinId, topGd.col)) : null;
   if (sil) {
     c.save();
     c.translate(offX, offY); c.rotate(bodyRot);
@@ -4811,15 +4910,25 @@ function drawHeroSprite(c, raceId, img, pal, t, pose) {
     c.restore();
   }
 
-  /* 스프라이트 본체 */
+  /* 스프라이트 본체 — v11: draw/aim/release 는 *_draw(활 당기기) 포즈로 크로스 전환, recover 는 대기 포즈로 복귀 */
   c.save();
   c.translate(offX, offY);
   c.rotate(bodyRot);
+  const prevAlpha = c.globalAlpha;
   const breatheAmt = (st === 'idle' || victory) ? .012 : .004;
   const breathe = 1 + Math.sin(t * 2.2 + (raceId === 'demon' ? 1.2 : (raceId === 'armor' ? 2.4 : 0))) * breatheAmt;
-  c.drawImage(img, -w / 2, -h, w, h * breathe);
+  if (showIdle) {
+    if (showDraw) { c.save(); c.globalAlpha = prevAlpha * (1 - drawFade); }
+    c.drawImage(img, -rect.w / 2, -rect.h, rect.w, rect.h * breathe);
+    if (showDraw) c.restore();
+  }
+  if (showDraw) {
+    c.save(); c.globalAlpha = prevAlpha * drawFade;
+    c.drawImage(drawImg, -dRect.w / 2, -dRect.h, dRect.w, dRect.h * breathe);
+    c.restore();
+  }
   if (pose.flash > 0.02) {
-    const s2 = skinSilhouette(skinId, '#ffffff');
+    const s2 = drawFront ? (skinSilhouette(skinId, '#ffffff', true) || skinSilhouette(skinId, '#ffffff')) : skinSilhouette(skinId, '#ffffff');
     if (s2) {
       c.save(); c.globalAlpha = Math.min(.9, pose.flash * 1.05); c.globalCompositeOperation = 'lighter';
       c.drawImage(s2, -w / 2, -h, w, h);
@@ -4880,7 +4989,9 @@ function drawHeroSprite(c, raceId, img, pal, t, pose) {
   c.restore();
 
   /* v9: 활 발사 모션 오버레이 — 스킨별 활 앵커에서 실제 발사 각도(aimAngle)로 시위·에너지 화살·차지 링·머즐 스냅 */
-  drawBowOverlay(c, raceId, pal, t, pose, w, h, bodyRot, offX, offY, skinId);
+  /* v11: *_draw 아트가 앞에 있으면 그 캔버스 크기·전용 앵커를 쓰고, 아트의 활/시위/화살은 그대로 둔다 */
+  pose._drawArt = drawFront;
+  drawBowOverlay(c, raceId, pal, t, pose, drawFront ? dRect.w : w, drawFront ? dRect.h : h, bodyRot, offX, offY, skinId);
   /* 승리 스파클 */
   if (victory) {
     c.save(); c.globalCompositeOperation = 'lighter';
@@ -4902,7 +5013,9 @@ function drawBowOverlay(c, raceId, pal, t, pose, w, h, bodyRot, offX, offY, skin
   const releasing = st === 'release';
   const recovering = st === 'recover';
   if (!charging && !releasing && !recovering) return;
-  const fr = bowAnchorFrac(skinId, raceId);
+  /* v11: 기갑족 *_draw 아트에는 활·시위·에너지 화살이 이미 그려져 있다 → draw/aim 동안은 오버레이 생략, release 순간에만 머즐 연출 */
+  if (pose._drawArt && charging) return;
+  const fr = bowAnchorFrac(skinId, raceId, !!pose._drawArt);
   const ax0 = w * (fr[0] - 0.5), ay0 = -h * fr[1];
   const cr = Math.cos(bodyRot), sr = Math.sin(bodyRot);
   const A = { x: offX + ax0 * cr - ay0 * sr, y: offY + ax0 * sr + ay0 * cr };
@@ -4939,7 +5052,8 @@ function drawBowOverlay(c, raceId, pal, t, pose, w, h, bodyRot, offX, offY, skin
     nock = { x: A.x + dx * 9 + px * Math.sin(t * 70) * 3 * (1 - k), y: A.y + dy * 9 + py * Math.sin(t * 70) * 3 * (1 - k) };
   }
 
-  /* ① 발광 시위 (T1 → nock → T2) */
+  /* ① 발광 시위 (T1 → nock → T2) — v11: *_draw 아트는 아트의 시위·화살을 그대로 쓰므로 생략 */
+  if (!pose._drawArt) {
   c.save();
   c.globalAlpha = alpha * .9;
   c.strokeStyle = col; c.lineWidth = 2.6; c.shadowColor = col; c.shadowBlur = 9;
@@ -4962,6 +5076,7 @@ function drawBowOverlay(c, raceId, pal, t, pose, w, h, bodyRot, offX, offY, skin
     c.strokeStyle = core; c.lineWidth = 2;
     c.beginPath(); c.moveTo(T1.x, T1.y); c.lineTo(gx, gy); c.lineTo(T2.x, T2.y); c.stroke();
     c.restore();
+  }
   }
 
   if (charging) {
@@ -5113,7 +5228,7 @@ function computeHeroPose(f, t) {
     lean: lerp(0.02, 0.16 + speedK * 0.09, mb),
     bob: lerp(breathe * 1.1, -Math.abs(Math.sin(ph)) * 3.4 + 1.2, mb),
     crouch: 0, headTilt: 0,
-    aim: null, pull: 0, recoil: 0, bowGlow: 0, bowMode: mb > 0.5 ? 'move' : 'idle',
+    aim: null, pull: 0, recoil: 0, bowGlow: 0, bowMode: mb > 0.5 ? 'move' : 'idle', drawPose: false, drawFade: 0,
     /* v9: 스프라이트용 실제 회전각·반동 밀림·피격 쉐이크·차지 */
     bodyRot: (0.15 * clamp((f.vel || 0) * f.facing / 150, -1.25, 1.25) + 0.035 * Math.sin(ph)) * mb,
     push: 0, shakeX: 0, charge: 0,
@@ -5149,6 +5264,7 @@ function computeHeroPose(f, t) {
     if (w < 0.62) {
       /* ① draw — 뒤로 젖히며(-10°~-14°) 낮게 웅크려 시위를 당긴다 (발바닥 피벗) */
       pose.state = 'draw';
+      pose.drawPose = true; pose.drawFade = clamp(f.windup / 0.045, 0, 1);   // v11: 대기 → 활 당기기 포즈 빠른 크로스페이드
       const e = 1 - Math.pow(1 - w / 0.62, 2.2);
       pose.bodyRot = -0.21 * e;
       pose.sx = 1 + 0.05 * e; pose.sy = 1 - 0.06 * e;
@@ -5158,6 +5274,7 @@ function computeHeroPose(f, t) {
     } else {
       /* ② aim — 완전히 당긴 채 고각 조준 (미세한 떨림) */
       pose.state = 'aim';
+      pose.drawPose = true; pose.drawFade = 1;
       pose.bodyRot = -0.215 + Math.sin(t * 46) * 0.008;
       pose.sx = 1.05; pose.sy = 0.94;
       pose.crouch = 3.2;
@@ -5172,6 +5289,7 @@ function computeHeroPose(f, t) {
     pose.legs = [{ thigh: 0.34, knee: 0.2 }, { thigh: -0.34, knee: 0.3 }];
     if (stT < BOW_REL_T) {
       pose.state = 'release';
+      pose.drawPose = true; pose.drawFade = 1;
       const k = clamp(stT / BOW_REL_T, 0, 1);
       const snap = Math.pow(1 - k, 2);
       pose.bodyRot = 0.14 * snap - 0.03 * k;      // +8° 앞으로 확 튕김
@@ -5182,6 +5300,7 @@ function computeHeroPose(f, t) {
       pose.capeStream = 0.55 + 0.3 * k; pose.capeWave = Math.sin(t * 12 + (f.side === 'player' ? 0 : 1.1));
     } else {
       pose.state = 'recover';
+      pose.drawPose = true; pose.drawFade = 1 - clamp((stT - BOW_REL_T) / BOW_REC_T, 0, 1);   // v11: 활 당기기 → 대기 포즈 크로스페이드 복귀
       const k = clamp((stT - BOW_REL_T) / BOW_REC_T, 0, 1);
       const spring = Math.exp(-5.2 * k) * Math.cos(k * Math.PI * 3.1);
       pose.bodyRot = 0.14 * spring;
@@ -6719,7 +6838,7 @@ function setPenalty(mode) {
     }, true);
   } else {
     state.penalty = 'comfort'; lsSet('penalty', 'comfort');
-    sfx('click'); toast('편안 모드: 실패 시 탈릭만 소실', '');
+    sfx('click'); toast('편안 모드: 실패 시 각인석만 소실', '');
     refreshPanel();
   }
 }
@@ -6781,6 +6900,8 @@ document.addEventListener('click', (e) => {
     case 'onlineCreate': onlineCreate(); break;
     case 'onlineJoin': onlineJoinFromInput(); break;
     case 'onlineQuick': onlineQuick(); break;
+    case 'onlineAuto': onlineAuto(); break;
+    case 'onlineAutoCancel': onlineAutoCancel(); break;
     case 'onlineCopyLink': onlineCopyLink(); break;
     case 'onlineCopyCode': onlineCopyCode(); break;
     case 'onlineLeave': onlineLeave(true); break;
@@ -6788,7 +6909,7 @@ document.addEventListener('click', (e) => {
     case 'onlineSetWs': onlineSetWsFromInput(); break;
     case 'onlineWsClear': onlineSetWs(''); break;
     case 'onlineBoardRefresh': ONLINE.boardDirty = true; onlineFetchBoard(); break;
-    case 'onlineBackRoom': exitBattle(); setTab('online'); ONLINE.phase = 'room'; renderOnline(); break;
+    case 'onlineBackRoom': { const wasBot = !!(G && G.online && G.online.bot); exitBattle(); setTab('online'); ONLINE.phase = wasBot ? 'lobby' : 'room'; renderOnline(); break; }
     /* ── v5 액션 ── */
     case 'toggleProtect': enhanceProtect = state.protectTickets > 0 ? !enhanceProtect : false; sfx('click'); if (currentTab === 'craft') renderEnhance(); break;
     case 'shopBuy': shopBuy(el.dataset.item); break;
@@ -6840,7 +6961,7 @@ document.addEventListener('click', (e) => {
     case 'mult': state.rewardMult = Number(el.dataset.mult); lsSet('rewardMult', state.rewardMult); sfx('click'); renderSettings(); break;
     case 'drop': state.dropRate = Number(el.dataset.drop); lsSet('dropRate', state.dropRate); sfx('click'); renderSettings(); break;
     case 'sfx': state.sfx = el.dataset.val === '1'; lsSet('sfx', state.sfx); if (state.sfx) sfx('click'); renderSettings(); break;
-    case 'resetAll': confirmModal('진행 초기화 (종족 다시 선택)', '종족·골드·오어·보석·탈릭·활·장비·덱·전쟁 일차/전황이 모두 초기값으로 돌아갑니다.\n초기화 후 첫 화면에서 종족을 다시 선택할 수 있습니다.', '초기화하고 다시 선택', () => resetAllData(), true); break;
+    case 'resetAll': confirmModal('진행 초기화 (종족 다시 선택)', '종족·골드·오어·보석·각인석·활·장비·덱·전쟁 일차/전황이 모두 초기값으로 돌아갑니다.\n초기화 후 첫 화면에서 종족을 다시 선택할 수 있습니다.', '초기화하고 다시 선택', () => resetAllData(), true); break;
     case 'modalYes': { const cb = modalYesCb; closeModal(); if (cb) cb(); break; }
     case 'modalNo': closeModal(); break;
     case 'skill': castPlayerSlot(Number(el.dataset.slot)); break;
@@ -6889,9 +7010,9 @@ function rankAiKey(oppLp) { return oppLp >= 1600 ? 'master' : (oppLp >= 1200 ? '
 function curAiDiff() { return (G && G.mode === 'rank' && G.rank) ? (G.rank.aiKey || 'pursuer') : state.diff; }
 function offlineSeedOpponent(lp) {
   const seeds = [
-    { id: 'seed-1', nick: '천공의 벨라토', race: 'angel', bow: 'radiant', talicSum: 20, deck: ['fireball', 'double', 'jumpshot', 'haste', 'shield'], lp: 2085, wins: 142, losses: 61 },
-    { id: 'seed-2', nick: '검붉은 코라', race: 'demon', bow: 'artemis', talicSum: 18, deck: ['freeze', 'lightning', 'horizontal', 'shield', 'haste'], lp: 1860, wins: 118, losses: 74 },
-    { id: 'seed-3', nick: '강철의 아크레시아', race: 'armor', bow: 'radiant', talicSum: 15, deck: ['turret', 'double', 'stonewall', 'spears', 'shield'], lp: 1655, wins: 96, losses: 70 },
+    { id: 'seed-1', nick: '천공의 솔라리스', race: 'angel', bow: 'radiant', talicSum: 20, deck: ['fireball', 'double', 'jumpshot', 'haste', 'shield'], lp: 2085, wins: 142, losses: 61 },
+    { id: 'seed-2', nick: '검붉은 녹투르나', race: 'demon', bow: 'artemis', talicSum: 18, deck: ['freeze', 'lightning', 'horizontal', 'shield', 'haste'], lp: 1860, wins: 118, losses: 74 },
+    { id: 'seed-3', nick: '강철의 아이언코어', race: 'armor', bow: 'radiant', talicSum: 15, deck: ['turret', 'double', 'stonewall', 'spears', 'shield'], lp: 1655, wins: 96, losses: 70 },
     { id: 'seed-4', nick: '달빛 궁수 루나', race: 'angel', bow: 'twin', talicSum: 11, deck: ['fireball', 'lightning', 'jumpshot', 'freeze', 'haste'], lp: 1480, wins: 71, losses: 52 },
     { id: 'seed-5', nick: '그림자 사냥꾼', race: 'demon', bow: 'flame', talicSum: 9, deck: ['double', 'freeze', 'stonewall', 'jumpshot', 'shield'], lp: 1295, wins: 58, losses: 49 },
     { id: 'seed-6', nick: '황동 방패병', race: 'armor', bow: 'feather', talicSum: 7, deck: ['turret', 'stonewall', 'shield', 'double', 'spears'], lp: 1170, wins: 44, losses: 41 },
@@ -7036,10 +7157,10 @@ function addRewards(dia, gold) {
 /* ---------- 다이아 상점 ---------- */
 /* v7: 다이아 상점 — 기존 가격 × 100 (천 단위 콤마 표기) */
 const SHOP_ITEMS = [
-  { id: 'talic1',  name: '탈릭 소환 상자 ×1', cost: 5000,  ic: '🎁', desc: '탈릭 8종 중 1개 랜덤 획득 — 화려한 빛줄기·카드 뒤집기 가챠 연출' },
-  { id: 'talic5',  name: '탈릭 소환 상자 ×5', cost: 22000, ic: '🎁', desc: '5연 뽑기! 탈릭 5개 랜덤 획득 (1회×5=25,000💎보다 3,000💎 할인)' },
+  { id: 'talic1',  name: '각인석 소환 상자 ×1', cost: 5000,  ic: '🎁', desc: '각인석 8종 중 1개 랜덤 획득 — 화려한 빛줄기·카드 뒤집기 가챠 연출' },
+  { id: 'talic5',  name: '각인석 소환 상자 ×5', cost: 22000, ic: '🎁', desc: '5연 뽑기! 각인석 5개 랜덤 획득 (1회×5=25,000💎보다 3,000💎 할인)' },
   { id: 'gem1',    name: '보석 소환 상자', cost: 3000,  ic: '💠', desc: 'T2~T4 보석 랜덤 1개 (T4 토파즈 대박 연출!)' },
-  { id: 'protect', name: '강화 보호권 ×1', cost: 8000,  ic: '🛡', desc: '다음 강화 실패 시 탈릭/장비 파괴 완전 방지 (하드코어에서도 장비 보호!)' },
+  { id: 'protect', name: '강화 보호권 ×1', cost: 8000,  ic: '🛡', desc: '다음 강화 실패 시 각인석/장비 파괴 완전 방지 (하드코어에서도 장비 보호!)' },
   { id: 'boost',   name: '고속 채굴 부스터 (30분)', cost: 4000, ic: '⛏', desc: '자동 채굴 2배 속도(10초마다) + 발견 확률 35% + +4 오어 비중 상승!' },
   { id: 'race',    name: '종족 재선택권', cost: 30000, ic: '🔄', desc: '진행 초기화 없이 종족 변경 (고정 선택 감성은 유지, 다이아 목표!)' }
 ];
@@ -7091,7 +7212,7 @@ function showGatchaTalicResult(title, ids, sound) {
   }
   const legend = cards.some(c => c.cls === 'legend');
   const summary = Object.keys(got).map(t => `${TALICS[t].short} ×${got[t]}`).join(' · ');
-  openGacha(title, cards, `획득: <b>${esc(summary)}</b>${legend ? '<br>🌟 전설 등급 탈릭 등장!!' : ''}`, legend ? 'jackpot' : (sound || 'gacha'));
+  openGacha(title, cards, `획득: <b>${esc(summary)}</b>${legend ? '<br>🌟 전설 등급 각인석 등장!!' : ''}`, legend ? 'jackpot' : (sound || 'gacha'));
 }
 function shopBuy(id) {
   const item = SHOP_ITEMS.find(s => s.id === id); if (!item) return;
@@ -7101,10 +7222,10 @@ function shopBuy(id) {
   state.diamond -= item.cost; lsSet('diamond', state.diamond);
   sfx('buy'); updateHeader();
   if (id === 'talic1') {
-    showGatchaTalicResult('✨ 탈릭 소환 상자 — 1회 ✨', [rollBoxTalic()], 'gacha');
+    showGatchaTalicResult('✨ 각인석 소환 상자 — 1회 ✨', [rollBoxTalic()], 'gacha');
   } else if (id === 'talic5') {
     const ids = []; for (let i = 0; i < 5; i++) ids.push(rollBoxTalic());
-    showGatchaTalicResult('✨ 탈릭 소환 상자 — 5연 ✨', ids, 'gacha');
+    showGatchaTalicResult('✨ 각인석 소환 상자 — 5연 ✨', ids, 'gacha');
   } else if (id === 'gem1') {
     const t = rollBoxGem(); state.gems[t]++; lsSet('gem' + t, state.gems[t]);
     const cls = t === 4 ? 'legend' : (t === 3 ? 'epic' : 'rare');
@@ -7201,7 +7322,7 @@ function openRacePickModal() {
   const cost = SHOP_BY_ID.race.cost;
   if (state.diamond < cost) { toast(`💎 다이아가 부족합니다 (${fmtDia(cost)}💎)`, 'bad'); sfx('fail'); return; }
   const root = document.getElementById('modalRoot');
-  root.innerHTML = `<div class="modal-card"><h3>🔄 종족 재선택권 (${fmtDia(cost)}💎)</h3><p>진행·장비·탈릭은 그대로 두고 종족만 바꿉니다. 선택한 종족은 다시 고정됩니다.</p>
+  root.innerHTML = `<div class="modal-card"><h3>🔄 종족 재선택권 (${fmtDia(cost)}💎)</h3><p>진행·장비·각인석은 그대로 두고 종족만 바꿉니다. 선택한 종족은 다시 고정됩니다.</p>
     <div class="race-list">${RACE_IDS.map(id => { const r = RACES[id]; return `<button class="race-card ${id} ${state.race === id ? 'sel' : ''}" data-act="racePickPaid" data-race="${id}" ${state.race === id ? 'disabled' : ''}><span class="race-emblem">${raceEmblem(id)}</span><span class="race-info"><span class="race-name">${r.name} <em>${r.epithet}</em></span><span class="race-line">${r.statLine}</span></span></button>`; }).join('')}</div>
     <div class="modal-btns" style="margin-top:10px"><button class="btn ghost" data-act="modalNo">닫기</button></div></div>`;
   root.classList.add('open'); root.setAttribute('aria-hidden', 'false');
@@ -7309,7 +7430,7 @@ function achievementDefs() {
   return [
     { id: 'first_win', name: '첫 승리', desc: '아무 전투에서 1승', dia: 20, done: () => state.wins >= 1 },
     { id: 'pvp5', name: '랭킹전 5승', desc: '비동기 PvP에서 5승', dia: 50, done: () => state.pvpWins >= 5 },
-    { id: 'enhance4', name: '강화의 달인', desc: '탈릭 +4 달성', dia: 40, done: () => maxTalicLv() >= 4 },
+    { id: 'enhance4', name: '강화의 달인', desc: '각인석 +4 달성', dia: 40, done: () => maxTalicLv() >= 4 },
     { id: 'gold5000', name: '골드 부자', desc: '골드 5,000 보유', dia: 30, done: () => state.gold >= 5000 },
     { id: 'dia_tier', name: '다이아 티어', desc: 'LP 1600 달성 (다이아 티어)', dia: 60, done: () => state.lp >= 1600 }
   ];
@@ -7337,7 +7458,7 @@ function renderRank() {
   let pendingDia = 0; for (let i = state.claimedTier + 1; i <= curIdx; i++) pendingDia += TIERS[i].dia;
   const tierRows = TIERS.map((tr, i) => {
     const reached = i <= curIdx; const claimed = i <= state.claimedTier;
-    const boxTxt = tr.box === 'talic' ? ' + 탈릭 상자' : ' + 보석 상자';
+    const boxTxt = tr.box === 'talic' ? ' + 각인석 상자' : ' + 보석 상자';
     return `<div class="tier-reward-row ${reached ? 'reached' : ''} ${claimed ? 'claimed' : ''}"><span><b>${tierChipHtml(tr)}</b> ${tr.min}+ LP · 💎${tr.dia} · 🪙${tr.gold}${boxTxt}</span><span>${claimed ? '✅ 수령 완료' : (reached ? '🎁 수령 가능' : '🔒 ' + tr.min + ' LP')}</span></div>`;
   }).join('');
   const rr = rankRewardFor(myRank);
@@ -7376,7 +7497,7 @@ function renderRank() {
         <span class="prof-emblem prof-emblem-ill" style="--sk-aura:${equippedSkinDef(state.race).aura || RACES[state.race].color}"><img src="assets/skins/${equippedSkinFor(state.race)}.webp" alt="착용 스킨 일러스트" draggable="false"></span>
         <div class="prof-info">
           <span class="prof-nick"><span>${esc(state.nick)}</span> <button class="btn small ghost" data-act="nickEdit" style="min-height:32px;padding:2px 6px;font-size:10px">✏️ 변경</button></span>
-          <span class="prof-sub">${RACES[state.race].name} · 활 ${(BOW_BY_ID[state.bow] || BOWS[0]).name} · 탈릭 합 ${computeTalicSum()} · <span class="skin-badge" style="--sk:${equippedSkinDef(state.race).aura}">🎨 ${equippedSkinDef(state.race).name}</span></span>
+          <span class="prof-sub">${RACES[state.race].name} · 활 ${(BOW_BY_ID[state.bow] || BOWS[0]).name} · 각인석 합 ${computeTalicSum()} · <span class="skin-badge" style="--sk:${equippedSkinDef(state.race).aura}">🎨 ${equippedSkinDef(state.race).name}</span></span>
           <span class="prof-sub">${myRank ? `현재 <b style="color:#ffd166">${myRank}위</b> / ${total}명` : (rankCache ? '순위 집계 중' : '순위 불러오는 중…')} · 랭킹전 ${state.pvpWins}승 ${state.pvpLosses}패</span>
         </div>
         <div style="text-align:right"><div class="prof-lp">${state.lp}<small> LP</small></div><div>${tierChipHtml(t)}</div></div>
@@ -7463,7 +7584,7 @@ function showEnhanceOutcome(outcome, tid, er, msg, bonusDia) {
     }
   } else if (outcome === 'protect') {
     box.className = 'efx-box protect';
-    box.innerHTML = `<div class="efx-shield"></div><span class="efx-big">🛡✨</span><h4>보호권 발동!</h4><div class="efx-msg">푸른 방패가 탈릭을 지켜냈습니다<small>${esc(msg)}</small></div>`;
+    box.innerHTML = `<div class="efx-shield"></div><span class="efx-big">🛡✨</span><h4>보호권 발동!</h4><div class="efx-msg">푸른 방패가 각인석을 지켜냈습니다<small>${esc(msg)}</small></div>`;
   } else {
     box.className = 'efx-box fail';
     box.innerHTML = `<span class="efx-big">💥</span><h4>${outcome === 'break' ? '파괴…' : '강화 실패…'}</h4><div class="efx-msg">${esc(msg)}<small>다시 도전해 보세요! 성공률은 ${fmtPct(er.rate, rateDec(er.targetLv))}였습니다.</small></div>`;
@@ -7499,7 +7620,7 @@ function resolveEnhanceNow(slot, talic, er, useProtect) {
     return { outcome: 'success', msg, bonusDia };
   }
   if (useProtect) {
-    lastEnhance = { ok: false, msg: `🛡 보호권 발동! 강화 실패 — 푸른 방패가 ${def.name}을(를) 지켜냈습니다 (탈릭 유지).` };
+    lastEnhance = { ok: false, msg: `🛡 보호권 발동! 강화 실패 — 푸른 방패가 ${def.name}을(를) 지켜냈습니다 (각인석 유지).` };
     sfx('shield');
     return { outcome: 'protect', msg: lastEnhance.msg };
   }
@@ -7896,6 +8017,7 @@ function init() {
     glowForLv, glowLvOf, playerGlowMap, drawHero, drawHeroPreview,
     /* v8 */ SKIN_SPRITES, skinSprite, preloadSkinSprites, testGrantResources, testSetGlow,
     /* v9 */ bowAnchorWorld, bowOrigin, bowLaunchAngle, bowTriggerRelease, cdActive, startCountdown, BOW_ANCHOR,
+    /* v11 */ SKIN_DRAW_IDS, SKIN_DRAW_SPRITES, skinDrawSprite, drawSpriteRect, SPRITE_DRAW_K, computeHeroPose, fighterDrawPoseActive, BOW_ANCHOR_DRAW,
     /* v10 온라인 1:1 */ online: onlineDebugApi(), net: () => window.AOGNet
   };
   /* v5: 랭킹판 동기화(열려 있으면 조용히 갱신) — 정적 호스팅(GitHub Pages)에선 생략 */
@@ -7911,6 +8033,7 @@ const ONLINE = {
   open: false, phase: 'lobby',            // lobby | room-wait | room | battle | over
   transport: null, role: null, room: null, uid: '',
   peer: null, meReady: false, peerReady: false, quick: false, queuePos: 0,
+  auto: null, autoFlow: false, botMatch: false,   // v11: 원탭 자동 매칭(10초 → AI 봇 폴백)
   status: 'idle', error: '', rtt: 0, offset: 0, connected: false,
   serverOnline: false, wsUrl: '', board: null, boardAt: 0, boardDirty: true, boardLoading: false,
   snapPrev: null, snapCur: null, snapAt: 0, snapGap: 40,
@@ -7939,6 +8062,38 @@ function onlineStakes(myLp, oppLp) {
   const myWin = onlineEloDelta(myLp, oppLp);
   const oppWin = onlineEloDelta(oppLp, myLp);
   return { myWin, myLose: -oppWin, oppWin, oppLose: -myWin };
+}
+/* v11: AI 봇 연습 매치 — 승리 +8~+12(기본 +10, 상대가 강할수록 가산) / 패배 -5 (최소 0 LP 하한) */
+function botWinDelta(myLp, botLp) {
+  const diff = (Number(botLp) || 1000) - (Number(myLp) || 1000);
+  return clamp(10 + Math.round(diff / 120), 8, 12);
+}
+function botLoseDelta(myLp) {
+  return -Math.min(5, Math.max(0, Math.floor(Number(myLp) || 0)));
+}
+const BOT_NICK_POOL = ['새벽의 궁수', '붉은 화살', '달빛 사수', '강철의 노바', '그림자 활잡이', '별을 쏘는 자', '황혼의 궁', '서리바람', '정오의 사수', '번개 화살', '고요한 활시위', '은빛 궁수', '청람의 사수', '적월의 궁수'];
+function onlineMakeBot() {
+  const myLp = clamp(Number(state.lp) || 1000, 0, 4000);
+  const race = RACE_IDS[Math.floor(Math.random() * RACE_IDS.length)];
+  const skins = SKINS[race] || [];
+  const sk = skins[Math.floor(Math.random() * skins.length)] || { id: SKIN_DEFAULT[race] };
+  const decks = PRESETS.map(p => p.deck).concat([AI_SETS.pursuer.deck, AI_SETS.master.deck]);
+  const deck = decks[Math.floor(Math.random() * decks.length)].slice(0, 5);
+  const bows = ['apprentice', 'feather', 'flame', 'twin', 'radiant'];
+  const lp = clamp(myLp + Math.round(Math.random() * 140 - 70), 0, 4000);
+  let nick = BOT_NICK_POOL[Math.floor(Math.random() * BOT_NICK_POOL.length)];
+  if (nick === state.nick) nick = BOT_NICK_POOL[(BOT_NICK_POOL.indexOf(nick) + 1) % BOT_NICK_POOL.length];
+  return {
+    uid: 'bot-' + Math.random().toString(36).slice(2, 8), nick, race, bow: bows[Math.floor(Math.random() * bows.length)],
+    talicSum: clamp(Math.round((lp - 600) / 70), 0, 30), deck, lp, skin: sk.id, pvpWins: 0, pvpLosses: 0, bot: true
+  };
+}
+/* 현재 티어 구간 내 진행률 (결과 모달 LP 게이지) */
+function tierProgressOf(lp) {
+  const i = tierIndex(Math.max(0, Number(lp) || 0));
+  const cur = TIERS[i], next = TIERS[i + 1] || null;
+  const frac = next ? clamp((lp - cur.min) / Math.max(1, next.min - cur.min), 0, 1) : 1;
+  return { cur, next, frac };
 }
 function onlineMyProfile() {
   return {
@@ -7970,6 +8125,8 @@ function onlineBadgeInfo() {
   const st = ONLINE.status || 'idle';
   const rtt = Math.round(ONLINE.rtt || 0);
   const tr = ONLINE.transport === 'ws' ? 'WS 서버' : 'P2P 직결';
+  if (ONLINE.auto && ONLINE.auto.phase === 'searching') return { cls: 'wait', txt: '⚡ 자동 매칭 상대 찾는 중…' };
+  if (ONLINE.auto && ONLINE.auto.phase === 'found') return { cls: 'ok', txt: ONLINE.auto.bot ? '🤖 AI 봇 매칭 완료' : '✓ 상대 발견!' };
   if (ONLINE.quick && st === 'searching') return { cls: 'wait', txt: '🔎 랜덤 매칭 대기 중…' };
   if (st === 'connecting') return { cls: 'wait', txt: `연결 중… (${ONLINE.transport === 'ws' ? 'WS 서버' : 'P2P'})` };
   if (st === 'waiting') {
@@ -7993,12 +8150,15 @@ function onlinePaintBadges() {
 function onlineCtaHtml() {
   const b = onlineBadgeInfo();
   const live = ['connected', 'waiting', 'searching', 'connecting', 'reconnecting'].includes(ONLINE.status);
-  let sub = '방 만들기 → 6자리 코드·초대 링크 → 상대 접속 즉시 P2P 직결 · 3·2·1·FIGHT! 동시 시작 · LP 랭킹 반영';
+  let sub = '원탭 자동 매칭 → 같은 시간에 누른 플레이어와 즉시 대전 · 10초 안에 없으면 AI 봇 연습 매치 · 승리 시 LP 상승';
   if (live && ONLINE.room) sub = `방 ${ONLINE.room} 진행 중 — ${b.txt}`;
   else if (live) sub = b.txt;
   return `<div class="panel online-cta">
-    <div class="online-cta-info"><b>🌐 실시간 온라인 1:1</b><small>${esc(sub)}</small></div>
-    <button class="btn primary" data-act="tab" data-tab="online">온라인 대전 →</button>
+    <div class="online-cta-info"><b>⚡ 실시간 온라인 대전</b><small>${esc(sub)}</small></div>
+    <div class="online-cta-btns">
+      <button class="btn primary" data-act="onlineAuto">⚡ 자동 매칭</button>
+      <button class="btn small" data-act="tab" data-tab="online">온라인 1:1 →</button>
+    </div>
   </div>`;
 }
 function refreshOnlineViews() {
@@ -8031,7 +8191,7 @@ function onlinePeerCardHtml(p, label) {
   return `<div class="online-opp">
     <img src="${skinSpriteSrc(skinId)}" alt="">
     <div class="op-info"><b>${esc(p.nick || '상대')} <span class="tier-chip ${t.code}">${t.name}</span></b>
-    <small>${label || ''}${RACES[race].name} · ${t.name} ${p.lp || 1000} LP · 활 ${esc((BOW_BY_ID[p.bow] || BOWS[0]).name)} · 탈릭 +${p.talicSum || 0}</small></div>
+    <small>${label || ''}${RACES[race].name} · ${t.name} ${p.lp || 1000} LP · 활 ${esc((BOW_BY_ID[p.bow] || BOWS[0]).name)} · 각인석 +${p.talicSum || 0}</small></div>
   </div>`;
 }
 function onlineBoardHtml() {
@@ -8084,10 +8244,15 @@ function renderOnline() {
     const wsVal = ONLINE.wsInputDraft != null ? ONLINE.wsInputDraft : wsUrl;
     body = `
       <div class="online-actions">
-        <button class="btn primary big" data-act="onlineCreate" ${busy ? 'disabled' : ''}>🏠 방 만들기 — 6자리 코드 발급</button>
+        <button class="btn primary big" data-act="onlineAuto" ${busy ? 'disabled' : ''}>⚡ 실시간 온라인 대전 — 원탭 자동 매칭</button>
+      </div>
+      <div class="online-help">누르는 즉시 <b>같은 시간대</b>의 플레이어와 자동으로 매칭됩니다(10초 제한). 10초 안에 실제 플레이어가 없으면 <b>AI 봇</b>과 연습 매치로 바로 시작합니다 — 상대가 봇임은 HUD·결과에 표시됩니다.</div>
+      <div class="sub-title">🏠 친구와 방 코드로 대전</div>
+      <div class="online-actions">
+        <button class="btn" data-act="onlineCreate" ${busy ? 'disabled' : ''}>🏠 방 만들기 — 6자리 코드 발급</button>
       </div>
       <div class="online-field">
-        <input id="onlineRoomInput" type="text" autocomplete="off" spellcheck="false" maxlength="12" placeholder="방 코드 입력 (예: AOG-742)" value="${esc(ONLINE.pendingRoomInput || '')}">
+        <input id="onlineRoomInput" type="text" autocomplete="off" spellcheck="false" maxlength="12" placeholder="방 코드 입력 (예: ARC-742)" value="${esc(ONLINE.pendingRoomInput || '')}">
         <button class="btn primary" data-act="onlineJoin" ${busy ? 'disabled' : ''}>입장</button>
       </div>
       <div class="online-actions">
@@ -8239,7 +8404,7 @@ function onlineJoin(rawCode) {
   ensureAudio();
   const net = window.AOGNet; if (!net) return;
   const code = net.normCode(rawCode);
-  if (!code) { toast('방 코드 형식이 올바르지 않습니다 (예: AOG-742)', 'bad'); return; }
+  if (!code) { toast('방 코드 형식이 올바르지 않습니다 (예: ARC-742)', 'bad'); return; }
   if (needsRaceGate()) { ONLINE.pendingRoom = code; toast('종족을 먼저 선택해 주세요 — 확정 후 자동 입장합니다', ''); openRaceGate(); return; }
   ONLINE.error = ''; ONLINE.meReady = false; ONLINE.peerReady = false; ONLINE.peer = null;
   ONLINE.room = null; ONLINE.phase = 'lobby'; ONLINE.lastSentDir = 0; ONLINE.seq = 0;
@@ -8274,6 +8439,159 @@ function onlineQuick() {
     ONLINE.status = 'searching'; renderOnline();
   }).catch((e) => { ONLINE.quick = false; onlineHandleConnectError(e); });
 }
+
+/* ===== v11: 원탭 자동 매칭 — 같은 시간대 실제 유저(WS 큐 / P2P 고정 로비 슬롯) → 10초 후 AI 봇 폴백 ===== */
+const AUTO_MATCH_MS = 10000, AUTO_FOUND_MS = 600;
+function onlineAutoEl() { return document.getElementById('autoMatchOverlay'); }
+function onlineAutoStop(hide) {
+  if (ONLINE.auto && ONLINE.auto.timer) clearInterval(ONLINE.auto.timer);
+  ONLINE.auto = null;
+  if (hide !== false) { const el = onlineAutoEl(); if (el) { el.classList.add('hidden'); el.innerHTML = ''; } }
+}
+function onlineAutoPaint() {
+  const el = onlineAutoEl(); const a = ONLINE.auto;
+  if (!el) return;
+  if (!a) { el.classList.add('hidden'); el.innerHTML = ''; return; }
+  if (a.phase === 'searching') {
+    const sec = Math.min(AUTO_MATCH_MS / 1000, Math.floor((performance.now() - a.t0) / 1000));
+    const modeTxt = a.mode === 'ws' ? 'WS 서버 FIFO 큐' : 'P2P 고정 로비 슬롯';
+    el.innerHTML = `<div class="automm-card">
+      <div class="automm-ring">⚡</div>
+      <h3>실시간 상대 찾는 중…</h3>
+      <div class="automm-clock" data-auto-clock="1">(${sec}/10초)</div>
+      <div class="automm-sub">같은 시간에 누른 플레이어와 자동으로 매칭됩니다 · ${modeTxt}<br>10초 안에 상대가 없으면 <b>AI 봇</b>과 연습 매치로 바로 시작합니다.</div>
+      <button class="btn ghost" data-act="onlineAutoCancel">매칭 취소</button>
+    </div>`;
+  } else if (a.phase === 'found') {
+    const p = a.found || {};
+    const t = tierOf(p.lp || 1000);
+    el.innerHTML = `<div class="automm-card found">
+      <div class="automm-ring">✓</div>
+      <h3>상대 발견!</h3>
+      <div class="automm-opp">${esc(p.nick || '상대')} · ${RACES[p.race] ? RACES[p.race].short + '족' : ''} · <b>${t.name} ${p.lp || 1000} LP</b>${a.bot ? '<span class="automm-tag">🤖 AI 봇 · 연습 매치</span>' : ''}</div>
+      <div class="automm-sub">${a.bot ? '연습 매치(AI 봇) — 승리 시 LP가 상승합니다.' : '곧 3 → 2 → 1 → FIGHT! 로 시작합니다…'}</div>
+    </div>`;
+  }
+  el.classList.remove('hidden');
+}
+function onlineAutoStart(mode) {
+  const a = ONLINE.auto;
+  if (a && a.timer) clearInterval(a.timer);
+  ONLINE.auto = { mode, phase: 'searching', t0: performance.now(), found: null, bot: false, timer: 0 };
+  ONLINE.auto.timer = setInterval(onlineAutoTick, 120);
+  onlineAutoPaint();
+}
+function onlineAutoTick() {
+  const a = ONLINE.auto;
+  if (!a || a.phase !== 'searching') return;
+  const elapsed = performance.now() - a.t0;
+  if (elapsed >= AUTO_MATCH_MS) { onlineAutoBotFallback(); return; }
+  const el = onlineAutoEl();
+  const clock = el ? el.querySelector('[data-auto-clock]') : null;
+  if (clock) clock.textContent = `(${Math.min(10, Math.floor(elapsed / 1000))}/10초)`;
+}
+function onlineAuto() {
+  const net = window.AOGNet; if (!net) return;
+  ensureAudio();
+  if (G && G.mode === 'online' && G.phase === 'over') { exitBattle(); setTab('online'); }   // 결과 모달에서 다시 자동 매칭
+  if (needsRaceGate()) { toast('종족을 먼저 선택해 주세요 — 확정 후 자동 매칭을 시작합니다', ''); openRaceGate(); return; }
+  onlineAutoStop(true);
+  ONLINE.error = ''; ONLINE.peer = null; ONLINE.meReady = false; ONLINE.peerReady = false; ONLINE.quick = false; ONLINE.room = null; ONLINE.role = null;
+  ONLINE.botMatch = false; ONLINE.autoFlow = true; ONLINE.phase = 'lobby';
+  net.setIdentity(ONLINE.uid, state.nick, onlineMyProfile());
+  const useWs = !!(net.useWs() && ONLINE.serverOnline);
+  onlineAutoStart(useWs ? 'ws' : 'p2p');
+  if (currentTab === 'online') renderOnline();
+  if (useWs) {
+    net.quickMatch().then(() => {
+      if (!ONLINE.auto) return;
+      net.send({ type: 'hello', uid: ONLINE.uid, nick: state.nick, profile: onlineMyProfile() });
+      net.send({ type: 'quick', uid: ONLINE.uid, nick: state.nick, profile: onlineMyProfile() });
+      ONLINE.status = 'searching'; renderOnline();
+    }).catch(() => {
+      if (!ONLINE.auto) return;
+      ONLINE.auto.mode = 'p2p'; onlineAutoPaint();
+      onlineAutoP2P();
+    });
+  } else {
+    onlineAutoP2P();
+  }
+}
+function onlineAutoP2P() {
+  const net = window.AOGNet;
+  if (!net || !net.quickAutoP2P) { onlineAutoBotFallback(); return; }
+  net.quickAutoP2P().then((r) => {
+    if (!ONLINE.auto || ONLINE.auto.phase !== 'searching') return;
+    ONLINE.role = r.role; ONLINE.room = r.room; ONLINE.phase = r.role === 'host' ? 'room-wait' : 'lobby';
+    if (r.role === 'guest') net.send({ type: 'join', room: r.room, uid: ONLINE.uid, profile: onlineMyProfile() });
+    onlineAutoPaint();
+  }).catch(() => { /* 취소되었거나 슬롯 없음 → 타임아웃 시 봇 폴백 */ });
+}
+function onlineAutoCancel() {
+  const net = window.AOGNet;
+  onlineAutoStop(true);
+  ONLINE.autoFlow = false;
+  ONLINE.phase = 'lobby'; ONLINE.room = null; ONLINE.role = null; ONLINE.quick = false;
+  if (net) { if (net.autoMatchCancel) net.autoMatchCancel(); else net.leave(false); }
+  toast('자동 매칭을 취소했습니다', '');
+  if (currentTab === 'online') renderOnline();
+  refreshOnlineViews();
+}
+function onlineAutoFound(extra) {
+  const a = ONLINE.auto; if (!a || a.phase !== 'searching') return;
+  if (a.timer) { clearInterval(a.timer); a.timer = 0; }
+  a.phase = 'found'; a.found = ONLINE.peer || extra || {}; a.bot = false;
+  sfx('join');
+  onlineAutoPaint();
+  setTimeout(() => { if (ONLINE.auto === a && a.phase === 'found') onlineAutoReady(); }, AUTO_FOUND_MS);
+}
+function onlineAutoReady() {
+  if (!ONLINE.autoFlow) return;
+  if (ONLINE.meReady || !ONLINE.peer) return;
+  if (!ONLINE.connected) return;
+  onlineReady();
+  onlineAutoStop(true);   // "상대 발견!" 오버레이 닫기 (autoFlow 는 유지)
+}
+function onlineAutoBotFallback() {
+  const net = window.AOGNet;
+  const a = ONLINE.auto;
+  if (!a) return;
+  if (a.timer) clearInterval(a.timer);
+  a.phase = 'found'; a.bot = true;
+  a.found = onlineMakeBot();
+  ONLINE.peer = a.found; ONLINE.botMatch = true; ONLINE.autoFlow = true;
+  ONLINE.meReady = false; ONLINE.peerReady = false;
+  ONLINE.role = 'host';
+  /* 검색 중이던 연결 정리: WS 는 큐 취소만(서버 랭킹 반영 위해 연결 유지), P2P 는 종료 */
+  try {
+    if (a.mode === 'ws' && net && net.useWs() && net.state.connected) net.send({ type: 'cancel' });
+    else if (net) net.leave(false);
+  } catch (e) {}
+  ONLINE.transport = 'bot';
+  ONLINE.connected = false;
+  sfx('join');
+  onlineAutoPaint();
+  setTimeout(() => {
+    if (ONLINE.auto !== a) return;
+    onlineAutoStop(true);
+    ONLINE.autoFlow = false;
+    beginOnlineBattle('host', { bot: true });
+  }, AUTO_FOUND_MS);
+}
+function onlineApplyBotRankUpdate(msg) {
+  if (!msg || !msg.me) return;
+  const d = (typeof msg.actualDelta === 'number') ? msg.actualDelta : (Number(msg.delta) || 0);
+  const before = msg.before != null ? msg.before : state.lp;
+  onlineApplyServerMe(msg.me);
+  ONLINE.boardDirty = true;
+  if (G && G.mode === 'online' && G.rewards) {
+    G.rewards.lp = d; G.rewards.lpBefore = before; G.rewards.lpAfter = state.lp; G.rewards.serverConfirmed = true;
+    if (G.phase === 'over') { try { showResultOverlay(); } catch (e) {} }
+  }
+  toast(`🏆 서버 랭킹 확정 — LP ${d > 0 ? '+' : ''}${d} (${state.lp} · ${tierOf(state.lp).name})`, d >= 0 ? 'good' : 'bad');
+  if (currentTab === 'online') renderOnline();
+  if (currentTab === 'rank') { try { fetchLeaderboard(); } catch (e) {} }
+}
 function onlineReady() {
   if (!G && !ONLINE.peer) { toast('상대가 입장해야 READY 할 수 있습니다', 'bad'); return; }
   if (!ONLINE.connected) { toast('상대 연결이 없습니다', 'bad'); return; }
@@ -8302,6 +8620,7 @@ function onlineCopyCode() { if (ONLINE.room) onlineCopyText(ONLINE.room, '방 �
 function onlineLeave(notify) {
   const net = window.AOGNet;
   const inBattle = !!(G && G.mode === 'online');
+  onlineAutoStop(false); ONLINE.autoFlow = false; ONLINE.botMatch = false;
   ONLINE.phase = 'lobby'; ONLINE.meReady = false; ONLINE.peerReady = false; ONLINE.peer = null; ONLINE.quick = false;
   ONLINE.room = null; ONLINE.role = null; ONLINE.snapPrev = null; ONLINE.snapCur = null; ONLINE.snapAt = 0; ONLINE.lastSnapAt = 0;
   if (inBattle) { G = null; lastFrame = 0; clearInputs(); hideOverlay(); showLobby(); }
@@ -8362,6 +8681,7 @@ function onlineOnMessage(msg) {
         onlineSend({ type: 'welcome', room: ONLINE.room, profile: onlineMyProfile() });
         sfx('join'); toast('상대가 입장했습니다: ' + ONLINE.peer.nick, 'good');
         renderOnline(); refreshOnlineViews();
+        if (ONLINE.auto) onlineAutoFound();
       }
       break;
     case 'welcome':            // P2P: 게스트가 호스트의 welcome 수신
@@ -8371,12 +8691,14 @@ function onlineOnMessage(msg) {
         ONLINE.peerReady = false; ONLINE.phase = 'room';
         toast('방에 입장했습니다: ' + ONLINE.peer.nick, 'good');
         renderOnline(); refreshOnlineViews();
+        if (ONLINE.auto) onlineAutoFound();
       }
       break;
     case 'ready':
       ONLINE.peerReady = !!msg.ready;
       if (msg.profile && !ONLINE.peer) ONLINE.peer = normPeer(msg.profile);
       renderOnline();
+      if (ONLINE.autoFlow && !ONLINE.meReady && msg.ready) onlineAutoReady();
       if (ONLINE.role === 'host' && ONLINE.meReady && ONLINE.peerReady && ONLINE.connected) onlineHostStart();
       break;
     case 'start':
@@ -8424,9 +8746,11 @@ function onlineOnMessage(msg) {
       if (window.AOGNet) window.AOGNet.setRoom(msg.room, ONLINE.role);
       sfx('join'); toast('매칭 성사! ' + ONLINE.peer.nick + ' (' + (msg.room || '') + ')', 'good');
       renderOnline(); refreshOnlineViews();
+      if (ONLINE.auto) onlineAutoFound();
       break;
     case 'queue':
-      ONLINE.quick = !!msg.in; ONLINE.queuePos = msg.pos || 0;
+      if (!ONLINE.auto) ONLINE.quick = !!msg.in;
+      ONLINE.queuePos = msg.pos || 0;
       renderOnline();
       break;
     case 'peerLeft':
@@ -8434,6 +8758,9 @@ function onlineOnMessage(msg) {
       break;
     case 'rankUpdate':
       onlineApplyRankUpdate(msg);
+      break;
+    case 'botRankUpdate':
+      onlineApplyBotRankUpdate(msg);
       break;
     case 'error':
       ONLINE.error = msg.code || 'server_error';
@@ -8460,7 +8787,7 @@ function onlineApplyRankUpdate(msg) {
   ONLINE.boardDirty = true;
   const d = (typeof delta === 'number') ? delta : (state.lp - before);
   if (G && G.mode === 'online' && G.rewards) {
-    G.rewards.lp = d;
+    G.rewards.lp = d; G.rewards.lpBefore = state.lp - d; G.rewards.lpAfter = state.lp; G.rewards.serverConfirmed = true;
     if (G.phase === 'over') { try { showResultOverlay(); } catch (e) {} }
   }
   if (d) toast(`🏆 서버 랭킹 확정 — LP ${d > 0 ? '+' : ''}${d} (${state.lp} · ${tierOf(state.lp).name})`, d > 0 ? 'good' : 'bad');
@@ -8486,9 +8813,11 @@ function onlinePeerLeft() {
 }
 
 /* ---------- 대전 시작 ---------- */
-function beginOnlineBattle(role) {
+function beginOnlineBattle(role, opts) {
   if (G) return;
   ensureAudio();
+  opts = opts || {};
+  const isBot = !!opts.bot;
   const opp = ONLINE.peer || { nick: '상대', race: 'demon', lp: 1000, bow: 'apprentice', talicSum: 0, deck: DEFAULT_DECK.slice(), skin: SKIN_DEFAULT.demon };
   const myRace = state.race;
   const enemyRace = RACES[opp.race] ? opp.race : (RACE_IDS.filter(r => r !== myRace)[0] || 'demon');
@@ -8501,7 +8830,9 @@ function beginOnlineBattle(role) {
   setupSkills(enemy, eDeck.length ? eDeck : AI_SETS[state.diff].deck, false);
   player.skinId = equippedSkinFor(myRace);
   enemy.skinId = (opp.skin && findSkin(opp.skin)) ? opp.skin : SKIN_DEFAULT[enemyRace];
-  const stakes = onlineStakes(state.lp, opp.lp || 1000);
+  const stakes = isBot
+    ? { myWin: botWinDelta(state.lp, opp.lp || 1000), myLose: botLoseDelta(state.lp), oppWin: 0, oppLose: 0 }
+    : onlineStakes(state.lp, opp.lp || 1000);
   G = {
     mode: 'online', day: 0, war: null, rank: null,
     round: 1, phase: 'fight', t: 0, rt: 0, timeLeft: 75, hitstop: 0, ambT: 0,
@@ -8510,7 +8841,7 @@ function beginOnlineBattle(role) {
     combo: { hits: 0, evades: 0, t: 0 }, bubbles: [], bolts: [], fx: [], cages: [],
     flash: 0, slowmo: 0, zoom: 1, kickX: 0, kickY: 0, sayCd: { player: 0, enemy: 0 }, comboSpin: 0,
     cd: { t: 0, dur: CD_DUR, step: 0, beeped: false, go: false },
-    online: { role, opp: Object.assign({}, opp), stakes, remote: { dir: 0, queue: [] } }
+    online: { role, opp: Object.assign({}, opp), stakes, bot: isBot, remote: { dir: 0, queue: [] } }
   };
   ONLINE.phase = 'battle';
   ONLINE.lastSnapAt = 0; ONLINE.snapPrev = null; ONLINE.snapCur = null; ONLINE.snapAt = 0; ONLINE.snapGap = 40;
@@ -8521,7 +8852,7 @@ function beginOnlineBattle(role) {
   ONLINE.stats.startAt = performance.now(); ONLINE.stats.endAt = 0;
   if (currentTab !== 'battle') setTab('battle');
   showStage(); resizeCanvas(); hideOverlay(); buildSkillBar(); updateBattleChrome(); updateHud();
-  addBanner(`온라인 1:1 — ${opp.nick || '상대'} (${RACES[enemyRace].short}족 · ${opp.lp || 1000} LP)`);
+  addBanner(isBot ? `연습 매치 — ${opp.nick || 'AI 봇'} (AI 봇 · ${RACES[enemyRace].short}족 · ${opp.lp || 1000} LP)` : `온라인 1:1 — ${opp.nick || '상대'} (${RACES[enemyRace].short}족 · ${opp.lp || 1000} LP)`);
 }
 function onlineHostStart() {
   if (G || ONLINE.phase === 'battle') return;
@@ -8827,32 +9158,44 @@ function onlineEndBattle(win, label, reason) {
     }
     return;
   }
-  /* 호스트 권한: 최종 결과 확정 → 게스트에 result 전송 */
+  /* 호스트 권한: 최종 결과 확정 → 게스트에 result 전송 (봇 연습 매치는 로컬 확정 + WS 서버 랭킹 반영) */
   clearInputs(); G.player.moveDir = 0; G.player.windup = 0;
   G.phase = 'over';
+  const isBot = !!on.bot;
   const stk = on.stakes || onlineStakes(state.lp, on.opp ? on.opp.lp : 1000);
   const myDelta = win ? stk.myWin : stk.myLose;
-  const oppDelta = win ? stk.oppLose : stk.oppWin;
-  const rewards = { gold: 0, ores: {}, dayRes: null, dia: 0, lp: myDelta };
+  const oppDelta = isBot ? 0 : (win ? stk.oppLose : stk.oppWin);
+  const lpBefore = state.lp;
+  const rewards = { gold: 0, ores: {}, dayRes: null, dia: 0, lp: myDelta, lpBefore, lpAfter: state.lp };
   if (win) {
-    state.wins++; state.pvpWins++; lsSet('wins', state.wins); lsSet('pvpWins', state.pvpWins);
+    state.wins++; if (!isBot) state.pvpWins++; lsSet('wins', state.wins); if (!isBot) lsSet('pvpWins', state.pvpWins);
     state.lp = clamp(state.lp + myDelta, 0, 4000); lsSet('lp', state.lp);
-    rewards.gold = 160; rewards.dia = 10; state.diamond += rewards.dia; lsSet('diamond', state.diamond);
+    rewards.gold = isBot ? 120 : 160; rewards.dia = isBot ? 6 : 10; state.diamond += rewards.dia; lsSet('diamond', state.diamond);
   } else {
-    state.losses++; state.pvpLosses++; lsSet('losses', state.losses); lsSet('pvpLosses', state.pvpLosses);
+    state.losses++; if (!isBot) state.pvpLosses++; lsSet('losses', state.losses); if (!isBot) lsSet('pvpLosses', state.pvpLosses);
     state.lp = clamp(state.lp + myDelta, 0, 4000); lsSet('lp', state.lp);
-    if (label !== '포기') rewards.gold = 40;
+    rewards.gold = isBot ? 30 : (label !== '포기' ? 40 : 0);
   }
+  rewards.lp = state.lp - lpBefore; rewards.lpAfter = state.lp;
   state.gold += rewards.gold; lsSet('gold', state.gold);
   bumpDailyMission('plays');
   G.rewards = rewards;
-  G.result = { win, label: win ? '온라인 승리' : (label === '포기' ? '포기' : '온라인 패배'), reason: reason || '' };
+  G.result = { win, label: win ? (isBot ? '연습 매치 승리' : '온라인 승리') : (label === '포기' ? '포기' : (isBot ? '연습 매치 패배' : '온라인 패배')), reason: reason || '', bot: isBot };
   ONLINE.phase = 'over'; ONLINE.stats.endAt = performance.now();
-  onlineSend({
-    type: 'result', winner: win ? 'host' : 'guest', hostDelta: myDelta, guestDelta: oppDelta,
-    label: G.result.label, reason: reason || ''
-  });
-  if (ONLINE.transport === 'ws' && ONLINE.connected) { try { window.AOGNet.send({ type: 'report', winner: win ? 'host' : 'guest', reason: reason || '' }); } catch (e) {} }
+  if (isBot) {
+    ONLINE.connected = false;
+    const net = window.AOGNet;
+    /* WS 서버에 연결돼 있으면 봇 연습 매치 LP 도 서버 랭킹에 반영 */
+    if (net && net.useWs() && net.state.connected) {
+      try { net.send({ type: 'botResult', win, botLp: on.opp ? on.opp.lp : 1000, uid: ONLINE.uid, nick: state.nick, profile: onlineMyProfile() }); } catch (e) {}
+    }
+  } else {
+    onlineSend({
+      type: 'result', winner: win ? 'host' : 'guest', hostDelta: myDelta, guestDelta: oppDelta,
+      label: G.result.label, reason: reason || ''
+    });
+    if (ONLINE.transport === 'ws' && ONLINE.connected) { try { window.AOGNet.send({ type: 'report', winner: win ? 'host' : 'guest', reason: reason || '' }); } catch (e) {} }
+  }
   sfx(win ? 'win' : 'lose');
   updateHeader(); renderWarStrip();
   showResultOverlay();
@@ -8864,7 +9207,8 @@ function onlineGuestResult(msg) {
   G.phase = 'over';
   const guestWon = msg.winner === 'guest';
   const delta = Number(msg.guestDelta) || 0;
-  const rewards = { gold: 0, ores: {}, dayRes: null, dia: 0, lp: delta };
+  const lpBefore = state.lp;
+  const rewards = { gold: 0, ores: {}, dayRes: null, dia: 0, lp: delta, lpBefore, lpAfter: state.lp };
   if (guestWon) {
     state.wins++; state.pvpWins++; state.lp = clamp(state.lp + delta, 0, 4000);
     rewards.gold = 160; rewards.dia = 10; state.diamond += 10;
@@ -8875,6 +9219,7 @@ function onlineGuestResult(msg) {
   state.gold += rewards.gold;
   lsSet('wins', state.wins); lsSet('losses', state.losses); lsSet('pvpWins', state.pvpWins); lsSet('pvpLosses', state.pvpLosses);
   lsSet('lp', state.lp); lsSet('diamond', state.diamond); lsSet('gold', state.gold);
+  rewards.lp = state.lp - lpBefore; rewards.lpAfter = state.lp;
   bumpDailyMission('plays');
   G.rewards = rewards;
   G.result = { win: guestWon, label: guestWon ? '온라인 승리' : (msg.label === '포기' ? '포기' : '온라인 패배'), reason: msg.reason || '' };
@@ -8887,12 +9232,13 @@ function onlineGuestForfeitWin(reason) {
   const on = G.online || {};
   const stk = on.stakes || onlineStakes(state.lp, on.opp ? on.opp.lp : 1000);
   const delta = stk.myWin;
+  const lpBefore = state.lp;
   clearInputs(); G.phase = 'over';
   state.wins++; state.pvpWins++; state.lp = clamp(state.lp + delta, 0, 4000);
   lsSet('wins', state.wins); lsSet('pvpWins', state.pvpWins); lsSet('lp', state.lp);
   state.gold += 160; lsSet('gold', state.gold);
   state.diamond += 10; lsSet('diamond', state.diamond);
-  G.rewards = { gold: 160, ores: {}, dayRes: null, dia: 10, lp: delta };
+  G.rewards = { gold: 160, ores: {}, dayRes: null, dia: 10, lp: state.lp - lpBefore, lpBefore, lpAfter: state.lp };
   G.result = { win: true, label: '온라인 승리', reason: reason || '상대 연결 끊김 — 몰수승' };
   ONLINE.phase = 'over'; ONLINE.stats.endAt = performance.now();
   if (ONLINE.transport === 'ws' && ONLINE.connected) { try { window.AOGNet.send({ type: 'report', winner: 'guest', reason: '포기' }); } catch (e) {} }
@@ -8900,7 +9246,9 @@ function onlineGuestForfeitWin(reason) {
 }
 function onlineAfterBattle() {
   ONLINE.meReady = false; ONLINE.peerReady = false;
-  if (ONLINE.connected) ONLINE.phase = 'room';
+  ONLINE.autoFlow = false;
+  if (ONLINE.botMatch) { ONLINE.botMatch = false; ONLINE.peer = null; ONLINE.role = null; ONLINE.room = null; ONLINE.phase = 'lobby'; }
+  else if (ONLINE.connected) ONLINE.phase = 'room';
   else if (ONLINE.phase === 'battle' || ONLINE.phase === 'over') ONLINE.phase = 'lobby';
   setTimeout(() => { try { renderOnline(); refreshOnlineViews(); } catch (e) {} }, 0);
 }
@@ -8908,27 +9256,46 @@ function showOnlineResultOverlay(r, rw) {
   const on = G.online || {};
   const opp = on.opp || {};
   const isHost = on.role === 'host';
+  const isBot = !!on.bot;
+  const lpDelta = Number(rw.lp) || 0;
+  const lpAfter = state.lp;
+  const lpBefore = (rw.lpBefore != null) ? rw.lpBefore : clamp(lpAfter - lpDelta, 0, 4000);
   const chips = [];
   if (rw.gold > 0) chips.push(`<span class="rchip gem4">🪙 +${rw.gold} G</span>`);
   if (rw.dia > 0) chips.push(`<span class="rchip legend">💎 +${rw.dia} 다이아</span>`);
-  chips.push(`<span class="rchip gem${(rw.lp || 0) >= 0 ? 4 : 1}">🏆 LP ${(rw.lp || 0) >= 0 ? '+' : ''}${rw.lp || 0} → ${state.lp} ${tierOf(state.lp).name}</span>`);
-  const title = r.win ? '🏆 온라인 1:1 승리!' : (r.label === '포기' ? '전투 포기' : '온라인 1:1 패배…');
-  const tr = ONLINE.transport === 'ws' ? 'WS 서버' : 'P2P 직결';
-  let note = `상대: <b>${esc(opp.nick || '상대')}</b> (${RACES[G.enemy.race].short}족 · ${opp.lp || 1000} LP) — 실시간 ${tr} 대전 · RTT ${Math.round(ONLINE.rtt || 0)}ms`;
-  note += `<br>내 전적: ${tierOf(state.lp).name} ${state.lp} LP · 온라인 ${state.pvpWins}승 ${state.pvpLosses}패`;
+  if (isBot) chips.push(`<span class="rchip talic">🤖 AI 봇 연습 매치</span>`);
+  const title = r.win ? (isBot ? '🏆 연습 매치 승리!' : '🏆 온라인 1:1 승리!') : (r.label === '포기' ? '전투 포기' : (isBot ? '연습 매치 패배…' : '온라인 1:1 패배…'));
+  const tr = isBot ? 'AI 봇' : (ONLINE.transport === 'ws' ? 'WS 서버' : 'P2P 직결');
+  /* v11: 큰 LP 변동 배지 + 티어/LP 게이지 — 승리 시 랭킹 포인트 상승이 한눈에 보인다 */
+  const up = lpDelta >= 0;
+  const bigLp = `<div class="lp-big-badge ${up ? 'up' : 'down'}" data-lp-badge="1">${up ? `+${lpDelta} LP ↑` : `${lpDelta} LP ↓`}</div>`;
+  const gB = tierProgressOf(lpBefore), gA = tierProgressOf(lpAfter);
+  const gauge = `<div class="lp-gauge" data-lp-gauge="1">
+      <div class="lp-gauge-row"><span>${gB.cur.name} ${lpBefore} LP</span><span>${gA.cur.name} ${lpAfter} LP${gA.next ? ' · 다음 ' + gA.next.name + ' ' + gA.next.min : ' · 최고 티어'}</span></div>
+      <div class="lp-gauge-bar"><i style="width:${Math.round(gB.frac * 100)}%"></i><b style="left:${Math.round(gA.frac * 100)}%"></b></div>
+    </div>`;
+  let note = `상대: <b>${esc(opp.nick || '상대')}</b> (${RACES[G.enemy.race].short}족 · ${opp.lp || 1000} LP)${isBot ? ' — 🤖 AI 봇 연습 매치 (10초 타임아웃 폴백)' : ` — 실시간 ${tr} 대전 · RTT ${Math.round(ONLINE.rtt || 0)}ms`}`;
+  note += `<br>내 전적: ${tierOf(lpAfter).name} ${lpAfter} LP · 온라인 ${state.pvpWins}승 ${state.pvpLosses}패${isBot ? ' · 봇 연습은 온라인 전적에 포함되지 않습니다' : ''}`;
+  if (rw.serverConfirmed) note += `<br><span style="color:#9df2c0">✅ 서버 랭킹 반영 완료 — ${tierOf(lpAfter).name} ${lpAfter} LP</span>`;
+  else if (isBot && window.AOGNet && window.AOGNet.useWs() && window.AOGNet.state.connected) note += `<br><span style="color:var(--faint)">서버 랭킹 반영 중…</span>`;
   const st = ONLINE.stats;
   const cnt = isHost ? st.stateSent : st.stateRecv;
   const inc = isHost ? st.inRecv : st.inSent;
-  note += `<br><span style="color:var(--faint)">스냅샷 ${cnt}개 · 입력 ${inc}개 · ${isHost ? '송신' : '수신'} 평균 ${cnt ? Math.round((st.snapBytes || (window.AOGNet ? window.AOGNet.stats.bytesIn : 0)) / cnt) : 0}B/패킷</span>`;
+  if (!isBot) note += `<br><span style="color:var(--faint)">스냅샷 ${cnt}개 · 입력 ${inc}개 · ${isHost ? '송신' : '수신'} 평균 ${cnt ? Math.round((st.snapBytes || (window.AOGNet ? window.AOGNet.stats.bytesIn : 0)) / cnt) : 0}B/패킷</span>`;
   if (r.reason) note = r.reason + '<br>' + note;
-  showOverlay(`<div class="ov-card">
+  showOverlay(`<div class="ov-card online-result">
       <h2 class="${r.win ? '' : 'bad'}">${title}</h2>
-      <p class="ov-sub">실시간 온라인 1:1 · ${isHost ? '호스트(권한)' : '게스트(입력)'} · ${tr}</p>
+      <p class="ov-sub">${isBot ? 'AI 봇 연습 매치 · 원탭 자동 매칭 (10초 타임아웃 폴백)' : `실시간 온라인 1:1 · ${isHost ? '호스트(권한)' : '게스트(입력)'} · ${tr}`}</p>
+      ${bigLp}
+      ${gauge}
       <div class="ov-rewards">${chips.join('')}</div>
       <p class="ov-note">${note}</p>
       <div class="ov-btns">
-        <button class="btn primary" data-act="onlineBackRoom">방으로 돌아가 다시 대전</button>
-        <button class="btn" data-act="toLobby">로비로</button>
+        <button class="btn primary" data-act="onlineAuto">⚡ 다시 자동 매칭</button>
+        <div class="ov-btns-row">
+          <button class="btn small" data-act="onlineBackRoom">방으로 돌아가 다시 대전</button>
+          <button class="btn small" data-act="toLobby">로비로</button>
+        </div>
       </div>
     </div>`);
 }
@@ -8938,6 +9305,8 @@ function onlineDebugInfo() {
   const net = window.AOGNet;
   return {
     phase: ONLINE.phase, transport: ONLINE.transport, role: ONLINE.role, room: ONLINE.room, status: ONLINE.status,
+    auto: ONLINE.auto ? { mode: ONLINE.auto.mode, phase: ONLINE.auto.phase, bot: !!ONLINE.auto.bot, t0: Math.round(ONLINE.auto.t0), found: ONLINE.auto.found ? { nick: ONLINE.auto.found.nick, race: ONLINE.auto.found.race, lp: ONLINE.auto.found.lp, skin: ONLINE.auto.found.skin, bot: !!ONLINE.auto.found.bot } : null } : null,
+    autoFlow: ONLINE.autoFlow, botMatch: ONLINE.botMatch,
     rtt: ONLINE.rtt, offset: Math.round(ONLINE.offset || 0), connected: ONLINE.connected, meReady: ONLINE.meReady, peerReady: ONLINE.peerReady, error: ONLINE.error || '', quick: ONLINE.quick,
     peer: ONLINE.peer ? { nick: ONLINE.peer.nick, race: ONLINE.peer.race, lp: ONLINE.peer.lp, skin: ONLINE.peer.skin } : null,
     stats: Object.assign({}, ONLINE.stats),
@@ -8949,7 +9318,7 @@ function onlineDebugInfo() {
       e: G.enemy ? { x: Math.round(G.enemy.x), hp: Math.round(G.enemy.hp), race: G.enemy.race, skinId: G.enemy.skinId, shotFx: G.enemy.shotFx ? +G.enemy.shotFx.t.toFixed(2) : null, windup: +G.enemy.windup.toFixed(2), vel: Math.round(G.enemy.vel), jumpH: Math.round(G.enemy.jumpH), dodgeT: +G.enemy.dodgeT.toFixed(2) } : null,
       prj: G.projectiles ? G.projectiles.length : 0, tgs: G.telegraphs ? G.telegraphs.length : 0,
       result: G.result || null, rewards: G.rewards || null,
-      online: G.online ? { role: G.online.role, opp: { nick: G.online.opp.nick, race: G.online.opp.race, lp: G.online.opp.lp, skin: G.online.opp.skin } } : null
+      online: G.online ? { role: G.online.role, bot: !!G.online.bot, opp: { nick: G.online.opp.nick, race: G.online.opp.race, lp: G.online.opp.lp, skin: G.online.opp.skin } } : null
     } : null,
     lp: state.lp, pvpWins: state.pvpWins, pvpLosses: state.pvpLosses, wins: state.wins, losses: state.losses,
     input: { left: input.left, right: input.right }
@@ -8960,7 +9329,9 @@ function onlineDebugApi() {
     state: ONLINE, info: onlineDebugInfo, net: () => window.AOGNet,
     create: onlineCreate, join: onlineJoin, quick: onlineQuick, ready: onlineReady, leave: onlineLeave,
     sendEvent: onlineSendEvent, jump: () => playerJump(), dodge: (d) => playerDodge(d), skill: (i) => castPlayerSlot(i),
-    setWs: onlineSetWs, render: renderOnline, fetchBoard: onlineFetchBoard, begin: beginOnlineBattle
+    setWs: onlineSetWs, render: renderOnline, fetchBoard: onlineFetchBoard, begin: beginOnlineBattle,
+    auto: onlineAuto, autoCancel: onlineAutoCancel, makeBot: onlineMakeBot, botWinDelta, botLoseDelta,
+    botFallback: onlineAutoBotFallback, tierProgressOf
   };
 }
 

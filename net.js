@@ -1,8 +1,8 @@
 /* =====================================================================
-   AOG 실시간 온라인 — 듀얼 트랜스포트 네트워킹 (net.js)
+   아크 리프트 (Arc Rift) 실시간 온라인 — 듀얼 트랜스포트 네트워킹 (net.js)
    · WebRTC P2P 모드 (기본): PeerJS 공용 시그널링(CDN) + 내장 WebRTC DataChannel
-       - 호스트: 6자리 방 코드(AOG-742) → 고정 Peer ID 'aogrfv1742' 로 대기
-       - 게스트: ?room=AOG-742 초대 링크 → 같은 Peer ID 로 직결
+       - 호스트: 6자리 방 코드(ARC-742) → 고정 Peer ID 'aogrfv1742' 로 대기
+       - 게스트: ?room=ARC-742 초대 링크 → 같은 Peer ID 로 직결
      (PeerJS CDN 이 막힌 환경에서는 자동으로 다른 CDN 을 시도합니다)
    · WebSocket 서버 모드: ?ws=wss://... · 로비의 서버 주소 저장 · 같은 출처 서버 자동 감지
        - 서버가 방 코드 매칭 · 랜덤 퀵매치 FIFO 큐 · 릴레이 · 서버 권한 랭킹을 담당
@@ -33,12 +33,12 @@
 
   function normCode(raw) {
     var s = String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-    s = s.replace(/^AOG/, '');
+    s = s.replace(/^(?:ARC|AOG)/, '');
     var m = s.match(/\d{3,4}/);
     if (!m) return '';
-    return 'AOG-' + m[0].slice(-3);
+    return 'ARC-' + m[0].slice(-3);
   }
-  function genCode() { return 'AOG-' + (100 + Math.floor(Math.random() * 900)); }
+  function genCode() { return 'ARC-' + (100 + Math.floor(Math.random() * 900)); }
   function peerIdOf(code) { return PREFIX + String(code || '').replace(/\D/g, '').slice(-3); }
 
   function normWsUrl(raw) {
@@ -65,7 +65,7 @@
     try { ctrl = new AbortController(); to = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 3500); } catch (e) {}
     return fetch(base.replace(/\/+$/, '') + '/api/health', { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (j) { return !!(j && (j.service === 'aog-online' || j.ok === true)); })
+      .then(function (j) { return !!(j && ((j.service === 'aog-online' || j.service === 'arc-rift-online' || j.ok === true))); })
       .catch(function () { return false; })
       .then(function (v) { if (to) clearTimeout(to); return v; });
   }
@@ -329,14 +329,14 @@
       } catch (e) { scheduleP2PReconnect(); }
     }, 1200 * p2pTries);
   }
-  function openConnTo(peerId) {
+  function openConnTo(peerId, timeoutMs) {
     return new Promise(function (resolve, reject) {
       var c;
       try { c = peer.connect(peerId, { reliable: true, serialization: 'json', metadata: { v: 1 } }); } catch (e) { reject(e); return; }
       if (!c) { reject(new Error('connect_failed')); return; }
       conn = c;
       var settled = false;
-      var to = setTimeout(function () { if (!settled) { settled = true; try { c.close(); } catch (e) {} reject(new Error('timeout')); } }, 16000);
+      var to = setTimeout(function () { if (!settled) { settled = true; try { c.close(); } catch (e) {} reject(new Error('timeout')); } }, timeoutMs || 16000);
       c.on('open', function () {
         if (settled) return; settled = true; clearTimeout(to);
         bindConn(c);
@@ -439,6 +439,7 @@
   };
 
   NET.leave = function (notify) {
+    qmCancelled = true;
     if (notify !== false) {
       if (NET.state.transport === 'ws' && ws && ws.readyState === 1) { try { ws.send(JSON.stringify({ type: 'leave' })); } catch (e) {} }
       else if (NET.state.transport === 'p2p' && conn && conn.open) { try { conn.send({ type: 'leave' }); } catch (e) {} }
@@ -453,6 +454,100 @@
 
   /* 컨트롤러가 hello 프로필을 캐시 (WS 재연결 재입장용) */
   NET.setIdentity = function (uid, nick, profile) { NET._uid = uid || ''; NET._nick = nick || ''; NET._profile = profile || {}; };
+
+  /* ---------- v11: 원탭 자동 매칭 — P2P 고정 로비 큐 슬롯 ----------
+     같은 시간에 버튼을 누른 사람끼리 6자리 코드 없이 만난다.
+     고정 로비 슬롯(ARC-901 / ARC-902 / ARC-903)의 Peer ID 를 먼저 선점하면 호스트로 대기하고,
+     이미 선점자가 있으면(unavailable-id) 그 호스트에게 게스트로 직결을 시도한다. */
+  var QM_SLOT_CODES = ['ARC-901', 'ARC-902', 'ARC-903'];
+  var qmCancelled = false;
+
+  function qmTryClaimSlot(Peer, slotIdx) {
+    return new Promise(function (resolve) {
+      if (slotIdx >= QM_SLOT_CODES.length) { resolve({ ok: false }); return; }
+      var code = QM_SLOT_CODES[slotIdx], id = peerIdOf(code);
+      var p;
+      try { p = new Peer(id, { debug: 0, config: ICE }); } catch (e) { resolve({ ok: false, next: true }); return; }
+      var done = false;
+      var to = setTimeout(function () { if (!done) { done = true; try { p.destroy(); } catch (e) {} resolve({ ok: false, next: true, slotIdx: slotIdx }); } }, 4500);
+      p.on('open', function () {
+        if (done) return; done = true; clearTimeout(to);
+        if (qmCancelled) { try { p.destroy(); } catch (e) {} resolve({ ok: false, cancelled: true }); return; }
+        peer = p; NET.state.transport = 'p2p'; NET.state.role = 'host'; NET.state.room = code; NET.state.peerId = id;
+        NET.state.status = 'searching'; NET.state.error = ''; emit();
+        bindPeer(p);
+        resolve({ ok: true, role: 'host', code: code, slotIdx: slotIdx });
+      });
+      p.on('error', function (err) {
+        if (done) return; done = true; clearTimeout(to);
+        try { p.destroy(); } catch (e) {}
+        var t = err && err.type;
+        if (t === 'unavailable-id') resolve({ ok: false, taken: true, slotIdx: slotIdx });
+        else resolve({ ok: false, next: true, slotIdx: slotIdx });
+      });
+    });
+  }
+  function qmTryGuestSlot(Peer, slotIdx) {
+    return new Promise(function (resolve) {
+      var code = QM_SLOT_CODES[slotIdx], id = peerIdOf(code);
+      var trial = new Peer(null, { debug: 0, config: ICE });
+      peerOpen(trial).then(function () {
+        if (qmCancelled) { try { trial.destroy(); } catch (e) {} resolve({ ok: false, cancelled: true }); return; }
+        peer = trial; bindPeer(trial);
+        return openConnTo(id, 2800).then(function () {
+          return new Promise(function (res2) {
+            setTimeout(function () {
+              if (qmCancelled) { res2(false); return; }
+              res2(!!(conn && conn.open));
+            }, 350);
+          });
+        }).then(function (stillOpen) {
+          if (!stillOpen) {
+            try { if (conn) { conn.on('close', function () {}); conn.close(); } } catch (e) {}
+            try { trial.destroy(); } catch (e) {}
+            conn = null; if (peer === trial) peer = null;
+            resolve({ ok: false, next: true, slotIdx: slotIdx }); return;
+          }
+          NET.state.transport = 'p2p'; NET.state.role = 'guest'; NET.state.room = code; NET.state.peerId = id;
+          resolve({ ok: true, role: 'guest', code: code });
+        });
+      }).catch(function () {
+        try { trial.destroy(); } catch (e) {}
+        if (peer === trial) peer = null;
+        resolve({ ok: false, next: true, slotIdx: slotIdx });
+      });
+    });
+  }
+  NET.quickAutoP2P = function () {
+    NET.leave(false);
+    qmCancelled = false;
+    NET.state.error = ''; NET.state.transport = 'p2p'; NET.state.role = null; NET.state.room = null; NET.state.status = 'searching'; emit();
+    return loadPeerJs().then(function (Peer) {
+      return new Promise(function (resolve, reject) {
+        function step(i) {
+          if (qmCancelled) { reject(new Error('cancelled')); return; }
+          if (i >= QM_SLOT_CODES.length) { reject(new Error('no_open_slot')); return; }
+          qmTryClaimSlot(Peer, i).then(function (r) {
+            if (qmCancelled) { reject(new Error('cancelled')); return; }
+            if (r.ok) { resolve({ role: r.role, room: r.code }); return; }
+            if (r.taken) {
+              qmTryGuestSlot(Peer, i).then(function (g) {
+                if (qmCancelled) { reject(new Error('cancelled')); return; }
+                if (g.ok) resolve({ role: g.role, room: g.code });
+                else step(i + 1);
+              });
+            } else step(i + 1);
+          });
+        }
+        step(0);
+      });
+    }).catch(function (e) {
+      if (!qmCancelled) { NET.state.status = 'error'; NET.state.error = (e && (e.type || e.message)) || 'p2p_error'; emit(); }
+      throw e;
+    });
+  };
+  NET.autoMatchCancel = function () { qmCancelled = true; NET.leave(false); };
+  NET.QM_SLOT_CODES = QM_SLOT_CODES.slice();
 
   window.AOGNet = NET;
 })();

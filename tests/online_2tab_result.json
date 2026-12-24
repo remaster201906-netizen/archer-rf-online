@@ -7,11 +7,11 @@
       "detail": null
     },
     {
-      "name": "방 만들기 → 6자리 방 코드 발급 AOG-827",
+      "name": "방 만들기 → 6자리 방 코드 발급 ARC-611",
       "ok": true,
       "detail": {
-        "code": "AOG-827",
-        "inviteLink": "http://127.0.0.1:51535/index.html?room=AOG-827",
+        "code": "ARC-611",
+        "inviteLink": "http://127.0.0.1:43327/index.html?room=ARC-611",
         "transport": "ws",
         "status": "waiting"
       }
@@ -34,8 +34,8 @@
         },
         "transport": "ws",
         "guestTransport": "ws",
-        "rttHost": 5,
-        "rttGuest": 4
+        "rttHost": 4,
+        "rttGuest": 7
       }
     },
     {
@@ -44,29 +44,29 @@
       "detail": {
         "cdT_first": {
           "host": [
-            -0.636,
-            -0.536,
-            -0.469
+            -0.642,
+            -0.575,
+            -0.525
           ],
           "guest": [
-            -0.586,
-            -0.519,
-            -0.453
+            -0.631,
+            -0.564,
+            -0.514
           ]
         },
         "preDelaySeen": {
           "host": true,
           "guest": true
         },
-        "fightStartSkewMs": 27.4,
+        "fightStartSkewMs": 24.3,
         "cdMinMax": {
           "host": [
-            -0.636,
-            2.264
+            -0.642,
+            2.258
           ],
           "guest": [
-            -0.586,
-            2.297
+            -0.631,
+            2.286
           ]
         }
       }
@@ -77,13 +77,13 @@
       "detail": {
         "hostEnemyX": [
           524,
-          455
+          448
         ],
         "guestPlayerX_mirrored": [
           116,
-          185
+          192
         ],
-        "guestKeydownToHostMoveMs": 71
+        "guestKeydownToHostMoveMs": 61
       }
     },
     {
@@ -104,23 +104,25 @@
       "name": "게스트 점프(W) → 호스트 sim·게스트 화면 모두 jumpH 상승",
       "ok": true,
       "detail": {
-        "hostEnemyMaxJumpH": 57,
-        "guestPlayerMaxJumpH": 38
+        "hostEnemyMaxJumpH": 61,
+        "guestPlayerMaxJumpH": 43
       }
     },
     {
       "name": "게스트 스킬(1) → 호스트 권한 시전(쿨다운)·화살이 양쪽 화면에 실시간 반영",
       "ok": true,
       "detail": {
-        "hostEnemySkill0Cd": 10.92,
+        "hostEnemySkill0Cd": 10.95,
         "hostProjectiles": [
-          "normal:player"
-        ],
-        "guestProjectiles": [
+          "normal:player",
           "normal:enemy"
         ],
-        "hostPrjCount": 1,
-        "guestPrjCount": 1
+        "guestProjectiles": [
+          "normal:enemy",
+          "normal:player"
+        ],
+        "hostPrjCount": 2,
+        "guestPrjCount": 2
       }
     },
     {
@@ -129,13 +131,11 @@
       "detail": {
         "hostSawGuestShotFxAt": true,
         "guestSawOwnShotFxAt": true,
-        "hostToGuestShotFxMs_inPage": 196,
+        "hostToGuestShotFxMs_inPage": 84,
         "projectilesHost(host-frame)": [
-          "normal:enemy",
-          "normal:player"
+          "normal:enemy"
         ],
         "projectilesGuest(guest-frame)": [
-          "normal:enemy",
           "normal:player"
         ]
       }
@@ -152,7 +152,8 @@
         "hostResult": {
           "win": true,
           "label": "온라인 승리",
-          "reason": "KO 피니셔!"
+          "reason": "KO 피니셔!",
+          "bot": false
         },
         "guestResult": {
           "win": false,
@@ -207,20 +208,20 @@
       "ok": true,
       "detail": {
         "transport": "ws",
-        "serverUrl": "http://127.0.0.1:51535",
-        "rttHost_ms": 44,
-        "rttGuest_ms": 93,
-        "stateMsgsHostSent": 229,
-        "stateMsgsGuestRecv": 228,
-        "snapAvgBytesHost": 1025.2,
+        "serverUrl": "http://127.0.0.1:43327",
+        "rttHost_ms": 45,
+        "rttGuest_ms": 91,
+        "stateMsgsHostSent": 236,
+        "stateMsgsGuestRecv": 234,
+        "snapAvgBytesHost": 1020.0,
         "inputMsgsGuestSent": 4,
         "inputMsgsHostRecv": 4,
-        "fightWallSec": 9936.5,
-        "fightDurationInGameSec": 5.13,
+        "fightWallSec": 10239.4,
+        "fightDurationInGameSec": 5.25,
         "stateHzHost": 23.0,
-        "guestInputToHostMs": 71,
-        "hostToGuestShotFxMs": 196,
-        "fightStartSkewMs": 27.4
+        "guestInputToHostMs": 61,
+        "hostToGuestShotFxMs": 84,
+        "fightStartSkewMs": 24.3
       }
     },
     {
@@ -235,18 +236,18 @@
   ],
   "metrics": {
     "server": {
-      "url": "http://127.0.0.1:51535",
+      "url": "http://127.0.0.1:43327",
       "health": {
         "ok": true,
-        "service": "aog-online",
+        "service": "arc-rift-online",
         "version": "1.0.0",
-        "serverTime": 1798092552842,
+        "serverTime": 1798097078511,
         "rooms": 0,
         "queued": 0,
         "online": 0,
         "uptimeSec": 0,
         "stats": {
-          "startedAt": 1798092552732,
+          "startedAt": 1798097078491,
           "connections": 0,
           "roomsCreated": 0,
           "matches": 0,
@@ -254,46 +255,48 @@
           "relayedBytes": 0,
           "stateMsgs": 0,
           "stateDropped": 0,
-          "reports": 0
+          "reports": 0,
+          "botReports": 0
         }
       }
     },
     "realtime": {
       "transport": "ws",
-      "serverUrl": "http://127.0.0.1:51535",
-      "rttHost_ms": 44,
-      "rttGuest_ms": 93,
-      "stateMsgsHostSent": 229,
-      "stateMsgsGuestRecv": 228,
-      "snapAvgBytesHost": 1025.2,
+      "serverUrl": "http://127.0.0.1:43327",
+      "rttHost_ms": 45,
+      "rttGuest_ms": 91,
+      "stateMsgsHostSent": 236,
+      "stateMsgsGuestRecv": 234,
+      "snapAvgBytesHost": 1020.0,
       "inputMsgsGuestSent": 4,
       "inputMsgsHostRecv": 4,
-      "fightWallSec": 9936.5,
-      "fightDurationInGameSec": 5.13,
+      "fightWallSec": 10239.4,
+      "fightDurationInGameSec": 5.25,
       "stateHzHost": 23.0,
-      "guestInputToHostMs": 71,
-      "hostToGuestShotFxMs": 196,
-      "fightStartSkewMs": 27.4
+      "guestInputToHostMs": 61,
+      "hostToGuestShotFxMs": 84,
+      "fightStartSkewMs": 24.3
     },
     "serverStatsAfter": {
       "ok": true,
-      "service": "aog-online",
+      "service": "arc-rift-online",
       "version": "1.0.0",
-      "serverTime": 1798092569511,
+      "serverTime": 1798097095578,
       "rooms": 1,
       "queued": 0,
       "online": 2,
-      "uptimeSec": 16,
+      "uptimeSec": 17,
       "stats": {
-        "startedAt": 1798092552732,
+        "startedAt": 1798097078491,
         "connections": 2,
         "roomsCreated": 1,
         "matches": 1,
-        "relayed": 274,
-        "relayedBytes": 243018,
-        "stateMsgs": 230,
-        "stateDropped": 1,
-        "reports": 1
+        "relayed": 280,
+        "relayedBytes": 247857,
+        "stateMsgs": 236,
+        "stateDropped": 2,
+        "reports": 1,
+        "botReports": 0
       }
     }
   },
