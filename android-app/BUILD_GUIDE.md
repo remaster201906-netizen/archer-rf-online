@@ -156,6 +156,9 @@ cd android-app/android
 ## 6. GitHub Actions 자동 빌드 (로컬에 SDK 없어도 가능)
 
 저장소 루트의 **`.github/workflows/android-build.yml`** 워크플로를 사용합니다.
+
+> ⚠️ **워크플로 파일 업로드 참고**: GitHub App 연결에 `workflows` 쓰기 권한이 없으면 `.github/workflows/` 파일 푸시가 거부됩니다(이번 자동 배포에서 실제로 403 `refusing to allow a GitHub App to create or update workflow` 발생). 같은 내용의 사본을 저장소 **`playstore/android-build.workflow.yml`** 에 커밋해 두었으니, (1) GitHub 웹 → **Add file → Create new file** 로 `.github/workflows/android-build.yml` 경로에 붙여넣거나, (2) GitHub 연결 권한에서 **Workflows** 를 허용한 뒤 로컬 `.github/workflows/android-build.yml` 을 커밋하면 Actions 탭에 나타납니다. 로컬 워크스페이스에는 `.github/workflows/android-build.yml` 파일이 그대로 있습니다.
+
 - GitHub → **Settings → Secrets and variables → Actions** 에 아래 시크릿 등록:
   | 시크릿 | 값 |
   |---|---|
