@@ -118,19 +118,19 @@
       "name": "라이브(GitHub Pages P2P) 10초 후 AI 봇 폴백 → 전투 시작 (10.9s)",
       "ok": true,
       "detail": {
-        "waited": 10.89
+        "waited": 10.92
       }
     },
     {
       "name": "라이브 봇 매치 3→2→1→FIGHT! 진행 + HUD AI 봇 표시",
       "ok": true,
       "detail": {
-        "cdT": 3.366399999999999,
+        "cdT": 3.2995999999999976,
         "opp": {
-          "nick": "청람의 사수",
+          "nick": "고요한 활시위",
           "race": "angel",
-          "lp": 1296,
-          "skin": "angel_light"
+          "lp": 1325,
+          "skin": "angel_solar"
         }
       }
     },

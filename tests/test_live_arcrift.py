@@ -88,7 +88,7 @@ def main():
               const idle = Object.keys(a.SKIN_SPRITES).map(k => a.skinSprite(k)).filter(i => i && i.complete && i.naturalWidth > 0).length;
               const draw = a.SKIN_DRAW_IDS.map(k => a.skinDrawSprite(k)).filter(Boolean).map(i => [i.naturalWidth, i.naturalHeight]);
               return { title: document.title, brand: (document.querySelector('.brand-name') || {}).textContent || '',
-                idle, draw, legacy: /아처\\s*오브\\s*갓|Archer\\s*of\\s*God|RF\\s*온라인|벨라토|코라|아크레시아|탈릭/.test(document.body.innerText + ' ' + document.title),
+                idle, draw, legacy: /\\uC544\\uCC98\\s*\\uC624\\uBE0C\\s*\\uAC13|Archer\\s*of\\s*God|RF\\s*\\uC628\\uB77C\\uC778|\\uBCA8\\uB77C\\uD1A0|\\uCF54\\uB77C|\\uC544\\uD06C\\uB808\\uC2DC\\uC544|\\uD0C8\\uB9AD/.test(document.body.innerText + ' ' + document.title),
                 serverOnline: window.__aog.online.info().serverOnline };
             }""")
             res['boot'] = boot
