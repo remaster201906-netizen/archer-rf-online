@@ -1,0 +1,82 @@
+{
+  "ok": true,
+  "url": "https://remaster201906-netizen.github.io/archer-rf-online/",
+  "checks": [
+    {
+      "name": "HTTP 200: index.html (564727 bytes) · net.js (20595 bytes) · 스킨 webp (50782 bytes) · server/server.js (21036 bytes)",
+      "ok": true,
+      "detail": {
+        "index": [
+          200,
+          564727
+        ],
+        "net.js": [
+          200,
+          20595
+        ],
+        "skin": [
+          200,
+          50782
+        ],
+        "server.js": [
+          200,
+          21036
+        ]
+      }
+    },
+    {
+      "name": "브라우저 로드 HTTP 200 · 타이틀 아처 오브 갓 × RF 광산전",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "정적 호스팅 감지: WS 서버 없음(serverOnline=false, wsUrl=\"\") → P2P 모드 기본",
+      "ok": true,
+      "detail": {
+        "serverOnline": false,
+        "wsUrl": "",
+        "transport": null,
+        "status": "idle"
+      }
+    },
+    {
+      "name": "온라인 1:1 탭 렌더 (방 만들기·방 코드 입력·서버 주소·프로필/랭킹 카드)",
+      "ok": true,
+      "detail": {
+        "title": "🌐 실시간 온라인 1:1\n호스트 권한 25Hz 스냅샷 · 게스트 보간 · LP 랭킹 반영",
+        "quickDisabled": true
+      }
+    },
+    {
+      "name": "P2P 방 만들기 → 6자리 코드 발급 AOG-664 (PeerJS 공개 시그널링, 0.6s)",
+      "ok": true,
+      "detail": {
+        "code": "AOG-664",
+        "transport": "p2p",
+        "status": "waiting",
+        "error": ""
+      }
+    },
+    {
+      "name": "초대 링크 형식 확인",
+      "ok": true,
+      "detail": {
+        "inviteLink": "https://remaster201906-netizen.github.io/archer-rf-online/?room=AOG-664"
+      }
+    },
+    {
+      "name": "콘솔 에러 0건 / JS 예외 0건 / 4xx 실패 요청 0건",
+      "ok": true,
+      "detail": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "badResponses": [],
+        "failedRequests": []
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "badResponses": [],
+  "failedRequests": []
+}
