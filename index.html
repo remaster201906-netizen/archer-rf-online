@@ -858,6 +858,184 @@ body.rot-stage.ui-narrow .skill-slot .sk-cdtext{font-size:13px;}
 .talic-box.glow5{ box-shadow:0 0 18px rgba(184,77,255,.8), inset 0 0 12px rgba(184,77,255,.14); border-color:#b84dff; }
 .bow-card{position:relative;}
 .bow-card.glow4{ box-shadow:0 0 12px rgba(255,255,255,.5); border-color:#fff; }
+
+/* ===== v10: 전 부위 장비·인벤토리·성장·전투력 ===== */
+.rar.mythic{color:#ff7ad1; border-color:#8a2f6a; background:rgba(255,122,209,.1);}
+.growth-strip{border-color:#4a3a78; background:radial-gradient(120% 140% at 0% 0%, rgba(143,216,255,.10), rgba(16,12,36,.75) 60%), var(--grad-panel);}
+.gv-top{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+.gv-lv{display:flex; align-items:baseline; gap:2px; font-family:Galmuri11, Pretendard, monospace; color:#ffe9a8;}
+.gv-lv span{font-size:11px; color:var(--dim);}
+.gv-lv b{font-size:26px; font-weight:400; line-height:1; text-shadow:0 0 12px rgba(245,196,81,.5);}
+.gv-cp{flex:1; min-width:0; display:flex; flex-direction:column; line-height:1.2;}
+.gv-cp span{font-size:9.5px; color:var(--dim);}
+.gv-cp b{font-family:Galmuri11, Pretendard, monospace; font-size:21px; color:#9fe8ff; font-weight:400; text-shadow:0 0 14px rgba(143,216,255,.45); white-space:nowrap;}
+.exp-bar{position:relative; height:11px; margin-top:8px; border-radius:6px; border:1.5px solid var(--line2); background:#100d22; overflow:hidden;}
+.exp-bar i{display:block; height:100%; background:linear-gradient(90deg,#3ddc84,#9fe8ff 60%,#ffd166); box-shadow:0 0 10px rgba(143,216,255,.5); transition:width .45s cubic-bezier(.2,.8,.3,1);}
+.gv-sub{display:flex; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-top:4px; font-size:10px; color:var(--dim); font-family:Galmuri11, Pretendard, monospace;}
+.pt-badge{display:inline-block; padding:1px 7px; border-radius:999px; border:1px solid var(--gold); color:#1b1205; background:linear-gradient(180deg,#f7ce63,#c98a1e); font-family:Galmuri11, monospace; font-size:10px; font-weight:700;}
+.gv-sets{margin-top:6px;}
+.set-badge{display:inline-block; padding:3px 8px; border-radius:7px; border:1px solid var(--line); background:rgba(255,255,255,.03); font-size:10px; color:var(--dim); line-height:1.4;}
+.set-badge.on{border-color:#ffd166; color:#ffe9a8; background:rgba(245,196,81,.1); box-shadow:0 0 12px rgba(245,196,81,.25);}
+.set-line{padding:4px 7px; border-radius:6px; border:1px solid var(--line); background:rgba(255,255,255,.025); font-size:10px; color:var(--dim); line-height:1.45; margin-top:4px; display:flex; gap:5px; flex-wrap:wrap; align-items:baseline;}
+.set-line b{font-family:Galmuri11, Pretendard, monospace; font-weight:400;}
+.set-line.on{border-color:#6b5520; background:rgba(245,196,81,.06); color:var(--text);}
+.ftabs{display:flex; gap:4px; overflow-x:auto; padding:2px 0 4px; scrollbar-width:none; min-width:0;}
+.ftabs::-webkit-scrollbar{display:none;}
+.ftab{appearance:none; flex:0 0 auto; min-height:44px; padding:4px 10px; border-radius:8px; border:1.5px solid var(--line); background:rgba(255,255,255,.03); color:var(--dim); font-family:Galmuri11, Pretendard, monospace; font-size:10.5px; cursor:pointer; white-space:nowrap;}
+.ftab.sel{border-color:var(--gold); background:rgba(245,196,81,.14); color:#ffe9a8;}
+.gs-list{display:flex; flex-direction:column; gap:6px; margin-top:4px;}
+.gs-card{border:1px solid var(--line); border-left:3px solid #8b93ab; border-radius:8px; padding:7px 8px; background:rgba(255,255,255,.025); min-width:0;}
+.gs-card.rare{border-left-color:#5fb0ff;} .gs-card.heroic{border-left-color:#c48bff;} .gs-card.legendary{border-left-color:#ffb545;} .gs-card.mythic{border-left-color:#ff7ad1; background:linear-gradient(90deg, rgba(255,122,209,.08), rgba(255,255,255,.02));}
+.gs-top{display:flex; align-items:center; gap:7px;}
+.gs-ic{flex:0 0 38px; height:38px; display:flex; align-items:center; justify-content:center; font-size:20px; border-radius:8px; border:1px solid var(--line2); background:#0c0a1a;}
+.gs-name{flex:1; min-width:0; display:flex; flex-direction:column; line-height:1.3;}
+.gs-name b{font-family:Galmuri11, Pretendard, monospace; font-size:11.5px; font-weight:400;}
+.gs-name small{font-size:9.5px; color:var(--dim);}
+.gs-desc{font-size:10px; color:var(--dim); margin-top:4px; line-height:1.4;}
+.gs-stats{display:flex; flex-wrap:wrap; gap:4px; margin-top:5px;}
+.gs-st{font-family:Galmuri11, Pretendard, monospace; font-size:9.5px; padding:2px 6px; border-radius:4px; border:1px solid var(--line); background:rgba(255,255,255,.03); color:#d4d8f5; white-space:nowrap;}
+.gs-foot{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:6px;}
+.gs-price{font-family:Galmuri11, Pretendard, monospace; font-size:12px; color:#ffe08a;}
+.gs-price.dia{color:#9fe8ff;}
+.inv-list{display:flex; flex-direction:column; gap:6px; margin-top:4px;}
+.inv-card{border:1px solid var(--line); border-left:3px solid #8b93ab; border-radius:9px; padding:7px 8px; background:rgba(255,255,255,.025); min-width:0;}
+.inv-card.rare{border-left-color:#5fb0ff;} .inv-card.heroic{border-left-color:#c48bff;} .inv-card.legendary{border-left-color:#ffb545;} .inv-card.mythic{border-left-color:#ff7ad1; background:linear-gradient(90deg, rgba(255,122,209,.08), rgba(255,255,255,.02));}
+.inv-card.eq{border-color:var(--gold); box-shadow:0 0 0 1px rgba(245,196,81,.35) inset, 0 0 14px rgba(245,196,81,.18);}
+.inv-card.glow4{border-color:#fff; box-shadow:0 0 14px rgba(255,255,255,.45);} .inv-card.glow5{border-color:#b84dff; box-shadow:0 0 16px rgba(184,77,255,.65);}
+.ic-top{display:flex; align-items:center; gap:7px;}
+.ic-ico{flex:0 0 38px; height:38px; display:flex; align-items:center; justify-content:center; font-size:20px; border-radius:8px; border:1px solid var(--line2); background:#0c0a1a;}
+.ic-name{flex:1; min-width:0; display:flex; flex-direction:column; line-height:1.3;}
+.ic-name b{font-family:Galmuri11, Pretendard, monospace; font-size:11.5px; font-weight:400;}
+.ic-lv{font-style:normal; color:#ffe066; font-family:Galmuri11, monospace;}
+.ic-name small{font-size:9.5px; color:var(--dim);}
+.ic-eq{flex:0 0 auto; font-family:Galmuri11, monospace; font-size:9.5px; color:#8df0b8; border:1px solid #245a3d; border-radius:4px; padding:2px 6px; background:#0c1f16;}
+.ic-stats{display:flex; flex-wrap:wrap; gap:4px; margin-top:5px;}
+.st-line{font-family:Galmuri11, Pretendard, monospace; font-size:9.5px; padding:2px 6px; border-radius:4px; border:1px solid var(--line); background:rgba(255,255,255,.03); color:#d4d8f5; white-space:nowrap;}
+.st-line.up{color:#8df0b8; border-color:#245a3d;} .st-line.down{color:#ffb3a8; border-color:#63302c;}
+.ic-talic{font-size:10px; color:#cfd4f5; margin-top:5px; font-family:Galmuri11, Pretendard, monospace; line-height:1.4;}
+.ic-foot{display:flex; align-items:center; justify-content:space-between; gap:6px; margin-top:6px; flex-wrap:wrap;}
+.ic-cp{font-family:Galmuri11, Pretendard, monospace; font-size:10px;}
+.cp-eq{color:#8df0b8;} .cp-delta.up{color:#8df0b8;} .cp-delta.down{color:#ffb3a8;} .cp-delta{color:var(--dim);}
+.ic-btns{display:flex; gap:5px; margin-left:auto;}
+.ic-btns .btn{min-width:66px;}
+.pt-row{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:5px 7px; border:1px solid var(--line); border-radius:7px; background:rgba(255,255,255,.025); margin-top:4px;}
+.pt-info{min-width:0; display:flex; flex-direction:column; line-height:1.35;}
+.pt-info b{font-family:Galmuri11, Pretendard, monospace; font-size:11px; font-weight:400;}
+.pt-info b em{font-style:normal; color:#8df0b8; font-size:10px;}
+.pt-info small{font-size:9.5px; color:var(--faint);}
+.pt-btns{display:flex; gap:4px; flex:0 0 auto;}
+.pt-btns .btn{min-width:48px; padding:4px 6px;}
+.rec-row-split{display:flex; align-items:center; justify-content:space-between; gap:6px; margin-top:7px; font-size:10.5px; color:var(--dim);}
+.ms-list{display:flex; flex-direction:column; gap:4px;}
+.ms-row{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 7px; border:1px solid var(--line); border-radius:7px; background:rgba(255,255,255,.025);}
+.ms-row.ready{border-color:#6b5520; background:rgba(245,196,81,.07);}
+.ms-row.done{opacity:.62;}
+.ms-info{min-width:0; display:flex; flex-direction:column; line-height:1.35;}
+.ms-info b{font-family:Galmuri11, Pretendard, monospace; font-size:11px; font-weight:400;}
+.ms-info small{font-size:9.5px; color:var(--dim);}
+.ms-ok{flex:0 0 auto; font-size:10px; color:#8df0b8;}
+.ms-row .btn{flex:0 0 auto; min-width:88px; padding:4px 7px;}
+.enh-pick{display:flex; flex-direction:column; gap:4px; margin-bottom:6px;}
+.enh-pick-row{appearance:none; display:flex; align-items:center; gap:7px; text-align:left; border:1.5px solid var(--line); background:rgba(255,255,255,.03); border-radius:8px; padding:5px 7px; min-height:48px; cursor:pointer;}
+.enh-pick-row.sel{border-color:var(--gold); background:rgba(245,196,81,.1);}
+.enh-pick-row.glow4{border-color:#fff; box-shadow:0 0 12px rgba(255,255,255,.4);} .enh-pick-row.glow5{border-color:#b84dff; box-shadow:0 0 14px rgba(184,77,255,.6);}
+.ep-ic{flex:0 0 30px; font-size:18px; text-align:center;}
+.ep-main{flex:1; min-width:0; display:flex; flex-direction:column; line-height:1.3;}
+.ep-main b{font-family:Galmuri11, Pretendard, monospace; font-size:11px; font-weight:400; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.ep-lv{font-style:normal; color:#ffe066;}
+.ep-main small{font-size:9.5px; color:var(--dim);}
+.ep-eq{flex:0 0 auto; font-family:Galmuri11, monospace; font-size:9px; color:#8df0b8; border:1px solid #245a3d; border-radius:4px; padding:1px 5px; background:#0c1f16;}
+.ov-exp{margin:6px 0 2px; padding:7px 8px; border:1px solid var(--line2); border-radius:8px; background:rgba(143,216,255,.06);}
+.ov-exp-head{display:flex; justify-content:space-between; gap:6px; font-family:Galmuri11, Pretendard, monospace; font-size:10.5px; color:#9fe8ff;}
+.ov-exp-head b{color:#ffe066; font-weight:400;}
+.exp-gain-bar{position:relative; height:12px; margin-top:5px; border-radius:6px; border:1.5px solid var(--line2); background:#100d22; overflow:hidden;}
+.exp-gain-bar i{position:absolute; left:0; top:0; bottom:0; background:linear-gradient(90deg,#3ddc84,#9fe8ff); opacity:.5;}
+.exp-gain-bar em{position:absolute; left:0; top:0; bottom:0; width:var(--eto,0%); background:linear-gradient(90deg,#3ddc84,#9fe8ff 60%,#ffd166); box-shadow:0 0 10px rgba(143,216,255,.6); animation:expFill 1.15s cubic-bezier(.2,.8,.3,1) both;}
+@keyframes expFill{from{width:var(--efrom,0%);} to{width:var(--eto,0%);}}
+.ov-lvup{margin-top:6px; padding:4px 7px; border-radius:6px; border:1px solid #ffd166; background:rgba(255,209,102,.12); color:#fff3b0; font-family:Galmuri11, Pretendard, monospace; font-size:10.5px; line-height:1.4; animation:diaPop .5s ease-out both;}
+#cpPopup{position:fixed; left:50%; top:calc(10px + env(safe-area-inset-top)); transform:translateX(-50%); z-index:85; pointer-events:none; opacity:0; transition:opacity .2s; max-width:94vw;}
+#cpPopup.show{opacity:1;}
+.cp-pop{display:flex; align-items:center; gap:5px; padding:7px 12px; border-radius:999px; border:1.5px solid var(--gold); background:rgba(14,11,30,.96); box-shadow:0 0 22px rgba(245,196,81,.45), 0 4px 0 rgba(0,0,0,.4); font-family:Galmuri11, Pretendard, monospace; font-size:11px; color:var(--dim); white-space:nowrap; animation:cpPop .35s cubic-bezier(.2,1.5,.4,1) both;}
+.cp-pop.up{border-color:#9fe8ff; box-shadow:0 0 22px rgba(143,216,255,.5), 0 4px 0 rgba(0,0,0,.4);}
+.cp-pop.down{border-color:#ff7a8a; box-shadow:0 0 22px rgba(255,90,110,.45), 0 4px 0 rgba(0,0,0,.4);}
+.cp-pop .cp-lab{color:#ffe9a8;} .cp-pop b{color:var(--text); font-weight:400;} .cp-pop i{font-style:normal; color:var(--dim);}
+.cp-pop .cp-new{color:#9fe8ff; font-size:13px;} .cp-pop em{font-style:normal; color:#8df0b8; font-size:12px;}
+.cp-pop.down em{color:#ffb3a8;} .cp-pop.same em{color:var(--dim);}
+@keyframes cpPop{0%{transform:translateY(-14px) scale(.85); opacity:0;} 100%{transform:translateY(0) scale(1); opacity:1;}}
+#levelUpFx{position:fixed; inset:0; z-index:88; display:none; align-items:center; justify-content:center; padding:18px; background:radial-gradient(circle at 50% 45%, rgba(90,70,20,.82), rgba(4,3,10,.9) 72%);}
+#levelUpFx.open{display:flex;}
+.lvup-box{position:relative; width:100%; max-width:320px; text-align:center; padding:20px 14px 14px; border-radius:14px; border:2px solid #ffd166; background:linear-gradient(180deg,#2a2110,#120f24); box-shadow:0 0 40px rgba(255,210,80,.55), 0 6px 0 var(--shadow); overflow:hidden; animation:lvupIn .5s cubic-bezier(.2,1.4,.4,1) both;}
+@keyframes lvupIn{0%{transform:scale(.6) rotate(-4deg); opacity:0; filter:brightness(2.4);} 65%{transform:scale(1.06) rotate(1deg); opacity:1;} 100%{transform:scale(1) rotate(0);}}
+.lvup-ring{position:absolute; left:50%; top:34%; width:220px; height:220px; transform:translate(-50%,-50%); border-radius:50%; border:2px solid rgba(255,224,102,.5); box-shadow:0 0 40px rgba(255,224,102,.55) inset; animation:lvRing 1.6s ease-out infinite; pointer-events:none;}
+@keyframes lvRing{0%{transform:translate(-50%,-50%) scale(.6); opacity:.8;} 100%{transform:translate(-50%,-50%) scale(1.25); opacity:0;}}
+.lvup-kicker{position:relative; font-family:Galmuri11, Pretendard, monospace; font-size:12px; letter-spacing:.18em; color:#ffe066;}
+.lvup-lv{position:relative; font-family:Galmuri11, Pretendard, monospace; font-size:38px; color:#fff3b0; text-shadow:0 0 18px #ffe066; line-height:1.1;}
+.lvup-rows{position:relative; margin-top:10px; display:flex; flex-direction:column; gap:4px; font-size:11.5px; color:var(--text);}
+.lvup-rows b{font-family:Galmuri11, Pretendard, monospace; color:#ffe9a8; font-weight:400;}
+.lvup-hint{margin-top:10px; font-size:10px; color:var(--faint);}
+.refine-odds{display:flex; flex-direction:column; gap:5px; margin-top:4px;}
+.ro-row{border:1px solid var(--line); border-radius:7px; padding:5px 7px; background:rgba(255,255,255,.025);}
+.ro-head{display:flex; align-items:baseline; justify-content:space-between; gap:6px; flex-wrap:wrap; font-size:10px; color:var(--dim);}
+.ro-head b{font-family:Galmuri11, Pretendard, monospace; font-size:10.5px; color:var(--text); font-weight:400;}
+.ro-head span b{color:#ffe9a8;}
+.ro-cells{display:flex; flex-wrap:wrap; gap:4px; margin-top:4px;}
+.ro-cell{font-family:Galmuri11, Pretendard, monospace; font-size:9.5px; padding:2px 5px; border-radius:4px; border:1px solid var(--line); background:rgba(255,255,255,.03); white-space:nowrap;}
+.ro-cell b{font-weight:400;}
+.ro-cell.g1{color:#ff8f9c;} .ro-cell.g2{color:#c6a3ff;} .ro-cell.g3{color:#8fe4ff;} .ro-cell.g4{color:#ffd166;}
+.ro-cell.zero{opacity:.35;}
+
+.skin-buffs{display:flex; flex-wrap:wrap; gap:3px; justify-content:center; margin-top:3px; min-height:18px;}
+.skin-buff{display:inline-block; padding:1px 6px; border-radius:999px; font-family:Galmuri11, Pretendard, monospace; font-size:9px; line-height:1.5; border:1px solid var(--line2); white-space:nowrap;}
+.skin-buff.dodge{color:#9fe8ff; border-color:#2f5d7a; background:rgba(143,216,255,.12);}
+.skin-buff.acc{color:#ffe27a; border-color:#6b5520; background:rgba(245,196,81,.12);}
+.skin-buff-line{margin-top:6px; padding:5px 7px; border:1px solid var(--line2); border-radius:7px; background:rgba(143,216,255,.05); font-size:10.5px; color:var(--dim); line-height:1.5;}
+.skin-buff-line b{font-family:Galmuri11, Pretendard, monospace; color:#ffe9a8; font-weight:400;}
+.skin-buff-line small{display:block; font-size:9px; color:var(--faint); margin-top:1px;}
+.stat-tile b.skin{color:#9fe8ff; font-size:10px;}
+.hud-badge.skin{color:#ffe9a8; border-color:#6b5520; background:rgba(245,196,81,.14);}
+
+/* ===== v10: 종족 승패율 모니터링 · 일일 정산 ===== */
+.fw-list{display:flex; flex-direction:column; gap:6px;}
+.fw-row{border:1px solid var(--line); border-radius:8px; padding:6px 8px; background:rgba(255,255,255,.025);}
+.fw-row.mine{box-shadow:0 0 0 1px rgba(245,196,81,.4) inset;}
+.fw-row.won{border-color:#6b5520; background:linear-gradient(90deg, rgba(245,196,81,.12), rgba(255,255,255,.02));}
+.fw-top{display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;}
+.fw-race{font-family:Galmuri11, Pretendard, monospace; font-size:11.5px;}
+.fw-race em{font-style:normal; font-size:9.5px; color:var(--dim); margin-left:2px;}
+.fw-race.angel{color:var(--angel);} .fw-race.demon{color:var(--demon);} .fw-race.armor{color:#ffd23f;}
+.fw-mine{font-family:Galmuri11, monospace; font-size:8.5px; font-weight:400; color:#1b1205; background:var(--gold); border-radius:4px; padding:0 4px;}
+.fw-badges{display:flex; gap:3px; flex-wrap:wrap;}
+.fw-badge{font-family:Galmuri11, Pretendard, monospace; font-size:8.5px; padding:1px 6px; border-radius:999px; border:1px solid var(--line); white-space:nowrap;}
+.fw-badge.lead{color:#ffe066; border-color:#8a6a1a; background:rgba(255,209,102,.14);}
+.fw-badge.champ{color:#fff3b0; border-color:#ffd166; background:rgba(245,196,81,.22); box-shadow:0 0 10px rgba(245,196,81,.35);}
+.fw-badge.lock{color:var(--faint); border-color:var(--line);}
+.fw-badge.neu{color:var(--dim);}
+.fw-bar{position:relative; height:15px; margin-top:5px; border-radius:6px; border:1.5px solid var(--line2); background:#100d22; overflow:hidden;}
+.fw-bar i{display:block; height:100%; transition:width .4s;}
+.fw-bar.angel i{background:linear-gradient(90deg,#3f7fa8,#8fd8ff);} .fw-bar.demon i{background:linear-gradient(90deg,#8a2045,#ff4d8d);} .fw-bar.armor i{background:linear-gradient(90deg,#7a6426,#ffd23f);}
+.fw-bar b{position:absolute; top:0; bottom:0; width:2px; background:#fff; opacity:.65;}
+.fw-bar span{position:absolute; right:5px; top:0; bottom:0; display:flex; align-items:center; font-family:Galmuri11, monospace; font-size:9.5px; color:#fff; text-shadow:0 1px 2px #000;}
+.fw-meta{display:flex; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-top:3px; font-size:9.5px; color:var(--dim); line-height:1.4;}
+.fw-meta b{font-family:Galmuri11, monospace; color:var(--text); font-weight:400;}
+.fw-count-row{display:flex; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-top:7px; padding:5px 7px; border:1px solid var(--line2); border-radius:7px; background:rgba(143,216,255,.05); font-size:10px; color:var(--dim);}
+.fw-count-row b{font-family:Galmuri11, monospace; color:#9fe8ff; font-weight:400;}
+.fw-actions{display:flex; gap:5px; flex-wrap:wrap; margin-top:6px;}
+.fw-hist{display:flex; flex-wrap:wrap; gap:4px; margin-top:6px;}
+.fw-hist-chip{font-family:Galmuri11, monospace; font-size:9px; padding:2px 6px; border-radius:4px; border:1px solid var(--line); background:rgba(255,255,255,.03); white-space:nowrap;}
+.fw-hist-chip.angel{color:var(--angel); border-color:#2d5a78;} .fw-hist-chip.demon{color:var(--demon); border-color:#6b2340;} .fw-hist-chip.armor{color:#ffd23f; border-color:#6b5a2a;}
+.fw-mini{margin-top:6px; padding:4px 7px; border:1px solid var(--line2); border-radius:7px; background:rgba(245,196,81,.06); font-size:10px; color:var(--dim); display:flex; flex-direction:column; gap:1px; line-height:1.4;}
+.fw-mini-win{font-family:Galmuri11, Pretendard, monospace; color:#ffe9a8;}
+.fw-mini-win.none{color:var(--dim);}
+.fw-mini-sub b{font-family:Galmuri11, monospace; color:#9fe8ff; font-weight:400;}
+#factionBanner{position:fixed; left:50%; top:14%; transform:translate(-50%,-24px); z-index:86; width:min(94vw, 430px); pointer-events:none; opacity:0; transition:opacity .25s, transform .25s;}
+#factionBanner.show{opacity:1; transform:translate(-50%,0); pointer-events:auto;}
+.fb-box{display:flex; flex-direction:column; align-items:center; gap:2px; padding:12px 12px; border-radius:12px; border:2px solid #ffd166; background:linear-gradient(180deg, #2c2312, #120e22); box-shadow:0 0 28px rgba(255,210,80,.5), 0 5px 0 var(--shadow); text-align:center;}
+.fb-box.angel{border-color:var(--angel); box-shadow:0 0 28px rgba(143,216,255,.5), 0 5px 0 var(--shadow);}
+.fb-box.demon{border-color:var(--demon); box-shadow:0 0 28px rgba(255,77,141,.5), 0 5px 0 var(--shadow);}
+.fb-box.armor{border-color:#ffd23f; box-shadow:0 0 28px rgba(255,210,63,.5), 0 5px 0 var(--shadow);}
+.fb-kicker{font-family:Galmuri11, Pretendard, monospace; font-size:12px; color:#ffe9a8;}
+.fb-box b{font-family:Galmuri11, Pretendard, monospace; font-size:16px; color:#fff3b0; font-weight:400; text-shadow:0 0 12px rgba(255,224,102,.7);}
+.fb-box small{font-size:10px; color:var(--dim); line-height:1.4;}
 .bow-card.glow5{ box-shadow:0 0 16px rgba(184,77,255,.8); border-color:#b84dff; }
 .bow-card .lv-glow-badge{margin-left:5px;}
 /* ===== v10: 실시간 온라인 1:1 (P2P / WebSocket) UI ===== */
@@ -1021,10 +1199,10 @@ body.rot-stage.ui-narrow .skill-slot .sk-cdtext{font-size:13px;}
 
   <nav id="tabbar" aria-label="탭">
     <button class="tab-btn active" data-act="tab" data-tab="battle"><span class="ti">⚔️</span><span>광산전</span></button>
-    <button class="tab-btn" data-act="tab" data-tab="online"><span class="ti">🌐</span><span>온라인 1:1</span></button>
+    <button class="tab-btn active" data-act="tab" data-tab="battle"><span class="ti">⚔️</span><span>광산전</span></button>
     <button class="tab-btn" data-act="tab" data-tab="rank"><span class="ti">🏆</span><span>랭킹</span></button>
     <button class="tab-btn" data-act="tab" data-tab="craft"><span class="ti">🔨</span><span>정제·강화</span></button>
-    <button class="tab-btn" data-act="tab" data-tab="shop"><span class="ti">💎</span><span>다이아상점</span></button>
+    <button class="tab-btn" data-act="tab" data-tab="shop"><span class="ti">🛒</span><span>상점</span></button>
     <button class="tab-btn" data-act="tab" data-tab="more"><span class="ti">🏹</span><span>장비·설정</span></button>
   </nav>
 </div>
@@ -1032,6 +1210,9 @@ body.rot-stage.ui-narrow .skill-slot .sk-cdtext{font-size:13px;}
 <div id="toastWrap"></div>
 <div id="autoMatchOverlay" class="automm-overlay hidden" aria-live="polite"></div>
 <div id="modalRoot" aria-hidden="true"></div>
+<div id="cpPopup" aria-hidden="true"></div>
+<div id="levelUpFx" aria-hidden="true" data-act="closeLevelUp"></div>
+<div id="factionBanner" aria-hidden="true" data-act="hideFactionBanner"></div>
 <div id="gachaRoot" aria-hidden="true"></div>
 <div id="enhanceFx" aria-hidden="true"></div>
 
@@ -1077,7 +1258,8 @@ const RARITY = {
   normal:    { name: '일반', safe: 1, color: '#c3cadd' },
   rare:      { name: '희귀', safe: 1, color: '#7dc6ff' },
   heroic:    { name: '영웅', safe: 1, color: '#d0a6ff' },
-  legendary: { name: '전설', safe: 1, color: '#ffb545' }
+  legendary: { name: '전설', safe: 1, color: '#ffb545' },
+  mythic:    { name: '신화', safe: 1, color: '#ff7ad1' }   /* v10: 최상위 신화 등급 */
 };
 
 const BOWS = [
@@ -1099,6 +1281,273 @@ const GEAR = {
 };
 const SLOT_LABEL = { bow: '활', armor: '방어구', gloves: '장갑', boots: '부츠', shield: '방패' };
 const SLOT_ICON = { bow: '🏹', armor: '🛡', gloves: '🧤', boots: '🥾', shield: '🔰' };
+
+/* ===== v10: 전 부위 아이템 카탈로그 (5부위 × 5티어 + 신화) · 세트 · 성장 ===== */
+const SETS = {
+  guardian: { id: 'guardian', name: '수호자 세트', short: '수호자', color: '#c3cadd',
+    bonuses: [ { n: 2, key: 'hp', pct: .08, label: 'HP +8%' }, { n: 4, key: 'def', pct: .04, label: '피해 감소 +4%' }, { n: 5, key: 'hp', pct: .15, label: 'HP +15%' } ] },
+  gale: { id: 'gale', name: '질풍 세트', short: '질풍', color: '#7dc6ff',
+    bonuses: [ { n: 2, key: 'dodge', pct: .04, label: '회피율 +4%' }, { n: 4, key: 'aspd', pct: .06, label: '공격속도 +6%' }, { n: 5, key: 'spd', pct: .08, label: '이동속도 +8%' } ] },
+  luminary: { id: 'luminary', name: '성광 세트', short: '성광', color: '#d0a6ff',
+    bonuses: [ { n: 2, key: 'crit', pct: .04, label: '치명타 +4%' }, { n: 4, key: 'atk', pct: .08, label: '공격력 +8%' }, { n: 5, key: 'dmg', pct: .10, label: '데미지 보너스 +10%' } ] },
+  celestial: { id: 'celestial', name: '천상 세트', short: '천상', color: '#ffb545',
+    bonuses: [ { n: 2, key: 'atk', pct: .10, label: '공격력 +10%' }, { n: 4, key: 'hp', pct: .15, label: 'HP +15%' }, { n: 5, key: 'crit', pct: .08, label: '치명타 +8%' } ] },
+  riftlord: { id: 'riftlord', name: '균열의 지배자 세트', short: '균열의 지배자', color: '#ff7ad1',
+    bonuses: [ { n: 2, key: 'atk', pct: .15, label: '공격력 +15%' }, { n: 4, key: 'hp', pct: .20, label: 'HP +20%' }, { n: 5, key: 'dmg', pct: .15, label: '모든 피해 +15%' } ] }
+};
+const SET_TIER = { normal: 'guardian', rare: 'gale', heroic: 'luminary', legendary: 'celestial', mythic: 'riftlord' };
+/* 무기(활) — 기존 6종 유지 + 신화 활 추가 */
+const ITEMS = [
+  { id: 'apprentice', slot: 'bow', name: '견습 천사·악마 활', rarity: 'normal', set: 'guardian', icon: '🏹', price: 0, stats: { atk: 65 }, desc: '효과 없음 — 입문 기본 활' },
+  { id: 'feather', slot: 'bow', name: '속사의 깃털 활', rarity: 'normal', set: 'guardian', icon: '🏹', price: 350, stats: { atk: 58 }, desc: '연사 간격 -14% · 이동 반응 쾌적' },
+  { id: 'flame', slot: 'bow', name: '불꽃 파열 활', rarity: 'rare', set: 'gale', icon: '🏹', price: 900, stats: { atk: 72 }, desc: '4발마다 화상 (3초간 45)' },
+  { id: 'twin', slot: 'bow', name: '쌍둥이 별 활', rarity: 'rare', set: 'gale', icon: '🏹', price: 1400, stats: { atk: 62, aspd: .05 }, desc: '5발마다 보조 소형 화살 (30) 추가' },
+  { id: 'radiant', slot: 'bow', name: '성광·마염의 장궁', rarity: 'heroic', set: 'luminary', icon: '🏹', price: 2600, stats: { atk: 82, crit: .02 }, desc: '120px 이상 거리 명중 시 치명타 +25%' },
+  { id: 'artemis', slot: 'bow', name: '아르테미스 사냥활', rarity: 'legendary', set: 'celestial', icon: '🏹', price: 6000, stats: { atk: 78, dmgBonus: .06 }, desc: '8발마다 0.65초 예고 지뢰 2개 낙하 (1초 속박 + 75 피해 · 피해 보너스 +6%)' },
+  { id: 'riftbow', slot: 'bow', name: '균열의 지배자 · 아크 리프트', rarity: 'mythic', set: 'riftlord', icon: '🏹', price: 0, priceDia: 260, stats: { atk: 96, crit: .05 }, desc: '5발마다 균열 화살(55) 추가 · 연사 간격 -8%' },
+  /* ── 방어구 (armor) ── */
+  { id: 'arm_t1', slot: 'armor', name: '수호자 청동 갑옷', rarity: 'normal', set: 'guardian', icon: '🛡', price: 400, stats: { maxHp: 80, defense: .02 }, desc: '든든한 입문 갑옷 — HP +80 · 피해 감소 +2%' },
+  { id: 'armor', slot: 'armor', name: '청강 판금 갑옷', rarity: 'rare', set: 'gale', icon: '🛡', price: 1200, stats: { maxHp: 180, defense: .05 }, desc: '기본 지급 방어구 — HP +180 · 피해 감소 +5%' },
+  { id: 'arm_t3', slot: 'armor', name: '성광 기사 갑주', rarity: 'heroic', set: 'luminary', icon: '🛡', price: 3200, stats: { maxHp: 320, defense: .08, block: .02 }, desc: 'HP +320 · 피해 감소 +8% · 방패블럭 +2%' },
+  { id: 'arm_t4', slot: 'armor', name: '천상의 용갑', rarity: 'legendary', set: 'celestial', icon: '🛡', price: 9000, stats: { maxHp: 520, defense: .12, block: .04 }, desc: 'HP +520 · 피해 감소 +12% · 방패블럭 +4%' },
+  { id: 'arm_t5', slot: 'armor', name: '균열의 지배자 갑주', rarity: 'mythic', set: 'riftlord', icon: '🛡', price: 0, priceDia: 220, stats: { maxHp: 820, defense: .18, block: .06 }, desc: 'HP +820 · 피해 감소 +18% · 방패블럭 +6%' },
+  /* ── 장갑 (gloves) ── */
+  { id: 'gloves', slot: 'gloves', name: '견습 가죽 장갑', rarity: 'normal', set: 'guardian', icon: '🧤', price: 300, stats: { atk: 4, acc: .03 }, desc: '기본 지급 장갑 — 공격력 +4 · 명중 +3%' },
+  { id: 'glv_t2', slot: 'gloves', name: '사냥꾼의 손보호대', rarity: 'rare', set: 'gale', icon: '🧤', price: 900, stats: { atk: 9, acc: .05, crit: .01 }, desc: '공격력 +9 · 명중 +5% · 치명타 +1%' },
+  { id: 'glv_t3', slot: 'gloves', name: '성광의 조준 장갑', rarity: 'heroic', set: 'luminary', icon: '🧤', price: 2400, stats: { atk: 15, acc: .08, crit: .02 }, desc: '공격력 +15 · 명중 +8% · 치명타 +2%' },
+  { id: 'glv_t4', slot: 'gloves', name: '천상의 일격 장갑', rarity: 'legendary', set: 'celestial', icon: '🧤', price: 7000, stats: { atk: 24, acc: .11, crit: .04 }, desc: '공격력 +24 · 명중 +11% · 치명타 +4%' },
+  { id: 'glv_t5', slot: 'gloves', name: '균열의 지배자 건틀릿', rarity: 'mythic', set: 'riftlord', icon: '🧤', price: 0, priceDia: 170, stats: { atk: 36, acc: .15, crit: .06 }, desc: '공격력 +36 · 명중 +15% · 치명타 +6%' },
+  /* ── 부츠 (boots) ── */
+  { id: 'boots', slot: 'boots', name: '질풍 가죽 부츠', rarity: 'normal', set: 'guardian', icon: '🥾', price: 300, stats: { dodge: .02, spd: .03 }, desc: '기본 지급 부츠 — 회피 +2% · 이동속도 +3%' },
+  { id: 'boot_t2', slot: 'boots', name: '질풍의 사냥 부츠', rarity: 'rare', set: 'gale', icon: '🥾', price: 900, stats: { dodge: .04, spd: .05 }, desc: '회피 +4% · 이동속도 +5%' },
+  { id: 'boot_t3', slot: 'boots', name: '성광의 날개 부츠', rarity: 'heroic', set: 'luminary', icon: '🥾', price: 2400, stats: { dodge: .06, spd: .08, maxHp: 60 }, desc: '회피 +6% · 이동속도 +8% · HP +60' },
+  { id: 'boot_t4', slot: 'boots', name: '천상의 질풍장화', rarity: 'legendary', set: 'celestial', icon: '🥾', price: 7000, stats: { dodge: .09, spd: .11, maxHp: 120 }, desc: '회피 +9% · 이동속도 +11% · HP +120' },
+  { id: 'boot_t5', slot: 'boots', name: '균열의 지배자 장화', rarity: 'mythic', set: 'riftlord', icon: '🥾', price: 0, priceDia: 170, stats: { dodge: .13, spd: .15, maxHp: 220 }, desc: '회피 +13% · 이동속도 +15% · HP +220' },
+  /* ── 방패 (shield) ── */
+  { id: 'shd_t1', slot: 'shield', name: '수호자의 원형 방패', rarity: 'normal', set: 'guardian', icon: '🔰', price: 350, stats: { block: .03, defense: .01 }, desc: '방패블럭 +3% · 피해 감소 +1%' },
+  { id: 'shield', slot: 'shield', name: '황동 강철 방패', rarity: 'rare', set: 'gale', icon: '🔰', price: 1000, stats: { block: .06, defense: .03, blockPen: .01 }, desc: '기본 지급 방패 — 방패블럭 +6% · 피해 감소 +3% · 블럭관통 +1%' },
+  { id: 'shd_t3', slot: 'shield', name: '성광의 대형 방패', rarity: 'heroic', set: 'luminary', icon: '🔰', price: 2600, stats: { block: .10, defense: .05, blockPen: .03 }, desc: '방패블럭 +10% · 피해 감소 +5% · 블럭관통 +3%' },
+  { id: 'shd_t4', slot: 'shield', name: '천상의 성채 방패', rarity: 'legendary', set: 'celestial', icon: '🔰', price: 7500, stats: { block: .14, defense: .08, blockPen: .05, maxHp: 150 }, desc: '방패블럭 +14% · 피해 감소 +8% · 블럭관통 +5% · HP +150' },
+  { id: 'shd_t5', slot: 'shield', name: '균열의 지배자 방패', rarity: 'mythic', set: 'riftlord', icon: '🔰', price: 0, priceDia: 190, stats: { block: .19, defense: .12, blockPen: .08, maxHp: 260 }, desc: '방패블럭 +19% · 피해 감소 +12% · 블럭관통 +8% · HP +260' }
+];
+const ITEM_BY_ID = Object.fromEntries(ITEMS.map(it => [it.id, it]));
+/* 미장착 시 기본 지급 나무활 — 스탯 보너스 0, 발사 모션은 정상 작동 */
+const WOODEN_BOW = { id: 'wooden', slot: 'bow', name: '나무 활 (기본 지급)', rarity: 'normal', set: null, icon: '🏹', price: 0, stats: { atk: 65 }, desc: '스탯 보너스 없음 — 활을 해제하면 전투에서 자동 지급됩니다' };
+/* 기존 세이브의 기본 장비 → v10 아이템 id */
+const BASE_ITEM = { armor: 'armor', gloves: 'gloves', boots: 'boots', shield: 'shield' };
+const SHOP_SLOTS = [
+  { id: 'all', label: '전체', icon: '🛒' },
+  { id: 'bow', label: '무기(활)', icon: '🏹' },
+  { id: 'armor', label: '방어구', icon: '🛡' },
+  { id: 'gloves', label: '장갑', icon: '🧤' },
+  { id: 'boots', label: '부츠', icon: '🥾' },
+  { id: 'shield', label: '방패', icon: '🔰' }
+];
+const STAT_KEYS = [
+  ['atk', '공격력', 1], ['maxHp', 'HP', 1], ['defense', '피해 감소', 100], ['dodge', '회피', 100], ['crit', '치명타', 100],
+  ['acc', '명중', 100], ['block', '방패블럭', 100], ['blockPen', '블럭관통', 100], ['stun', '스턴', 100],
+  ['dmgBonus', '피해 보너스', 100], ['aspd', '공격속도', 100], ['spd', '이동속도', 100], ['lifesteal', '흡혈', 100]
+];
+function itemDef(id) { return ITEM_BY_ID[id] || null; }
+function itemEnh(inst) { return (inst && inst.talic && inst.talic.lv) || 0; }
+function itemNameOf(inst) { const d = inst ? itemDef(inst.itemId) : null; return d ? d.name : '???'; }
+function itemTierOf(inst) { const d = inst ? itemDef(inst.itemId) : null; return d ? d.rarity : 'normal'; }
+function itemSetOf(inst) { const d = inst ? itemDef(inst.itemId) : null; return d && d.set ? SETS[d.set] : null; }
+function itemPriceText(def) {
+  if (!def) return '';
+  if (def.priceDia) return fmtDia(def.priceDia) + '💎';
+  return fmtDia(def.price) + 'G';
+}
+function statText(k, v) {
+  const n = Math.round(v * 1000) / 1000;
+  if (k === 'atk' || k === 'maxHp') return `${k === 'atk' ? '공격력' : 'HP'} +${Math.round(n)}`;
+  if (k === 'aspd' || k === 'spd') return `${k === 'aspd' ? '공격속도' : '이동속도'} ${pctText(n)}`;
+  const lbl = (STAT_KEYS.find(x => x[0] === k) || [k, k])[1];
+  return `${lbl} ${pctText(n)}`;
+}
+function itemStatLines(def) {
+  if (!def || !def.stats) return [];
+  const out = [];
+  for (const [k, , mul] of STAT_KEYS) { const v = def.stats[k]; if (v) out.push({ k, v, text: statText(k, v) }); }
+  return out;
+}
+function equippedBowDef() { const it = getEquipped('bow'); return (it && itemDef(it.itemId)) || WOODEN_BOW; }
+function equippedBowId() { const d = equippedBowDef(); return (d && d.id && d.id !== 'wooden') ? d.id : 'apprentice'; }
+/* 종합 전투력(CP) — 스탯을 하나의 숫자로 환산 */
+function statsToCP(s) {
+  if (!s) return 0;
+  let cp = 0;
+  cp += s.maxHp * 0.30;
+  cp += s.atk * 14 * (s.aspd || 1);
+  cp += s.dodge * 1400;
+  cp += s.crit * 900;
+  cp += s.acc * 500;
+  cp += s.block * 600;
+  cp += s.blockPen * 350;
+  cp += (s.stun || 0) * 500;
+  cp += (s.defense || 0) * 900;
+  cp += (s.dmgBonus || 0) * 1200;
+  cp += (s.lifesteal || 0) * 1000;
+  cp += ((s.spd || 1) - 1) * 300;
+  return Math.round(cp);
+}
+function currentCP() { try { return statsToCP(computePlayerStats(false)); } catch (e) { return 0; } }
+/* 캐릭터 레벨 · EXP */
+const LEVEL_CAP = 50;
+function expNeed(lv) { return Math.round(100 * Math.pow(Math.max(1, lv), 1.35)); }
+const STAT_ALLOC_DEFS = [
+  { id: 'atk',   name: '공격력', icon: '⚔️', per: '+2',      desc: '1pt → 공격력 +2' },
+  { id: 'hp',    name: '체력',   icon: '❤️', per: '+25',     desc: '1pt → HP +25' },
+  { id: 'dodge', name: '회피율', icon: '💨', per: '+0.4%',   desc: '1pt → 회피 +0.4%' },
+  { id: 'acc',   name: '명중률', icon: '🎯', per: '+0.5%',   desc: '1pt → 명중 +0.5%' },
+  { id: 'crit',  name: '치명타', icon: '💥', per: '+0.4%',   desc: '1pt → 치명타 +0.4%' }
+];
+const STAT_RESET_COST = 200;
+/* 육성 업적·마일스톤 (원탭 보상 수령) */
+function milestoneDefs() {
+  return [
+    { id: 'm_buy',     name: '첫 장비 구매',        desc: '상점에서 장비 1개 구매',          gold: 500,  dia: 0,   done: () => state.purchases >= 1 },
+    { id: 'm_equip5',  name: '첫 전 부위 장착',      desc: '활·방어구·장갑·부츠·방패 모두 장착', gold: 1000, dia: 10,  done: () => !!state.flags.fullEquip },
+    { id: 'm_set2',    name: '첫 세트 2피스 완성',   desc: '같은 세트 장비 2개 장착',           gold: 800,  dia: 0,   ticket: 1, done: () => !!state.flags.set2 },
+    { id: 'm_set4',    name: '세트 4피스 완성',      desc: '같은 세트 장비 4개 장착',           gold: 0,    dia: 30,  done: () => !!state.flags.set4 },
+    { id: 'm_set5',    name: '세트 5피스 완성',      desc: '같은 세트 장비 5개 장착',           gold: 0,    dia: 80,  done: () => !!state.flags.set5 },
+    { id: 'm_enh3',    name: '첫 +3 강화',          desc: '아이템 강화 +3 달성',              gold: 600,  dia: 0,   done: () => !!state.flags.enh3 },
+    { id: 'm_enh4',    name: '+4 전설 강화',        desc: '아이템 강화 +4 달성 (상위 1%)',      gold: 0,    dia: 40,  done: () => !!state.flags.enh4 },
+    { id: 'm_enh5',    name: '+5 신화 강화',        desc: '아이템 강화 +5 달성 (0.01%)',        gold: 0,    dia: 200, done: () => !!state.flags.enh5 },
+    { id: 'm_lv5',     name: 'Lv.5 달성',           desc: '캐릭터 레벨 5 도달',               gold: 1000, dia: 20,  done: () => state.level >= 5 },
+    { id: 'm_lv10',    name: 'Lv.10 달성',          desc: '캐릭터 레벨 10 도달',              gold: 2000, dia: 50,  done: () => state.level >= 10 },
+    { id: 'm_minewin', name: '첫 광산전 승리',       desc: '광산전(전쟁 모드)에서 승리',        gold: 1200, dia: 0,   ticket: 1, done: () => state.warWinsAsPlayer >= 1 },
+    { id: 'm_equipmyth', name: '신화 장비 장착',     desc: '신화 등급 장비를 1개 이상 장착',     gold: 0,    dia: 60,  done: () => SLOT_IDS.some(sl => { const it = getEquipped(sl); return it && itemTierOf(it) === 'mythic'; }) }
+  ];
+}
+function refreshMilestones() {
+  const f = state.flags || (state.flags = {});
+  let changed = false;
+  const setF = (k) => { if (!f[k]) { f[k] = true; changed = true; } };
+  if (state.purchases >= 1) setF('bought');
+  if (SLOT_IDS.every(sl => !!getEquipped(sl))) setF('fullEquip');
+  const counts = equippedSetCountsCache();
+  let maxSet = 0; for (const k in counts) maxSet = Math.max(maxSet, counts[k]);
+  if (maxSet >= 2) setF('set2');
+  if (maxSet >= 4) setF('set4');
+  if (maxSet >= 5) setF('set5');
+  let maxEnh = 0; for (const it of state.inventory) maxEnh = Math.max(maxEnh, itemEnh(it));
+  if (maxEnh >= 3) setF('enh3');
+  if (maxEnh >= 4) setF('enh4');
+  if (maxEnh >= 5) setF('enh5');
+  if (changed) lsSet('flags', state.flags);
+  return changed;
+}
+/* 장비 세트 카운트 (장착 중인 아이템 기준 — 캐시 없이 매번 계산) */
+function equippedSetCountsCache() { return equippedSetCounts(); }
+function equippedSetCounts() {
+  const counts = {};
+  for (const slot of SLOT_IDS) {
+    const it = getEquipped(slot); if (!it) continue;
+    const def = itemDef(it.itemId); if (!def || !def.set) continue;
+    counts[def.set] = (counts[def.set] || 0) + 1;
+  }
+  return counts;
+}
+function activeSetInfo() {
+  const counts = equippedSetCounts();
+  const out = [];
+  for (const sid of Object.keys(SETS)) {
+    const c = counts[sid] || 0; if (c < 2) continue;
+    const active = SETS[sid].bonuses.filter(b => c >= b.n);
+    const next = SETS[sid].bonuses.find(b => c < b.n) || null;
+    out.push({ set: SETS[sid], pieces: c, active, next });
+  }
+  return out;
+}
+function applySetBonuses(s, counts) {
+  for (const sid of Object.keys(SETS)) {
+    const c = counts[sid] || 0; if (c < 2) continue;
+    for (const b of SETS[sid].bonuses) {
+      if (c < b.n) continue;
+      if (b.key === 'hp') s.maxHp = Math.round(s.maxHp * (1 + b.pct));
+      else if (b.key === 'atk') s.atk = Math.round(s.atk * (1 + b.pct) * 100) / 100;
+      else if (b.key === 'dodge') s.dodge += b.pct;
+      else if (b.key === 'crit') s.crit += b.pct;
+      else if (b.key === 'aspd') s.aspd = Math.round(s.aspd * (1 + b.pct) * 100) / 100;
+      else if (b.key === 'spd') s.spd = Math.round(s.spd * (1 + b.pct) * 100) / 100;
+      else if (b.key === 'def') s.defense += b.pct;
+      else if (b.key === 'dmg') s.dmgBonus += b.pct;
+    }
+  }
+}
+/* ── 장착/해제 ── */
+function getEquipped(slot) {
+  const uid = state.equipped && state.equipped[slot];
+  if (!uid) return null;
+  return state.inventory.find(it => it.uid === uid) || null;
+}
+function saveInventory() { lsSet('inventory', state.inventory); lsSet('equipped', state.equipped); lsSet('itemSeq', state.itemSeq); }
+function addItemInstance(itemId, opts) {
+  const def = itemDef(itemId); if (!def) return null;
+  opts = opts || {};
+  const talic = opts.talic && TALICS[opts.talic.type] ? { type: opts.talic.type, lv: clamp(Number(opts.talic.lv) || 1, 1, 5) } : null;
+  state.itemSeq = (state.itemSeq || 0) + 1;
+  const inst = { uid: 'it' + state.itemSeq, itemId: def.id, slot: def.slot, tier: def.rarity, enh: talic ? talic.lv : 0, talic };
+  state.inventory.push(inst);
+  saveInventory();
+  return inst;
+}
+function cpIfEquipped(uid) {
+  const inst = state.inventory.find(it => it.uid === uid); if (!inst) return currentCP();
+  const slot = inst.slot, prev = state.equipped[slot];
+  state.equipped[slot] = uid;
+  const cp = currentCP();
+  state.equipped[slot] = prev;
+  return cp;
+}
+function showCpPopup(before, after, label) {
+  const root = document.getElementById('cpPopup'); if (!root) return;
+  const diff = after - before;
+  const cls = diff > 0 ? 'up' : (diff < 0 ? 'down' : 'same');
+  const dtxt = diff === 0 ? '변동 없음' : `${fmtDia(Math.abs(diff))} ${diff > 0 ? '▲' : '▼'}`;
+  root.innerHTML = `<div class="cp-pop ${cls}"><span class="cp-lab">⚔️ ${esc(label || '전투력')}</span><b>CP ${fmtDia(before)}</b><i>→</i><b class="cp-new">${fmtDia(after)}</b><em>${diff > 0 ? '+' : (diff < 0 ? '-' : '')}${dtxt}</em></div>`;
+  root.classList.add('show');
+  clearTimeout(showCpPopup._t);
+  showCpPopup._t = setTimeout(() => { root.classList.remove('show'); }, 2300);
+}
+function cpAfterChange(before, label) {
+  const after = currentCP();
+  if (after !== before) showCpPopup(before, after, label);
+  return after;
+}
+function equipItem(uid, silent) {
+  const inst = state.inventory.find(it => it.uid === uid); if (!inst) return;
+  const def = itemDef(inst.itemId); if (!def) return;
+  const slot = inst.slot;
+  const prev = state.equipped[slot];
+  if (prev === uid) return;
+  const before = currentCP();
+  state.equipped[slot] = uid;
+  saveInventory();
+  refreshMilestones();
+  sfx('click');
+  if (!silent) toast(`${def.icon} ${def.name}${inst.talic ? ' +' + inst.talic.lv : ''} 장착!`, 'good');
+  if (!silent) cpAfterChange(before, '장비 장착');
+  updateHeader();
+  refreshPanel();
+  if (currentTab === 'more') renderGear();
+  if (currentTab === 'battle' && !G) renderLobby();
+}
+function unequipItem(slot, silent) {
+  const inst = getEquipped(slot); if (!inst) return;
+  const before = currentCP();
+  state.equipped[slot] = null;
+  saveInventory();
+  sfx('click');
+  if (!silent) toast(`${SLOT_LABEL[slot]} 해제 — ${slot === 'bow' ? '전투에서는 기본 나무 활로 자동 사격합니다' : '장착 보너스·발광 해제'}`, '');
+  if (!silent) cpAfterChange(before, '장비 해제');
+  updateHeader();
+  refreshPanel();
+  if (currentTab === 'more') renderGear();
+  if (currentTab === 'battle' && !G) renderLobby();
+}
+function enhanceGainCard() { updateHeader(); }
 
 const TALIC_IDS = ['ignorant', 'chaos', 'favor', 'mercy', 'grace', 'darkness', 'destruction', 'restoration'];
 const TALICS = {
@@ -1147,10 +1596,10 @@ function fmtPct(v, minDec) {
 }
 
 const ORE_INFO = {
-  1: { name: '일반 오어', short: '+1', source: '일반 광산 12% · 독점 8% · 전투 보상',  bonus: '→ T1 루비 40% · 60% 광재' },
-  2: { name: '고급 오어', short: '+2', source: '일반 13% · 독점 10% · 부스터 12%',     bonus: '→ T1~T2 보석 40% · 60% 광재' },
-  3: { name: '희귀 오어', short: '+3', source: '일반 15% · 독점 14% · 부스터 15%',     bonus: '→ T2~T3 보석 40% · 60% 광재' },
-  4: { name: '핵심 오어', short: '+4', source: '일반 60% · 부스터 63% · 독점 68%',     bonus: '→ T1~T4 1개 40%(T4 2%) · 60% 광재' }
+  1: { name: '일반 오어', short: '+1', source: '일반 광산 12% · 독점 8% · 전투 보상',  bonus: '→ T1 루비 15.00% · 광재 85.00%' },
+  2: { name: '고급 오어', short: '+2', source: '일반 13% · 독점 10% · 부스터 12%',     bonus: '→ T1 10.00% · T2 5.00% · 광재 85.00%' },
+  3: { name: '희귀 오어', short: '+3', source: '일반 15% · 독점 14% · 부스터 15%',     bonus: '→ T2 11.00% · T3 4.00% · 광재 85.00%' },
+  4: { name: '핵심 오어', short: '+4', source: '일반 60% · 부스터 63% · 독점 68%',     bonus: '→ T1 8.00% · T2 6.00% · T3 1.60% · T4 0.40% · 광재 84.00%' }
 };
 
 /* ===== v7: 캐릭터 스킨 (종족별 4종 × 3종족 = 12종) ===== */
@@ -1211,6 +1660,36 @@ const SKINS = {
   ]
 };
 const SKIN_DEFAULT = { angel: 'angel_light', demon: 'demon_abyss', armor: 'armor_titan' };
+/* ===== v10: 스킨 장착 버프 (회피율 / 명중률) — 솔라리스=회피 중심 · 녹투르나=균형 · 아이언코어=명중 중심 ===== */
+const SKIN_BUFFS = {
+  angel_light:   { dodge: .010, acc: 0 },      /* 기본 */
+  angel_rose:    { dodge: .025, acc: 0 },      /* 프리미엄 12,000💎 */
+  angel_moon:    { dodge: .045, acc: 0 },      /* 레전드 22,000💎 */
+  angel_solar:   { dodge: .070, acc: 0 },      /* 신화 40,000💎 */
+  demon_abyss:   { dodge: .005, acc: .005 },   /* 기본 */
+  demon_blood:   { dodge: .015, acc: .010 },   /* 프리미엄 */
+  demon_frost:   { dodge: .025, acc: .020 },   /* 레전드 */
+  demon_eclipse: { dodge: .040, acc: .030 },   /* 신화 */
+  armor_titan:   { dodge: 0,    acc: .010 },   /* 기본 */
+  armor_neon:    { dodge: 0,    acc: .025 },   /* 프리미엄 */
+  armor_valkyrie:{ dodge: 0,    acc: .045 },   /* 레전드 */
+  armor_imperial:{ dodge: 0,    acc: .070 }    /* 신화 */
+};
+function skinBuffOf(sk) { const id = (sk && sk.id) ? sk.id : sk; return SKIN_BUFFS[id] || { dodge: 0, acc: 0 }; }
+function pct1(v) { return (Math.round(v * 1000) / 10) + '%'; }
+function skinBuffText(sk) {
+  const b = skinBuffOf(sk); const parts = [];
+  if (b.dodge) parts.push('회피 +' + pct1(b.dodge));
+  if (b.acc) parts.push('명중 +' + pct1(b.acc));
+  return parts.join(' · ') || '버프 없음';
+}
+function skinBuffBadgeHtml(sk) {
+  const b = skinBuffOf(sk); const parts = [];
+  if (b.dodge) parts.push(`<span class="skin-buff dodge">💨 회피 +${pct1(b.dodge)}</span>`);
+  if (b.acc) parts.push(`<span class="skin-buff acc">🎯 명중 +${pct1(b.acc)}</span>`);
+  return parts.join('');
+}
+function activeSkinBuff() { return skinBuffOf(equippedSkinFor(state.race)); }
 for (const rid of RACE_IDS) for (const sk of SKINS[rid]) sk.race = rid;
 const SKIN_BY_ID = (() => { const m = {}; for (const rid of RACE_IDS) for (const sk of SKINS[rid]) m[sk.id] = sk; return m; })();
 function findSkin(id) { return SKIN_BY_ID[id] || null; }
@@ -1338,11 +1817,10 @@ const state = {
   ores: { 1: lsGet('ore1', 3), 2: lsGet('ore2', 1), 3: lsGet('ore3', 0), 4: lsGet('ore4', 0) },
   gems: { 1: lsGet('gem1', 0), 2: lsGet('gem2', 0), 3: lsGet('gem3', 0), 4: lsGet('gem4', 0) },
   talics: {},
-  ownedBows: null,
-  bow: 'apprentice',
-  bowTalics: {},
-  gearTalic: {},
-  gearDestroyed: {},
+  /* v10: 인벤토리·장착·성장 (기존 bow/bowTalics/gearTalic/gearDestroyed 키는 마이그레이션에서만 읽음) */
+  inventory: [], equipped: { bow: null, armor: null, gloves: null, boots: null, shield: null }, itemSeq: 0,
+  level: 1, exp: 0, statPoints: 0, allocatedStats: { atk: 0, hp: 0, dodge: 0, acc: 0, crit: 0 },
+  achievements: [], flags: {}, purchases: 0, selectedItem: null,
   deck: null,
   exclusiveUntil: lsGet('exclusiveUntil', 0),
   autoMine: lsGet('autoMine', false),
@@ -1364,14 +1842,74 @@ const state = {
 };
 for (const id of TALIC_IDS) state.talics[id] = Math.max(0, Math.floor(lsGet('talic.' + id, 0)));
 for (const id of RACE_IDS) { const w = lsGet('war.' + id, null); state.war[id] = (w && typeof w === 'object') ? Object.assign(defaultWarRace(), w) : defaultWarRace(); }
-state.ownedBows = Array.isArray(lsGet('ownedBows', null)) ? lsGet('ownedBows', ['apprentice']).filter(id => BOW_BY_ID[id]) : ['apprentice'];
-if (!state.ownedBows.includes('apprentice')) state.ownedBows.unshift('apprentice');
-if (!state.ownedBows.includes(lsGet('bow', 'apprentice'))) state.bow = 'apprentice'; else state.bow = lsGet('bow', 'apprentice');
-for (const b of BOWS) state.bowTalics[b.id] = parseTalic(lsGet('bowTalic.' + b.id, null));
-for (const s of ['armor', 'gloves', 'boots', 'shield']) {
-  state.gearTalic[s] = parseTalic(lsGet('gearTalic.' + s, null));
-  state.gearDestroyed[s] = lsGet('gearDestroyed.' + s, false) === true;
+/* ── v10: 종족 승패율 모니터링 · 일일 우승 정산 상태 (신규 키 factionWar) ── */
+state.faction = (() => {
+  const f = lsGet('factionWar', null);
+  if (f && typeof f === 'object' && f.today) {
+    const out = { day: String(f.day || todayKSTKey()), today: { angel: { w: 0, l: 0 }, demon: { w: 0, l: 0 }, armor: { w: 0, l: 0 } },
+      winner: RACE_IDS.includes(f.winner) ? f.winner : null,
+      history: Array.isArray(f.history) ? f.history.filter(h => h && RACE_IDS.includes(h.winner)).slice(0, 7) : [],
+      bannerPending: !!f.bannerPending, settledAt: Number(f.settledAt) || 0 };
+    for (const rid of RACE_IDS) { const r = f.today[rid]; if (r) { out.today[rid].w = Math.max(0, Math.floor(Number(r.w) || 0)); out.today[rid].l = Math.max(0, Math.floor(Number(r.l) || 0)); } }
+    return out;
+  }
+  /* 기존 세이브 마이그레이션: state.war 누적 승수 + warLog 히스토리로 부트스트랩 */
+  const hist = (state.warLog || []).slice(0, 7).map(l => ({ date: 'DAY ' + l.day, winner: l.winner, how: l.how || 'war' }));
+  let best = null, bestW = 0;
+  for (const rid of RACE_IDS) { const w = (state.war[rid] && state.war[rid].wins) || 0; if (w > bestW) { bestW = w; best = rid; } }
+  return { day: todayKSTKey(), today: { angel: { w: 0, l: 0 }, demon: { w: 0, l: 0 }, armor: { w: 0, l: 0 } }, winner: best, history: hist, bannerPending: false, settledAt: 0 };
+})();
+/* ── v10: 인벤토리·장착 마이그레이션 (기존 aog.* 세이브 호환 — 신규 필드가 없으면 기본값으로) ── */
+function migrateLegacyToV10() {
+  const inv = []; let seq = 0;
+  const mk = (itemId, talic) => {
+    const d = itemDef(itemId); if (!d) return null;
+    const t = talic && TALICS[talic.type] ? { type: talic.type, lv: Math.max(1, Math.min(5, Number(talic.lv) || 1)) } : null;
+    const inst = { uid: 'it' + (++seq), itemId: d.id, slot: d.slot, tier: d.rarity, enh: t ? t.lv : 0, talic: t };
+    inv.push(inst); return inst;
+  };
+  const equipped = { bow: null, armor: null, gloves: null, boots: null, shield: null };
+  const legacyBow = lsGet('bow', 'apprentice');
+  let ownedBows = lsGet('ownedBows', null);
+  ownedBows = Array.isArray(ownedBows) ? ownedBows.filter(id => !!itemDef(id) && itemDef(id).slot === 'bow') : ['apprentice'];
+  if (!ownedBows.includes('apprentice')) ownedBows.unshift('apprentice');
+  if (legacyBow && !ownedBows.includes(legacyBow) && itemDef(legacyBow)) ownedBows.push(legacyBow);
+  for (const id of ownedBows) {
+    const inst = mk(id, parseTalic(lsGet('bowTalic.' + id, null)));
+    if (inst && id === legacyBow) equipped.bow = inst.uid;
+  }
+  for (const slot of ['armor', 'gloves', 'boots', 'shield']) {
+    if (lsGet('gearDestroyed.' + slot, false) === true) continue;   // 파괴된 장비는 인벤토리에 없음 (상점 재구매)
+    const inst = mk(BASE_ITEM[slot], parseTalic(lsGet('gearTalic.' + slot, null)));
+    if (inst) equipped[slot] = inst.uid;
+  }
+  if (!equipped.bow) { const first = inv.find(x => x.slot === 'bow'); if (first) equipped.bow = first.uid; }
+  return { inv, equipped, seq };
 }
+(function initV10Inventory() {
+  const savedInv = lsGet('inventory', null);
+  if (Array.isArray(savedInv)) {
+    state.inventory = savedInv.filter(x => x && x.uid && itemDef(x.itemId)).map(x => {
+      const d = itemDef(x.itemId);
+      const t = parseTalic(x.talic);
+      return { uid: String(x.uid), itemId: d.id, slot: d.slot, tier: d.rarity, enh: t ? t.lv : 0, talic: t };
+    });
+    const e = lsGet('equipped', null) || {};
+    for (const sl of SLOT_IDS) {
+      const uid = e[sl];
+      state.equipped[sl] = (uid && state.inventory.some(it => it.uid === uid && it.slot === sl)) ? uid : null;
+    }
+    let seq = Math.max(0, Math.floor(Number(lsGet('itemSeq', 0)) || 0));
+    for (const it of state.inventory) { const n = parseInt(String(it.uid).replace(/^it/, ''), 10); if (Number.isFinite(n)) seq = Math.max(seq, n); }
+    state.itemSeq = seq;
+  } else {
+    const mig = migrateLegacyToV10();
+    state.inventory = mig.inv; state.equipped = mig.equipped; state.itemSeq = mig.seq;
+    saveInventory();
+  }
+  const sel = lsGet('itemSel', null);
+  state.selectedItem = (typeof sel === 'string' && state.inventory.some(it => it.uid === sel)) ? sel : null;
+})();
 const savedDeck = lsGet('deck', null);
 if (Array.isArray(savedDeck) && savedDeck.length === 5 && savedDeck.every(id => SKILL_BY_ID[id]) && new Set(savedDeck).size === 5) state.deck = savedDeck.slice();
 else state.deck = DEFAULT_DECK.slice();
@@ -1405,11 +1943,21 @@ state.claimedRankReward = (() => { const m = lsGet('claimedRankReward', null); r
 state.pvpWins = Math.max(0, Math.floor(Number(lsGet('pvpWins', 0)) || 0));
 state.pvpLosses = Math.max(0, Math.floor(Number(lsGet('pvpLosses', 0)) || 0));
 state.achClaimed = Array.isArray(lsGet('achClaimed', [])) ? lsGet('achClaimed', []) : [];
+/* ── v10 성장 상태 (신규 키만 추가 — 기존 키는 그대로) ── */
+state.level = Math.max(1, Math.min(50, Math.floor(Number(lsGet('level', 1)) || 1)));
+state.exp = Math.max(0, Math.floor(Number(lsGet('exp', 0)) || 0));
+state.statPoints = Math.max(0, Math.floor(Number(lsGet('statPoints', 0)) || 0));
+state.allocatedStats = (() => { const a = lsGet('allocatedStats', null); const out = { atk: 0, hp: 0, dodge: 0, acc: 0, crit: 0 }; if (a && typeof a === 'object') for (const k in out) out[k] = Math.max(0, Math.floor(Number(a[k]) || 0)); return out; })();
+state.achievements = Array.isArray(lsGet('achievements', null)) ? lsGet('achievements', []).filter(id => typeof id === 'string') : [];
+state.flags = (() => { const f = lsGet('milestones', null); return (f && typeof f === 'object' && !Array.isArray(f)) ? f : {}; })();
+state.purchases = Math.max(0, Math.floor(Number(lsGet('purchases', 0)) || 0));
 if (!state.nick) { state.nick = '궁수#' + String(Math.floor(1000 + Math.random() * 9000)); lsSet('nick', state.nick); }
 
 /* 세션 전용(기기 상태) */
 let currentTab = 'battle';
 let battleMode = 'war';            // 'war' | 'normal' | 'rank'
+let invFilter = 'all';             // v10: 인벤토리 부위 필터 (세션 전용)
+let shopCat = 'all';               // v10: 상점 장비 카테고리 탭 (세션 전용)
 let enhanceProtect = false;        // 강화 보호권 사용 토글(다음 강화 1회 소모)
 let enhanceBusy = false;           // 강화 서스펜스 연출 중 중복 입력 방지
 let gachaBusy = false;
@@ -1515,6 +2063,17 @@ function toast(text, kind) {
   setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity .25s'; }, 1700);
   setTimeout(() => el.remove(), 2050);
 }
+/* v10: 정제 결과 토스트 — 연속 정제 시 한 개만 최신 내용으로 교체 */
+function refineToast(text, kind) {
+  const wrap = document.getElementById('toastWrap'); if (!wrap) return;
+  let el = wrap.querySelector('.toast.refine');
+  if (!el) { el = document.createElement('div'); wrap.appendChild(el); }
+  el.className = 'toast refine' + (kind ? ' ' + kind : '');
+  el.textContent = text; el.style.opacity = '1'; el.style.transition = '';
+  clearTimeout(el._t1); clearTimeout(el._t2);
+  el._t1 = setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity .25s'; }, 1900);
+  el._t2 = setTimeout(() => el.remove(), 2250);
+}
 function confirmModal(title, body, yesLabel, cb, danger) {
   modalYesCb = cb;
   const root = document.getElementById('modalRoot');
@@ -1554,39 +2113,126 @@ function warTick() {
   if (currentTab === 'battle' && !G) renderLobby();
   else if (currentTab === 'battle' && G && G.phase !== 'fight') { /* 결과 오버레이 유지 */ }
 }
-/* 하루(광산전 1회) 종료 → 기록 갱신 & 다음 날로 */
-function finishWarDay(winnerRace, playerRace, how) {
-  const day = state.warDay;
+/* ===== v10: 종족 승패율 모니터링 · 일일 우승 정산 · +4 오어 해금 =====
+   - 광산전(전쟁 모드) · 온라인/봇전 결과를 종족별 승/패로 당일 누적
+   - 매일 00:00(KST) 1회 자동 정산: 당일 승률 1위(동률 시 승리 수) 종족을 금일 우승 종족으로 확정
+   - 우승 종족만 광산 채굴에서 +4 오어가 나온다 (비우승 종족은 +1~+3만)
+   - 정산 시 연승/미우승이 갱신되어 전투 페널티(-12/-24/-36%) · 언더독 보정(+12/+25%)과 순환 */
+const KST_OFFSET_MS = 9 * 3600 * 1000;
+function todayKSTKey(nowMs) {
+  const d = new Date((nowMs == null ? Date.now() : nowMs) + 9 * 3600 * 1000);   /* KST = UTC+9 (초기화 시점 TDZ 회피) */
+  return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0');
+}
+function msUntilNextKSTMidnight() {
+  const k = Date.now() + KST_OFFSET_MS;
+  return 86400000 - (k % 86400000);
+}
+function fmtCountdown(ms) {
+  const s = Math.max(0, Math.floor(ms / 1000));
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), ss = s % 60;
+  return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(ss).padStart(2, '0');
+}
+function factionBlankDay() { return { angel: { w: 0, l: 0 }, demon: { w: 0, l: 0 }, armor: { w: 0, l: 0 } }; }
+function factionWinRate(r) { const g = r ? (r.w + r.l) : 0; return g > 0 ? (r.w / g) : 0; }
+function factionLeader(rec) {
+  if (!rec) return null;
+  let best = null, bestRate = -1, bestWins = -1, any = false;
   for (const id of RACE_IDS) {
-    const w = state.war[id];
-    if (id === winnerRace) { w.wins++; w.streak++; w.miss = 0; w.lastWinDay = day; }
-    else { w.streak = 0; w.miss++; }
-    lsSet('war.' + id, w);
+    const r = rec[id] || { w: 0, l: 0 }; const g = (r.w || 0) + (r.l || 0);
+    if (g > 0) any = true;
+    const rate = g > 0 ? (r.w || 0) / g : -1;
+    if (rate > bestRate || (rate === bestRate && (r.w || 0) > bestWins)) { bestRate = rate; bestWins = r.w || 0; best = id; }
   }
-  state.warLog.unshift({ day, winner: winnerRace, player: playerRace || null, how: how || 'war' });
-  state.warLog = state.warLog.slice(0, 12);
+  return any ? best : null;
+}
+function factionWinner() { return (state.faction && RACE_IDS.includes(state.faction.winner)) ? state.faction.winner : null; }
+function isFactionWinnerRace(raceId) { const w = factionWinner(); return !!w && w === raceId; }
+function saveFaction() { try { lsSet('factionWar', state.faction); } catch (e) {} }
+function ensureFactionDay() {
+  if (!state.faction) return false;
+  const key = todayKSTKey();
+  if (state.faction.day === key) return false;
+  settleFactionDay(state.faction.day, { newDay: key, how: 'auto' });
+  return true;
+}
+function recordFactionBattle(winnerRace, loserRace) {
+  ensureFactionDay();
+  const f = state.faction; if (!f) return;
+  if (RACE_IDS.includes(winnerRace)) f.today[winnerRace].w = Math.min(99999, (f.today[winnerRace].w || 0) + 1);
+  if (RACE_IDS.includes(loserRace)) f.today[loserRace].l = Math.min(99999, (f.today[loserRace].l || 0) + 1);
+  saveFaction();
+}
+function settleFactionDay(prevDay, opts) {
+  opts = opts || {};
+  const f = state.faction;
+  const rec = JSON.parse(JSON.stringify(f.today || factionBlankDay()));
+  let winner = factionLeader(rec), byFallback = false;
+  if (!winner) {
+    winner = factionWinner();
+    if (!winner) { let bw = -1; for (const id of RACE_IDS) { const w = (state.war[id] && state.war[id].wins) || 0; if (w > bw) { bw = w; winner = id; } } byFallback = true; }
+  }
+  const day = state.warDay || 1;
+  for (const id of RACE_IDS) {
+    const w = state.war[id] || defaultWarRace();
+    if (id === winner) { w.wins++; w.streak++; w.miss = 0; w.lastWinDay = day; }
+    else { w.streak = 0; w.miss++; }
+    state.war[id] = w; lsSet('war.' + id, w);
+  }
+  state.warDay = day + 1; lsSet('warDay', state.warDay);
+  const entry = { date: prevDay || f.day, winner, rec, how: opts.how || 'auto', at: Date.now() };
+  f.history = [entry].concat((f.history || []).filter(h => h && h.date !== entry.date)).slice(0, 7);
+  f.winner = winner;
+  f.day = opts.newDay || todayKSTKey();
+  f.today = factionBlankDay();
+  f.bannerPending = true;
+  f.settledAt = Date.now();
+  saveFaction();
+  state.warLog = [{ day, winner, player: null, how: opts.how || 'auto' }].concat(state.warLog || []).slice(0, 12);
   lsSet('warLog', state.warLog);
-  state.warDay = day + 1;
-  lsSet('warDay', state.warDay);
-  lastWarResult = { day, winner: winnerRace, playerRace: playerRace || null, how: how || 'war' };
-  return lastWarResult;
+  lastWarResult = { day, winner, playerRace: null, how: opts.how || 'auto' };
+  return { winner, entry, byFallback };
 }
 function warSimWeight(raceId) {
   const m = warMod(raceId);
   return Math.max(0.18, 1 + m.stat * 1.4);
 }
-/* 플레이어 없이 AI 3종족이 광산전을 치른 것으로 보고 다음 날로 넘김 */
-function simulateNextDay() {
-  const ids = RACE_IDS;
-  const ws = ids.map(warSimWeight);
-  const total = ws.reduce((a, b) => a + b, 0);
-  let r = Math.random() * total, winner = ids[0];
-  for (let i = 0; i < ids.length; i++) { r -= ws[i]; if (r <= 0) { winner = ids[i]; break; } }
-  const res = finishWarDay(winner, null, 'sim');
-  sfx('day');
-  toast(`DAY ${res.day} AI 광산전 → ${RACES[winner].name} 우승! 이제 DAY ${state.warDay}`, 'gold');
+/* 기존 호출 호환: 지정 우승 종족으로 즉시 정산 */
+function finishWarDay(winnerRace, playerRace, how) {
+  const f = state.faction; if (!f) return null;
+  f.today = factionBlankDay();
+  if (RACE_IDS.includes(winnerRace)) {
+    f.today[winnerRace].w = 1;
+    const other = RACE_IDS.find(x => x !== winnerRace); if (other) f.today[other].l = 1;
+  }
+  return settleFactionDay(f.day, { how: how || 'war', newDay: todayKSTKey() }).entry;
+}
+let factionBannerTimer = 0;
+function showFactionBanner(winner) {
+  const root = document.getElementById('factionBanner'); if (!root || !RACES[winner]) return;
+  const r = RACES[winner];
+  root.innerHTML = `<div class="fb-box ${winner}"><span class="fb-kicker">🏆 오늘의 우승: ${r.mark} ${r.name}</span><b>+4 오어 광맥 개방!</b><small>${winner === state.race ? '내 종족 우승 — 광산 채굴에서 +4 오어가 나옵니다' : '우승 종족만 +4 오어 드랍 · 내 종족은 +1~+3 오어만'}</small></div>`;
+  root.classList.add('show'); root.setAttribute('aria-hidden', 'false');
+  clearTimeout(factionBannerTimer);
+  factionBannerTimer = setTimeout(() => { root.classList.remove('show'); root.setAttribute('aria-hidden', 'true'); }, 5200);
+}
+function hideFactionBanner() { const root = document.getElementById('factionBanner'); if (root) { root.classList.remove('show'); root.setAttribute('aria-hidden', 'true'); } }
+function testSettleFaction() {
+  ensureFactionDay();
+  const res = settleFactionDay(state.faction.day, { newDay: todayKSTKey(), how: 'manual' });
+  const w = res.winner;
+  try { sfx('day'); } catch (e) {}
+  const mineTxt = w === state.race ? '+4 오어 광맥 개방!' : `(+4 오어는 ${RACES[w].short}족만 — 내 종족은 +1~+3)`;
+  toast(`🏆 일일 종족 정산 완료 — 오늘의 우승: ${RACES[w].name}! ${mineTxt}`, 'gold');
+  showFactionBanner(w);
+  updateFactionCountdown();
   warTick();
+  refreshPanel();
   return res;
+}
+function simulateNextDay() { return testSettleFaction(); }
+function updateFactionCountdown() {
+  const txt = fmtCountdown(msUntilNextKSTMidnight());
+  document.querySelectorAll('[data-faction-countdown]').forEach(el => { el.textContent = txt; });
 }
 /* 전투 스탯에 전쟁 보정 반영 (전쟁 모드에서만 호출) */
 function applyWarModToStats(stats, modVal) {
@@ -1687,24 +2333,61 @@ function applyTalicToStats(s, t) {
 }
 function computePlayerStats(withWar) {
   const race = RACES[state.race];
-  const bow = BOW_BY_ID[state.bow] || BOWS[0];
+  const bowDef = equippedBowDef();                       // v10: 미장착 시 기본 나무활(보너스 0)
+  const bowAtk = (bowDef && bowDef.stats && bowDef.stats.atk) || 65;
   const s = {
-    raceId: state.race, bowId: bow.id,
+    raceId: state.race, bowId: bowDef.id,
     maxHp: race.hp,
-    atk: bow.atk + (race.atk - 65),
+    atk: race.atk + (bowAtk - 65),
     aspd: race.aspd, spd: race.spd,
     dodge: race.dodge, crit: race.crit, acc: race.acc,
     block: race.block, blockPen: race.blockPen, stun: race.stun,
     defense: race.defense, skillBonus: race.skillBonus,
     dmgBonus: 0, lifesteal: 0,
-    fireIntervalMult: bow.id === 'feather' ? .86 : 1,
-    warMod: 0
+    fireIntervalMult: bowDef.id === 'feather' ? .86 : (bowDef.id === 'riftbow' ? .92 : 1),
+    warMod: 0, setList: [], lv: state.level || 1
   };
-  applyTalicToStats(s, state.bowTalics[state.bow]);
-  for (const slot of ['armor', 'gloves', 'boots', 'shield']) {
-    if (state.gearDestroyed[slot]) continue;
-    applyTalicToStats(s, state.gearTalic[slot]);
+  /* v10: 장착 중인 5부위 개별 아이템 스탯 + 각인석 */
+  for (const slot of SLOT_IDS) {
+    const inst = getEquipped(slot); if (!inst) continue;
+    const def = itemDef(inst.itemId); if (!def) continue;
+    const st = def.stats || {};
+    if (slot !== 'bow') {
+      if (st.atk) s.atk += st.atk;
+      if (slot === 'armor') { /* 방어구 기본 스탯은 아래 공통 처리 */ }
+    }
+    for (const k in st) {
+      if (k === 'atk' && slot === 'bow') continue;     // 활 공격력은 위에서 합산
+      if (k === 'atk') continue;                        // 비활 공격력은 위에서 합산
+      if (k === 'maxHp') s.maxHp += st[k];
+      else if (k === 'aspd') s.aspd += st[k];
+      else if (k === 'spd') s.spd += st[k];
+      else if (k === 'dodge' || k === 'crit' || k === 'acc' || k === 'block' || k === 'blockPen' || k === 'stun' || k === 'defense' || k === 'dmgBonus' || k === 'lifesteal') s[k] += st[k];
+    }
+    applyTalicToStats(s, inst.talic);
   }
+  /* v10: 캐릭터 레벨 자동 성장 + 자유 스탯 포인트 */
+  const lv = state.level || 1;
+  s.maxHp += (lv - 1) * 12;
+  s.atk += (lv - 1) * 1;
+  s.dodge += (lv - 1) * .0015; s.crit += (lv - 1) * .0015; s.acc += (lv - 1) * .0015;
+  const al = state.allocatedStats || {};
+  s.atk += (al.atk || 0) * 2;
+  s.maxHp += (al.hp || 0) * 25;
+  s.dodge += (al.dodge || 0) * .004;
+  s.acc += (al.acc || 0) * .005;
+  s.crit += (al.crit || 0) * .004;
+  /* v10: 장착 스킨 버프 (회피율/명중률) — 기본 스킨도 소폭, 상위 스킨일수록 강함 */
+  const skb = activeSkinBuff();
+  s.dodge += skb.dodge || 0; s.acc += skb.acc || 0;
+  s.skinBuff = { dodge: skb.dodge || 0, acc: skb.acc || 0, name: equippedSkinDef(state.race).name };
+  /* v10: 세트 보너스 (2/4/5피스) */
+  const counts = equippedSetCounts();
+  applySetBonuses(s, counts);
+  for (const sid of Object.keys(SETS)) if ((counts[sid] || 0) >= 2) s.setList.push({ id: sid, pieces: counts[sid] });
+  s.maxHp = Math.round(s.maxHp);
+  s.atk = Math.round(s.atk * 100) / 100;
+  s.aspd = Math.round(s.aspd * 1000) / 1000; s.spd = Math.round(s.spd * 1000) / 1000;
   if (withWar) applyWarModToStats(s, warMod(state.race).stat);
   return s;
 }
@@ -1728,25 +2411,45 @@ function warTagText(m) {
   if (m.kind === 'buf') return `${m.label} · 전투 ${pctText(m.stat)} · 오어 +${Math.round((m.ore - 1) * 100)}%`;
   return '균형 · 보정 없음';
 }
-function warBoardHtml() {
+function factionMonitorHtml() {
+  ensureFactionDay();
+  const f = state.faction;
+  const rec = f.today;
+  const leader = factionLeader(rec);
+  const win = factionWinner();
   const rows = RACE_IDS.map(id => {
-    const r = RACES[id], w = state.war[id], m = warMod(id);
-    const streakTxt = w.streak > 0 ? `${w.streak}연승` : (w.miss > 0 ? `${w.miss}연속 미우승` : '기록 없음');
-    return `<div class="wb-row ${m.kind} ${state.race === id ? 'cur' : ''}">
-      <span class="wb-race ${id}">${r.mark} ${r.short}족</span>
-      <span class="wb-mid">우승 <b>${w.wins}회</b> · <b>${streakTxt}</b> · 채굴 <b>${Math.round(m.ore * 100)}%</b><br>${state.race === id ? '▶ 내가 뛰는 종족 · ' : ''}${warTagText(m)}</span>
-      <span class="wb-tag ${m.kind}">${m.label}<br>${m.short === '0%' ? '0%' : '전투 ' + m.short}</span>
+    const r = RACES[id], d = rec[id], g = (d.w || 0) + (d.l || 0);
+    const ratePct = g > 0 ? Math.round((d.w / g) * 1000) / 10 : 0;
+    const isLeader = leader === id, isWin = win === id, mine = state.race === id;
+    return `<div class="fw-row ${id} ${isWin ? 'won' : ''} ${mine ? 'mine' : ''}">
+      <div class="fw-top">
+        <span class="fw-race ${id}">${r.mark} ${r.short}족 <em>${r.epithet}</em>${mine ? ' <b class="fw-mine">내 종족</b>' : ''}</span>
+        <span class="fw-badges">${isLeader ? '<span class="fw-badge lead">👑 현재 1위 우세</span>' : ''}${isWin ? '<span class="fw-badge champ">🏆 전일 우승 · +4 오어</span>' : ''}${win && !isWin ? '<span class="fw-badge lock">+4 오어 잠김</span>' : ''}${!win && !isLeader ? '<span class="fw-badge neu">집계 중</span>' : ''}</span>
+      </div>
+      <div class="fw-bar ${id}"><i style="width:${g ? ratePct : 0}%"></i><b style="left:${g ? ratePct : 0}%"></b><span>${g ? ratePct + '%' : '집계 전'}</span></div>
+      <div class="fw-meta"><span>승 <b>${d.w}</b> · 패 <b>${d.l}</b> · 승률 <b>${g ? ratePct + '%' : '—'}</b> · ${g}전</span><span>${warTagText(warMod(id))}</span></div>
     </div>`;
   }).join('');
-  const log = (state.warLog || []).slice(0, 8).map(l => `<span class="wb-log-chip ${l.winner}">D${l.day} ${RACES[l.winner].short}${l.how === 'sim' ? '·AI' : ''}${l.player ? '·' + (l.player === l.winner ? '승' : '패') : ''}</span>`).join('');
-  return `<div class="panel war-board span2">
-    <div class="wb-head"><span class="wb-day">🔱 DAY ${state.warDay} 종족 전황판</span><span class="wb-sub">다음 날 적용될 전쟁 보정 · 광산전 전용</span></div>
-    <div class="wb-list">${rows}</div>
-    <div class="wb-actions">
-      <button class="btn small" data-act="simDay">⏭ 다음 날 넘기기 (AI 광산전 시뮬레이션)</button>
+  const hist = (f.history || []).slice(0, 7).map(h => `<span class="fw-hist-chip ${h.winner}">${esc(String(h.date).replace(/^\d{4}-/, ''))} ${RACES[h.winner].short} 우승</span>`).join('');
+  return `<div class="panel war-board faction-board span2">
+    <div class="wb-head"><span class="wb-day">🏆 종족 승패율 모니터링 · DAY ${state.warDay}</span><span class="wb-sub">매일 00:00 KST 자동 정산 1회 · 광산전/온라인/봇전 결과 합산</span></div>
+    <div class="fw-list">${rows}</div>
+    <div class="fw-count-row"><span>⏳ 다음 정산까지 <b data-faction-countdown>${fmtCountdown(msUntilNextKSTMidnight())}</b></span><span>${win ? `금일 우승 종족: <b style="color:${RACES[win].color}">${RACES[win].name}</b>` : '금일 우승 종족: <b>미확정</b>'}</span></div>
+    <div class="fw-actions">
+      <button class="btn small" data-act="settleFaction">🏆 일일 종족 정산 즉시 실행</button>
     </div>
-    <div class="wb-rule">우승 연승 핸디캡(오어 100% 유지): 1연승 <b>수성 부담 -12%</b> · 2연승 <b>과부하 -24%</b> · 3연승+ <b>포위망 -36%</b><br>미우승 언더독 보정: 1회 <b>반격 의지 +12%·오어+25%</b> · 2회+ <b>결사항전 +25%·오어+50%</b><br><b>광산전(전쟁 모드) 전용</b> — 일반 1:1에는 적용되지 않습니다.</div>
-    ${log ? `<div class="wb-log">${log}</div>` : ''}
+    ${hist ? `<div class="wb-log fw-hist">${hist}</div>` : '<div class="hint-text">아직 일별 우승 기록이 없습니다. 매일 00:00(KST)에 당일 승률 1위 종족이 우승으로 확정됩니다.</div>'}
+    <div class="wb-rule">일일 정산 규칙: 당일 승률 1위(동률 시 승리 수 우선) 종족이 <b>금일 우승 종족</b>으로 확정 → <b>우승 종족만 광산 채굴에서 +4 오어</b> 드랍(비우승 종족은 +1~+3만).<br>우승 연승 핸디캡(전투 스탯): 1연승 <b>-12%</b> · 2연승 <b>-24%</b> · 3연승+ <b>-36%</b> / 미우승 언더독 보정: 1회 <b>+12%·오어+25%</b> · 2회+ <b>+25%·오어+50%</b> — 정산 때 연승/미우승이 갱신되어 다음 날 전투·채굴에 적용됩니다.</div>
+  </div>`;
+}
+function warBoardHtml() { return factionMonitorHtml(); }
+function factionMiniHtml() {
+  const f = state.faction; const win = factionWinner(); const leader = factionLeader(f.today);
+  const rateTxt = leader ? `현재 1위 우세: ${RACES[leader].short}족 ${Math.round(factionWinRate(f.today[leader]) * 1000) / 10}%` : '오늘 집계 전';
+  const w = win ? RACES[win] : null;
+  return `<div class="fw-mini">
+    <span class="fw-mini-win ${win || 'none'}">🏆 금일 우승: ${w ? `${w.mark} ${w.short}족` : '미확정'}${w ? (win === state.race ? ' · +4 오어 개방' : ' · +4 오어는 우승 종족만') : ''}</span>
+    <span class="fw-mini-sub">${rateTxt} · ⏳ <b data-faction-countdown>${fmtCountdown(msUntilNextKSTMidnight())}</b></span>
   </div>`;
 }
 
@@ -1769,6 +2472,7 @@ function statTiles(s, isWar) {
     ['데미지 보너스', pct(s.dmgBonus), '']
   ];
   if (isWar) tiles.push(['전쟁 보정', (mod > 0 ? '+' : '') + Math.round(mod * 100) + '%', cls]);
+  tiles.push(['🎨 스킨 버프', skinBuffText(equippedSkinDef(state.race)), 'skin']);
   return tiles.map(([k, v, c]) => `<div class="stat-tile"><span>${k}</span><b class="${c}">${v}</b></div>`).join('');
 }
 
@@ -1998,6 +2702,7 @@ function miningStatusText(ex, exSec) {
   const period = mineIntervalMs() === MINE_INTERVAL.boost ? '10초' : '20초';
   let t = state.autoMine ? `자동 캐기 ON — ${period}마다 광맥 탐색(발견 시 오어 획득)` : `자동 캐기 OFF — 켜면 ${period}마다 광맥을 탐색합니다`;
   if (ex) t += ` · 중앙 광산 독점 남은 시간 ${fmtTime(exSec)}`;
+  t += ` · +4 오어 ${isFactionWinnerRace(state.race) ? '해금' : '잠김(우승 종족만)'}`;
   if (lastMineInfo) t += (lastMineInfo.tier ? ` · 최근 +${lastMineInfo.tier} 오어 ×${lastMineInfo.gain}` : ' · 최근: 광맥 탐색 중…');
   return t;
 }
@@ -2014,10 +2719,14 @@ function autoMinePanelHtml() {
   const oreM = warOreMultFor(state.race);
   const pctW = autoMinePercent();
   const boost = state.mineBoostUntil > now && !ex;
-  /* v7: 발견 확률·주기·등급 분포 표기 (MINE_DROP·MINE_INTERVAL과 일치) */
-  const rateTxt = ex ? '중앙 광산 독점 중 — 발견 35% · 20초 주기 · +1 8% / +2 10% / +3 14% / +4 68%'
-    : (boost ? '고속 부스터 — 발견 35% · 10초 주기 · +1 10% / +2 12% / +3 15% / +4 63%'
-             : '일반 광산 — 발견 20% · 20초 주기 · +1 12% / +2 13% / +3 15% / +4 60%');
+  /* v7/v10: 발견 확률·주기·등급 분포 표기 (MINE_DROP·MINE_DROP_NOWIN·MINE_INTERVAL과 일치) */
+  const fWin = isFactionWinnerRace(state.race);
+  const fCamp = factionWinner();
+  const rateTxt = ex
+    ? (fWin ? '중앙 광산 독점 중 — 발견 35% · 20초 주기 · +1 8% / +2 10% / +3 14% / +4 68%' : '중앙 광산 독점 중 — 발견 35% · +4 잠김(우승 종족만) · +1 28% / +2 34% / +3 38%')
+    : (boost
+      ? (fWin ? '고속 부스터 — 발견 35% · 10초 주기 · +1 10% / +2 12% / +3 15% / +4 63%' : '고속 부스터 — 발견 35% · +4 잠김(우승 종족만) · +1 30% / +2 34% / +3 36%')
+      : (fWin ? '일반 광산 — 발견 20% · 20초 주기 · +1 12% / +2 13% / +3 15% / +4 60%' : '일반 광산 — 발견 20% · 20초 주기 · +4 잠김(우승 종족만) · +1 34% / +2 33% / +3 33%'));
   return `<div class="panel-title">⛏️ 광산 자동 채굴 <small>${rateTxt}</small></div>
     <div class="ore-row">${[1, 2, 3, 4].map(t => `<div class="ore-tile t${t}" data-tier="${t}"><span class="ot-name">오어 +${t}</span><span class="ot-num">${state.ores[t]}</span></div>`).join('')}</div>
     <button class="btn ${state.autoMine ? 'on' : ''} auto-toggle" data-act="toggleAuto" aria-pressed="${state.autoMine}">⛏ 자동 캐기 ${state.autoMine ? 'ON' : 'OFF'}</button>
@@ -2026,7 +2735,7 @@ function autoMinePanelHtml() {
       <div class="am-cell"><span>채굴 속도 · 주기</span><b>${boost ? '10초 (고속 부스터)' : '20초마다 1회'}${state.rewardMult > 1 ? ' · 보상 ×' + state.rewardMult : ''}</b></div>
       <div class="am-cell ${m.kind === 'buf' ? 'good' : ''}"><span>광산전 오어 배율</span><b>×${oreM}${m.kind === 'buf' ? ' (' + m.label + ')' : ' (언더독 보정 없음)'}</b></div>
       <div class="am-cell ${ex ? 'ex' : ''}"><span>독점 채굴권 남은 시간</span><b data-ex-left>${ex ? fmtTime(exSec) + ' · +4 집중' : '없음 — 일반 광산'}</b></div>
-      <div class="am-cell ${ex ? 'gold' : ''}"><span>현재 광산 등급</span><b>${ex ? '독점 — 발견 35%' : (boost ? '고속 부스터 — 발견 35%' : '일반 — 발견 20%')}</b></div>
+      <div class="am-cell ${fWin ? 'gold' : ''}"><span>+4 오어 광맥</span><b>${fWin ? '해금 — 금일 우승 종족' : (fCamp ? '잠김 — 우승 종족만 해금' : '미확정 — 자정 정산 후')}</b></div>
     </div>
     <div class="auto-status" id="mineStatus">${miningStatusText(ex, exSec)}</div>`;
 }
@@ -2050,6 +2759,7 @@ function renderLobby() {
   const st = computePlayerStats(isWar);
   const r = RACES[state.race];
   el.innerHTML = `
+    ${growthStripHtml()}
     ${onlineCtaHtml()}
     ${warBoardHtml()}
     ${territoryMapHtml()}
@@ -2068,8 +2778,8 @@ function renderLobby() {
       <div class="lobby-hero-wrap">
         <canvas class="lobby-hero-prev" data-equip-preview="1" width="192" height="192" aria-label="착용 스킨 캐릭터 미리보기"></canvas>
         <div class="lobby-hero-info">
-          <span>🎨 착용 스킨: <b style="color:#ffe9a8">${equippedSkinDef(state.race).name}</b></span>
-          <span style="color:var(--dim); font-size:10px">${equippedSkinDef(state.race).tag}</span>
+          <span>🎨 착용 스킨: <b style="color:#ffe9a8">${equippedSkinDef(state.race).name}</b> ${skinBuffBadgeHtml(equippedSkinDef(state.race))}</span>
+          <span style="color:var(--dim); font-size:10px">${equippedSkinDef(state.race).tag} · 장착 버프 ${skinBuffText(equippedSkinDef(state.race))}</span>
           <div><button class="btn small ghost" data-act="tab" data-tab="shop">스킨 변경 →</button></div>
         </div>
       </div>
@@ -2113,7 +2823,7 @@ function renderLobby() {
     <div class="panel">
       <div class="record-row"><span>전투 전적 (전체)</span><b>${state.wins}승 ${state.losses}패</b></div>
       <div class="record-row" style="margin-top:4px"><span>광산전(전쟁) 플레이어 승리</span><b>${state.warWinsAsPlayer}승 ${state.warLossesAsPlayer}패</b></div>
-      ${lastWarResult ? `<div class="record-row" style="margin-top:4px"><span>직전 광산전</span><b>DAY ${lastWarResult.day} · ${RACES[lastWarResult.winner].short}족 우승${lastWarResult.how === 'sim' ? ' (AI)' : ''}</b></div>` : ''}
+      ${lastWarResult ? `<div class="record-row" style="margin-top:4px"><span>직전 광산전</span><b>DAY ${lastWarResult.day} · ${RACES[lastWarResult.winner].short}족 승${lastWarResult.how === 'war' ? '' : ' (일일 정산)'}</b></div>` : ''}
       <div class="record-row" style="margin-top:4px"><span>랭킹전 (비동기 PvP)</span><b>${tierOf(state.lp).name} ${state.lp} LP · ${state.pvpWins}승 ${state.pvpLosses}패</b></div>
     </div>`;
   updateAutoMineViews();
@@ -2122,22 +2832,38 @@ function renderLobby() {
 /* =====================================================================
    F. 정제소 (오어 → 보석 + 각인석)
    ===================================================================== */
-/* v7: 정제 가공량 대폭 하향 — 1회 최대 1개 이하(60% 빈 정제/광재), 추가 2개 드롭 0% */
-const REFINE_GEM_TABLE = {
-  1: { empty: .60, gems: [[1, .40]] },
-  2: { empty: .60, gems: [[1, .24], [2, .16]] },
-  3: { empty: .60, gems: [[2, .24], [3, .16]] },
-  4: { empty: .60, gems: [[1, .20], [2, .12], [3, .06], [4, .02]] }
+/* v10: 정제 규칙 확정 (2026-12-25 사용자 피드백)
+   - 꽝(광재) 비율: +1 78% · +2 72% · +3 66% · +4 62%  (전 등급 60% 이상)
+   - 성공 시 드랍 총량 = 보석 + 각인석 포함 1개(75%) 또는 2개(25%) → 하드 캡 2개 (평균 1.25개)
+   - 1회 가공 = 오어 1개 소모 · 일괄 가공 없음 (MAX_BATCH = 1) */
+const REFINE_EMPTY = { 1: .78, 2: .72, 3: .66, 4: .62 };
+const REFINE_COUNT2_P = .25;
+const REFINE_GEM_WEIGHTS = {
+  1: [[1, 1]],
+  2: [[1, .75], [2, .25]],
+  3: [[2, .935], [3, .065]],
+  4: [[1, .45], [2, .508], [3, .034], [4, .008]]
 };
-const REFINE_MAX_BATCH = 2;
-function rollGemForOre(tier) {
-  const tbl = REFINE_GEM_TABLE[tier];
-  if (!tbl) return [];
-  const r = Math.random();
-  if (r < tbl.empty) return [];
-  let acc = tbl.empty;
-  for (const [g, p] of tbl.gems) { acc += p; if (r < acc) return [[g, 1]]; }
-  return [];
+const REFINE_MAX_BATCH = 1;
+function rollRefineGemTier(tier) {
+  const ws = REFINE_GEM_WEIGHTS[tier] || REFINE_GEM_WEIGHTS[1];
+  let total = 0; for (const [, w] of ws) total += w;
+  let r = Math.random() * total;
+  for (const [g, w] of ws) { r -= w; if (r <= 0) return g; }
+  return ws[0][0];
+}
+/* 성공 1회 판정: 드랍 총량 1~2개(하드 캡 2) — 각 드랍은 각인석 또는 보석 1개 */
+function rollRefineDrops(tier) {
+  const empty = REFINE_EMPTY[tier]; if (empty == null) return { empty: true, drops: [] };
+  if (Math.random() < empty) return { empty: true, drops: [] };
+  const count = Math.random() < REFINE_COUNT2_P ? 2 : 1;
+  const pTalic = refineTalicSlotProb(tier);
+  const drops = [];
+  for (let i = 0; i < count; i++) {
+    if (Math.random() < pTalic) drops.push({ kind: 'talic', id: rollTalicForOre(tier) });
+    else drops.push({ kind: 'gem', tier: rollRefineGemTier(tier) });
+  }
+  return { empty: false, drops };
 }
 const TALIC_WEIGHTS = {
   1: { favor: 25, grace: 25, mercy: 25, destruction: 15, restoration: 10 },
@@ -2152,10 +2878,40 @@ function rollTalicForOre(tier) {
   for (const k in weights) { r -= weights[k]; if (r <= 0) return k; }
   return Object.keys(weights)[0];
 }
-/* v7: 정제 각인석 확률 대폭 하향 — 기본(5%)에서 +1 0.8% / +2 1.5% / +3 2.5% / +4 4.0% */
-const TALIC_DROP_MULT = { 1: .16, 2: .30, 3: .50, 4: .80 };
+/* v10: 정제 각인석 확률 대폭 하향 — 오어 1개당 전체 확률: +1 0.25% / +2 0.50% / +3 0.80% / +4 1.25%
+   '전설·각인석 드롭률' 설정(기본/상향/시원하게)은 배율 ×1 / ×1.6 / ×3 로만 반영(최대 4% 상한) */
+const TALIC_BASE_CHANCE = { 1: .0025, 2: .005, 3: .008, 4: .0125 };
+const TALIC_SETTING_SCALE = { .05: 1, .20: 1.6, .50: 3 };
+const TALIC_DROP_MULT = { 1: .05, 2: .10, 3: .16, 4: .25 };   /* (표시용 호환 상수) */
 function talicChanceForOre(tier) {
-  return Math.min(.85, state.dropRate * (TALIC_DROP_MULT[tier] || 1));
+  const base = TALIC_BASE_CHANCE[tier] || 0;
+  const sc = TALIC_SETTING_SCALE[state.dropRate] || 1;
+  return Math.min(.04, base * sc);
+}
+function artemisChanceForOre(tier) {
+  if (tier === 4) return state.dropRate * 0.02;
+  if (tier === 3) return state.dropRate * 0.002;
+  return 0;
+}
+/* 성공 시 드랍 슬롯 1개가 각인석이 될 확률 — 오어 1개당 전체 각인석 확률 목표치를 성공 확률로 나눔 */
+function refineTalicSlotProb(tier) {
+  const s = 1 - (REFINE_EMPTY[tier] || 0); if (s <= 0) return 0;
+  return Math.min(1, talicChanceForOre(tier) / (s * 1.25));
+}
+/* 오어 1개당 해당 등급 보석의 기대 개수(=확률) — 확률표 표시용 */
+function refineGemChance(tier, g) {
+  const s = 1 - (REFINE_EMPTY[tier] || 0); if (s <= 0) return 0;
+  const w = ((REFINE_GEM_WEIGHTS[tier] || []).find(x => x[0] === g) || [0, 0])[1] || 0;
+  return s * 1.25 * (1 - refineTalicSlotProb(tier)) * w;
+}
+function refineTalicOverall(tier) {
+  const s = 1 - (REFINE_EMPTY[tier] || 0); if (s <= 0) return 0;
+  return s * 1.25 * refineTalicSlotProb(tier);
+}
+/* 호환용: 보석만 판정(테스트/표시) — 실제 정제는 rollRefineDrops 사용 */
+function rollGemForOre(tier) {
+  const r = rollRefineDrops(tier);
+  return r.drops.filter(d => d.kind === 'gem').map(d => [d.tier, 1]);
 }
 function refineCardHtml(t) {
   const info = ORE_INFO[t];
@@ -2167,8 +2923,7 @@ function refineCardHtml(t) {
     <div class="rc-right">
       <span class="rc-count">×${state.ores[t]}</span>
       <div class="rc-btns">
-        <button class="btn small" data-act="refine" data-tier="${t}" data-n="1" ${state.ores[t] < 1 ? 'disabled' : ''}>정제</button>
-        <button class="btn small" data-act="refine" data-tier="${t}" data-n="2" ${state.ores[t] < 1 ? 'disabled' : ''}>일괄 ×2</button>
+        <button class="btn small" data-act="refine" data-tier="${t}" data-n="1" ${state.ores[t] < 1 ? 'disabled' : ''}>정제 ×1</button>
       </div>
     </div>
   </div>`;
@@ -2177,6 +2932,20 @@ function refineResultHtml() {
   if (!lastRefine) return `<div class="result-chips"><span class="rchip muted">아직 정제한 오어가 없습니다. 오어를 정제해 보석과 각인석을 획득하세요.</span></div>`;
   return `<div class="result-chips">${lastRefine.chips.map(c => `<span class="rchip ${c.cls}">${esc(c.text)}</span>`).join('')}</div>
     <div class="hint-text">${ORE_INFO[lastRefine.tier].name} +${lastRefine.tier} ×${lastRefine.times} 정제${lastRefine.usedRevenge ? ' · ⚡ 복수 버프 보너스 적용!' : ''}</div>`;
+}
+function refineOddsTableHtml() {
+  return `<div class="refine-odds">${[1, 2, 3, 4].map(t => {
+    const empty = REFINE_EMPTY[t];
+    const cells = [1, 2, 3, 4].map(g => {
+      const p = refineGemChance(t, g);
+      return `<span class="ro-cell g${g} ${p ? '' : 'zero'}">T${g} ${GEMS[g].name} <b>${fmtPct(p, 2)}</b></span>`;
+    }).join('');
+    const art = artemisChanceForOre(t);
+    return `<div class="ro-row">
+        <div class="ro-head"><b>◆ 오어 +${t} ${ORE_INFO[t].name}</b><span>꽝(광재) <b>${fmtPct(empty, 0)}</b> · 성공 <b>${fmtPct(1 - empty, 0)}</b> · 1개 75% / 2개 25% · 각인석 <b>${fmtPct(refineTalicOverall(t), 2)}</b>${art > 0 ? ' · 전설 활 <b>' + fmtPct(art, 2) + '</b>' : ''}</span></div>
+        <div class="ro-cells">${cells}</div>
+      </div>`;
+  }).join('')}</div>`;
 }
 function renderRefinery(pop) {
   const root = document.getElementById('refineryRoot');
@@ -2188,15 +2957,17 @@ function renderRefinery(pop) {
       ${autoMinePanelHtml()}
     </div>
     <div class="panel">
-      <div class="panel-title">💎 오어 정제소 <small>오어 1개 → 보석 최대 1개(60% 광재) · 일괄 최대 ×2 · 1주일 파밍 기준 +4 도전 설계</small></div>
+      <div class="panel-title">💎 오어 정제소 <small>정제 1회 = 오어 1개 소모 · 꽝 62~78% · 성공 시 1~2개 하드 캡</small></div>
       <div class="ore-row">${[1, 2, 3, 4].map(t => `<div class="ore-tile t${t}" data-tier="${t}"><span class="ot-name">오어 +${t}</span><span class="ot-num">${state.ores[t]}</span></div>`).join('')}</div>
-      <div class="buff-note">현재 오어 획득 배율: 보상 ${state.rewardMult}× · 전쟁 보정 ${RACES[state.race].short}족 ${m.label} (<b>×${oreM}</b>) · 각인석 확률 ${fmtPct(talicChanceForOre(1), 1)}(+1)~${fmtPct(talicChanceForOre(4), 1)}(+4)</div>
-      <div class="buff-note">⏳ 1주일 파밍 기준 +4 도전 설계 — 정제 1회: 60% 광재 · 보석 40%(단일) · +4 오어 T4 토파즈 2%</div>
-      ${state.revengeBuff ? '<div class="buff-note">⚡ 복수 버프: 다음 정제 1회 결과 보너스!</div>' : ''}
+      <div class="buff-note">현재 오어 획득 배율: 보상 ${state.rewardMult}× · 전쟁 보정 ${RACES[state.race].short}족 ${m.label} (<b>×${oreM}</b>) · 각인석 확률 ${fmtPct(refineTalicOverall(1), 2)}(+1) → ${fmtPct(refineTalicOverall(4), 2)}(+4)</div>
+      <div class="buff-note">⏳ 꽝(광재) 확률: +1 <b>78%</b> · +2 <b>72%</b> · +3 <b>66%</b> · +4 <b>62%</b> — 성공해도 보석·각인석 포함 <b>1개(75%) 또는 2개(25%)</b>만 나오며 3개 이상은 절대 나오지 않습니다. (일괄 가공 없음)</div>
+      ${state.revengeBuff ? '<div class="buff-note">⚡ 복수 버프: 다음 빈 정제 1회를 자동 재판정합니다.</div>' : ''}
       <div class="refine-list">${[1, 2, 3, 4].map(t => refineCardHtml(t)).join('')}</div>
+      <div class="sub-title">📊 정제 확률표 <small>오어 1개당 실제 확률 · 소수점 2자리 · 보석+각인석 합산 최대 2개</small></div>
+      ${refineOddsTableHtml()}
     </div>
     <div class="panel ${pop ? 'pop' : ''}" id="refineResultPanel">
-      <div class="panel-title">정제 결과 <small>각인석 드롭률 설정: ${Math.round(state.dropRate * 100)}% (× 오어 등급 배율)</small></div>
+      <div class="panel-title">정제 결과 <small>각인석 확률 ${fmtPct(talicChanceForOre(1), 2)}(+1) ~ ${fmtPct(talicChanceForOre(4), 2)}(+4) · 설정 배율 ×${TALIC_SETTING_SCALE[state.dropRate] || 1}</small></div>
       ${refineResultHtml()}
     </div>
     <div class="panel">
@@ -2210,52 +2981,74 @@ function renderRefinery(pop) {
   updateAutoMineViews();
 }
 function doRefine(tier, times) {
-  times = Math.min(times, REFINE_MAX_BATCH, state.ores[tier]);
+  times = Math.min(Math.max(1, times || 1), REFINE_MAX_BATCH, state.ores[tier]);
   if (times <= 0) { toast('정제할 오어 +' + tier + '가 부족합니다', 'bad'); sfx('fail'); return; }
   const gotGems = { 1: 0, 2: 0, 3: 0, 4: 0 }; const gotTalics = {}; const gotBows = [];
   let usedRevenge = false;
-  let emptyCount = 0;
-  for (let i = 0; i < times; i++) {
-    state.ores[tier]--; lsSet('ore' + tier, state.ores[tier]);
-    const gems = rollGemForOre(tier);
-    if (!gems.length) emptyCount++;
-    for (const [g, n] of gems) gotGems[g] += n;
-    let rolls = 1;
-    if (state.revengeBuff) { rolls = 2; usedRevenge = true; state.revengeBuff = false; lsSet('revengeBuff', false); }
-    for (let k = 0; k < rolls; k++) {
-      if (Math.random() < talicChanceForOre(tier)) { const t = rollTalicForOre(tier); gotTalics[t] = (gotTalics[t] || 0) + 1; }
-    }
-    const artemisChance = tier === 4 ? state.dropRate * 0.20 : (tier === 3 ? state.dropRate * 0.03 : 0);
-    if (artemisChance > 0 && !state.ownedBows.includes('artemis') && Math.random() < artemisChance) gotBows.push('artemis');
+  state.ores[tier]--; lsSet('ore' + tier, state.ores[tier]);
+  let res = rollRefineDrops(tier);
+  if (state.revengeBuff) {
+    state.revengeBuff = false; lsSet('revengeBuff', false);
+    if (res.empty) { usedRevenge = true; res = rollRefineDrops(tier); }   // 복수 버프: 빈 정제 1회 재판정
   }
+  for (const d of res.drops) {
+    if (d.kind === 'gem') gotGems[d.tier]++;
+    else if (d.kind === 'talic') gotTalics[d.id] = (gotTalics[d.id] || 0) + 1;
+  }
+  const artemisChance = artemisChanceForOre(tier);
+  if (artemisChance > 0 && !state.inventory.some(it => it.itemId === 'artemis') && Math.random() < artemisChance) gotBows.push('artemis');
   for (let g = 1; g <= 4; g++) if (gotGems[g]) { state.gems[g] += gotGems[g]; lsSet('gem' + g, state.gems[g]); }
   for (const t in gotTalics) { state.talics[t] += gotTalics[t]; lsSet('talic.' + t, state.talics[t]); }
-  for (const b of gotBows) if (!state.ownedBows.includes(b)) { state.ownedBows.push(b); lsSet('ownedBows', state.ownedBows); }
+  for (const b of gotBows) { if (!state.inventory.some(it => it.itemId === b)) addItemInstance(b); }
   const chips = [];
   for (let g = 1; g <= 4; g++) if (gotGems[g]) chips.push({ cls: 'gem' + g, text: `T${g} ${GEMS[g].name} ×${gotGems[g]}` });
   for (const t in gotTalics) chips.push({ cls: 'talic', text: `${TALICS[t].name} ×${gotTalics[t]}` });
   for (const b of gotBows) chips.push({ cls: 'legend', text: `✦ ${BOW_BY_ID[b].name} 획득!` });
-  if (emptyCount > 0) chips.push({ cls: 'muted', text: `광재 ×${emptyCount} (빈 정제)` });
-  lastRefine = { tier, times, chips, usedRevenge };
+  if (res.empty) chips.push({ cls: 'muted', text: `광재 ×1 (꽝 — ${fmtPct(REFINE_EMPTY[tier], 0)})` });
+  else chips.push({ cls: 'muted', text: `총 ${res.drops.length}개 획득 (최대 2개 하드 캡)` });
+  lastRefine = { tier, times, chips, usedRevenge, empty: res.empty, dropCount: res.drops.length };
   try { bumpDailyMission('refines'); } catch (e) {}
-  sfx(gotBows.length || Object.keys(gotTalics).length ? 'enhance' : 'refine');
-  if (gotBows.length) toast('전설 활 획득! ' + BOW_BY_ID[gotBows[0]].name, 'gold');
+  try { gainExp(5, { quiet: true, noToast: true, noCp: true, noSfx: true }); } catch (e) {}
+  const anyDrop = Object.keys(gotTalics).length > 0 || Object.values(gotGems).some(v => v > 0);
+  sfx(gotBows.length || anyDrop ? 'enhance' : 'refine');
+  if (gotBows.length) refineToast('전설 활 획득! ' + BOW_BY_ID[gotBows[0]].name, 'gold');
+  else if (res.empty) refineToast(`💨 정제 결과: 광재 (꽝) — 오어 +${tier} 소모`, '');
+  else refineToast(`✨ 정제 성공! 총 ${res.drops.length}개 획득 — ${chips.filter(c => c.cls !== 'muted').map(c => c.text).join(' · ')}`, 'good');
   renderRefinery(true);
   updateHeader();
 }
 
 /* =====================================================================
-   G. 각인석 강화
+   G. 각인석 강화 — v10: 선택한 개별 아이템 인스턴스 단위 강화
    ===================================================================== */
-function getSlotTalic(slot) { return slot === 'bow' ? state.bowTalics[state.bow] : state.gearTalic[slot]; }
-function setSlotTalic(slot, val) {
-  if (slot === 'bow') { state.bowTalics[state.bow] = val; lsSet('bowTalic.' + state.bow, val || ''); }
-  else { state.gearTalic[slot] = val; lsSet('gearTalic.' + slot, val || ''); }
+function enhTargetItem() {
+  const inv = state.inventory;
+  let it = state.selectedItem ? inv.find(x => x.uid === state.selectedItem) : null;
+  if (!it || it.slot !== state.selectedSlot) {
+    it = getEquipped(state.selectedSlot) || inv.find(x => x.slot === state.selectedSlot) || null;
+    state.selectedItem = it ? it.uid : null;
+  }
+  return it;
 }
-function slotRarity(slot) { return slot === 'bow' ? (BOW_BY_ID[state.bow] || BOWS[0]).rarity : GEAR[slot].rarity; }
-function slotGearName(slot) { return slot === 'bow' ? (BOW_BY_ID[state.bow] || BOWS[0]).name : GEAR[slot].name; }
-function slotDestroyed(slot) { return slot === 'bow' ? false : !!state.gearDestroyed[slot]; }
-function slotIconOf(slot) { return slot === 'bow' ? (SLOT_ICON.bow) : GEAR[slot].icon; }
+function selectEnhItem(uid) {
+  const it = state.inventory.find(x => x.uid === uid); if (!it) return;
+  state.selectedItem = uid; state.selectedSlot = it.slot;
+  lsSet('itemSel', uid); lsSet('slotSel', it.slot);
+  enhanceGems = { 1: 0, 2: 0, 3: 0, 4: 0 };
+  sfx('click');
+  renderEnhance();
+}
+function getSlotTalic(slot) { const it = enhTargetItem(); return it ? it.talic : null; }
+function setSlotTalic(slot, val) {
+  const it = enhTargetItem(); if (!it) return;
+  it.talic = (val && TALICS[val.type]) ? val : null;
+  it.enh = it.talic ? it.talic.lv : 0;
+  saveInventory();
+}
+function slotRarity(slot) { const it = enhTargetItem(); const d = it ? itemDef(it.itemId) : null; return d ? d.rarity : 'normal'; }
+function slotGearName(slot) { const it = enhTargetItem(); return it ? itemNameOf(it) : '—'; }
+function slotDestroyed(slot) { return false; }
+function slotIconOf(slot) { const it = enhTargetItem(); const d = it ? itemDef(it.itemId) : null; return d ? d.icon : SLOT_ICON[slot]; }
 function enhanceRate(slot, talic) {
   const rar = RARITY[slotRarity(slot)];
   const targetLv = talic.lv + 1;
@@ -2275,29 +3068,47 @@ function rateTableHtml(curLv) {
   }).join('')}</div>`;
 }
 function slotChipHtml(slot) {
-  const t = getSlotTalic(slot);
-  const destroyed = slotDestroyed(slot);
-  const lv = (!destroyed && t) ? (t.lv || 0) : 0;
+  const eq = getEquipped(slot);
+  const lv = eq ? itemEnh(eq) : 0;
   const gd = lv >= 4 ? glowForLv(lv) : null;
   const glowCls = gd ? (lv >= 5 ? ' glow5' : ' glow4') : '';
-  const sub = destroyed ? '파괴됨' : (t ? TALICS[t.type].short + ' +' + t.lv : '비어 있음');
+  const sub = eq ? (itemNameOf(eq) + (lv ? ' +' + lv : '')) : '비어 있음';
   const badge = gd ? `<span class="lv-glow-badge ${lv >= 5 ? 'g5' : 'g4'}">${gd.badge}</span>` : '';
-  return `<button class="slot-chip ${state.selectedSlot === slot ? 'sel' : ''} ${destroyed ? 'destroyed' : ''}${glowCls}" data-act="slot" data-slot="${slot}" aria-pressed="${state.selectedSlot === slot}">
-    <span class="sc-ico">${slotIconOf(slot)}</span><span class="sc-name">${SLOT_LABEL[slot]}</span><span class="sc-sub">${sub}</span>${badge}
+  return `<button class="slot-chip ${state.selectedSlot === slot ? 'sel' : ''} ${eq ? '' : 'destroyed'}${glowCls}" data-act="slot" data-slot="${slot}" aria-pressed="${state.selectedSlot === slot}">
+    <span class="sc-ico">${SLOT_ICON[slot]}</span><span class="sc-name">${SLOT_LABEL[slot]}</span><span class="sc-sub">${esc(sub)}</span>${badge}
   </button>`;
+}
+function enhPickListHtml(slot) {
+  const items = state.inventory.filter(it => it.slot === slot);   // 장착 순 → 오래된 순
+  if (!items.length) return `<div class="hint-text">이 부위에 보유한 아이템이 없습니다 — 상점의 장비 탭에서 구매하세요.</div>`;
+  const eqUid = state.equipped[slot];
+  const cur = enhTargetItem();
+  const sorted = items.slice().sort((a, b) => (a.uid === eqUid ? -1 : 0) - (b.uid === eqUid ? -1 : 0));
+  return `<div class="enh-pick">${sorted.map(it => {
+    const d = itemDef(it.itemId); if (!d) return '';
+    const lv = itemEnh(it);
+    const gl = lv >= 5 ? ' glow5' : (lv === 4 ? ' glow4' : '');
+    const sel = cur && cur.uid === it.uid;
+    return `<button class="enh-pick-row ${d.rarity} ${sel ? 'sel' : ''}${gl}" data-act="enhPick" data-uid="${it.uid}" aria-pressed="${sel}">
+      <span class="ep-ic">${d.icon}</span>
+      <span class="ep-main"><b>${esc(d.name)}${lv ? ` <em class="ep-lv">+${lv}</em>` : ''}</b><small>${RARITY[d.rarity].name}${it.talic ? ' · ' + TALICS[it.talic.type].short + ' 각인석' : ' · 각인석 없음'}</small></span>
+      ${it.uid === eqUid ? '<span class="ep-eq">장착 중</span>' : ''}
+    </button>`;
+  }).join('')}</div>`;
 }
 function renderEnhance() {
   const root = document.getElementById('enhanceRoot');
   if (!root) return;
   const slot = state.selectedSlot;
-  const talic = getSlotTalic(slot);
-  const destroyed = slotDestroyed(slot);
+  const item = enhTargetItem();
+  const talic = item ? item.talic : null;
   const rarity = slotRarity(slot);
   const rar = RARITY[rarity];
+  const defItem = item ? itemDef(item.itemId) : null;
   let detail = '';
-  if (destroyed) {
-    detail = `<div class="warn-box">💥 이 부위 장비는 하드코어 강화 실패로 파괴되었습니다. 재구입해야 각인석을 다시 장착할 수 있습니다.</div>
-      <button class="btn danger" data-act="restoreGear" data-slot="${slot}">${GEAR[slot].name} 재구입 (${GEAR[slot].restoreCost}G)</button>`;
+  if (!item) {
+    detail = `<div class="warn-box">이 부위에 보유한 아이템이 없습니다. 상점 → 장비 탭에서 아이템을 구매하면 여기서 각인석을 장착하고 강화할 수 있습니다.</div>
+      <button class="btn" data-act="tab" data-tab="shop">🛒 상점에서 장비 사러 가기</button>`;
   } else if (!talic) {
     const list = TALIC_IDS.filter(id => !TALICS[id].consumable && TALICS[id].slots.includes(slot));
     detail = `<div class="sub-title">장착 가능한 각인석 <small>보유 수량에서 1개를 장착합니다 (+1)</small></div>
@@ -2324,7 +3135,7 @@ function renderEnhance() {
         <div class="tb-head"><b>${def.name}</b><span class="rar ${rarity}">+${talic.lv} / +5</span></div>
         <div class="tb-eff">${def.stat} : ${maxed ? `<b>+${def.vals[3]}%</b> → <b>+${curVal}%</b>` : `<b>+${curVal}%</b> → <b>+${def.vals[er.targetLv - 1]}%</b>`}</div>
         ${(maxed || mythicNext) ? mythicBadge : ''}
-        <div class="tb-key">${def.key} · 장비 등급 ${rar.name} · 안전 강화 구간 +${rar.safe}</div>
+        <div class="tb-key">${def.key} · 장비 등급 ${rar.name} · 안전 강화 구간 +${rar.safe}${state.equipped[slot] === item.uid ? '' : ' · ⚠ 장착 중이 아닌 아이템'}</div>
       </div>
       ${maxed ? `<div class="maxed">✦ 최대 강화 (+5) 완료!</div>` : `
       <div class="risk-line">${er.inSafe
@@ -2348,9 +3159,11 @@ function renderEnhance() {
   const penOpt = (mode, title, desc, danger) => `<button class="pen-opt ${danger ? 'danger' : ''} ${state.penalty === mode ? 'sel' : ''}" data-act="penalty" data-mode="${mode}" aria-pressed="${state.penalty === mode}"><b>${title}</b><small>${desc}</small></button>`;
   root.innerHTML = `
     <div class="panel">
-      <div class="panel-title">🔨 각인석 강화 <small>장비 5부위 · 각인석 8종 · 보석 투입</small></div>
+      <div class="panel-title">🔨 아이템 강화 <small>장비 5부위 · 개별 아이템 선택 강화 · 각인석 8종 · 보석 투입</small></div>
       <div class="slots-row">${SLOT_IDS.map(slotChipHtml).join('')}</div>
-      <div class="gear-line"><span class="gear-name">${slotIconOf(slot)} ${slotGearName(slot)}</span><span class="rar ${rarity}">${rar.name} · 안전 +${rar.safe}</span></div>
+      <div class="sub-title">강화할 아이템 <small>${SLOT_LABEL[slot]} 슬롯 보유 ${state.inventory.filter(x => x.slot === slot).length}개 · 탭해서 선택</small></div>
+      ${enhPickListHtml(slot)}
+      <div class="gear-line"><span class="gear-name">${defItem ? defItem.icon + ' ' + esc(defItem.name) : slotIconOf(slot) + ' ' + esc(slotGearName(slot))}${item ? (state.equipped[slot] === item.uid ? ' <b class="eq-tag">장착 중</b>' : '') : ''}</span><span class="rar ${rarity}">${defItem ? RARITY[rarity].name + ' · ' + (defItem.set && SETS[defItem.set] ? SETS[defItem.set].short + ' 세트' : '세트 없음') : ''}</span></div>
       ${lastEnhance ? `<div class="last-enhance ${lastEnhance.ok ? 'ok' : 'fail'}">${esc(lastEnhance.msg)}</div>` : ''}
       ${detail}
     </div>
@@ -2360,7 +3173,7 @@ function renderEnhance() {
         ${penOpt('comfort', '편안 모드 (기본)', '강화 단계 유지 · 각인석만 소실', false)}
         ${penOpt('hardcore', '원작 하드코어', '고강화 실패 시 장비 파괴!', true)}
       </div>
-      <div class="hint-text">${state.penalty === 'hardcore' ? '⚠ 하드코어 모드가 켜져 있습니다. 위험 구간 강화 실패 시 각인석과 장비(활 포함)가 파괴됩니다.' : '편안 모드: 실패해도 장비는 남고 각인석만 사라집니다.'}</div>
+      <div class="hint-text">${state.penalty === 'hardcore' ? '⚠ 하드코어 모드가 켜져 있습니다. 위험 구간 강화 실패 시 각인석과 아이템(활 포함)이 파괴되어 인벤토리에서 사라집니다.' : '편안 모드: 실패해도 아이템은 남고 각인석만 사라집니다.'}</div>
     </div>
     <div class="panel">
       <div class="panel-title">보유 각인석 <small>정제소에서 획득</small></div>
@@ -2371,58 +3184,12 @@ function renderEnhance() {
       <div class="gem-row">${[1, 2, 3, 4].map(g => `<div class="gem-tile g${g}"><span class="gt-name">T${g} ${GEMS[g].name}</span><span class="gt-num">${state.gems[g]}</span></div>`).join('')}</div>
     </div>`;
 }
-function doEnhanceLegacy() {
-  const slot = state.selectedSlot;
-  if (slotDestroyed(slot)) return;
-  const talic = getSlotTalic(slot);
-  if (!talic || talic.lv >= 5) return;
-  const rar = RARITY[slotRarity(slot)];
-  const er = enhanceRate(slot, talic);
-  if (!er.inSafe) {
-    for (let g = 1; g <= 4; g++) {
-      const c = enhanceGems[g] || 0;
-      if (c > 0) { state.gems[g] = Math.max(0, state.gems[g] - c); lsSet('gem' + g, state.gems[g]); }
-    }
-  }
-  enhanceGems = { 1: 0, 2: 0, 3: 0, 4: 0 };
-  const success = Math.random() < er.rate;
-  const def = TALICS[talic.type];
-  if (success) {
-    talic.lv = er.targetLv; setSlotTalic(slot, talic);
-    lastEnhance = { ok: true, msg: `✦ ${def.name} +${talic.lv} 강화 성공! (${def.stat} +${def.vals[talic.lv - 1]}%)` };
-    sfx('enhance');
-  } else if (state.penalty === 'hardcore') {
-    if (slot === 'bow') {
-      const cur = state.bow; const curName = (BOW_BY_ID[cur] || BOWS[0]).name;
-      if (cur !== 'apprentice') {
-        state.ownedBows = state.ownedBows.filter(b => b !== cur); lsSet('ownedBows', state.ownedBows);
-        state.bowTalics[cur] = null; lsSet('bowTalic.' + cur, '');
-        state.bow = 'apprentice'; lsSet('bow', 'apprentice');
-        lastEnhance = { ok: false, msg: `💥 강화 실패! 하드코어 — ${curName} 파괴됨! (견습 활로 대체)` };
-      } else {
-        state.bowTalics[cur] = null; lsSet('bowTalic.' + cur, '');
-        lastEnhance = { ok: false, msg: `💥 강화 실패! 하드코어 — ${def.name} 소실! (견습 활은 파괴되지 않음)` };
-      }
-    } else {
-      setSlotTalic(slot, null);
-      state.gearDestroyed[slot] = true; lsSet('gearDestroyed.' + slot, true);
-      lastEnhance = { ok: false, msg: `💥 강화 실패! 하드코어 — ${GEAR[slot].name} 파괴됨! 재구입 필요` };
-    }
-    sfx('break');
-  } else {
-    setSlotTalic(slot, null);
-    lastEnhance = { ok: false, msg: `✖ 강화 실패… ${def.name} 소실 (장비는 유지 · 편안 모드)` };
-    sfx('fail');
-  }
-  renderEnhance();
-  updateHeader();
-}
 function useRestoration() {
-  const slot = state.selectedSlot;
-  const talic = getSlotTalic(slot);
-  if (!talic || (state.talics.restoration || 0) < 1) return;
+  const item = enhTargetItem();
+  const talic = item ? item.talic : null;
+  if (!item || !talic || (state.talics.restoration || 0) < 1) return;
   const def = TALICS[talic.type];
-  setSlotTalic(slot, null);
+  item.talic = null; item.enh = 0; saveInventory();
   state.talics.restoration--; lsSet('talic.restoration', state.talics.restoration);
   state.talics[talic.type] = (state.talics[talic.type] || 0) + 1; lsSet('talic.' + talic.type, state.talics[talic.type]);
   lastEnhance = { ok: true, msg: `🧹 회복의 각인석으로 ${def.name} 안전 제거 — 인벤토리로 회수했습니다.` };
@@ -2432,20 +3199,237 @@ function useRestoration() {
 }
 
 /* =====================================================================
-   H. 장비 · 덱
+   H. 장비 · 성장 · 덱  (v10: 레벨·EXP·스탯·세트·전투력·인벤토리·육성 업적)
    ===================================================================== */
-function bowCardHtml(b) {
-  const owned = state.ownedBows.includes(b.id);
-  const equipped = state.bow === b.id;
-  const rar = RARITY[b.rarity];
-  const atkShown = b.atk + (RACES[state.race].atk - 65);
-  const bt = state.bowTalics[b.id]; const glv = (bt && bt.lv) || 0;
-  const glCls = glv >= 5 ? ' glow5' : (glv === 4 ? ' glow4' : '');
-  const glBadge = glv >= 4 ? `<span class="lv-glow-badge ${glv >= 5 ? 'g5' : 'g4'}">${glowForLv(glv).badge}</span>` : '';
-  return `<div class="bow-card ${b.rarity} ${equipped ? 'eq' : ''}${equipped ? glCls : ''}">
-    <div class="bc-top"><b>${b.name}</b><span class="rar ${b.rarity}">${rar.name} · 안전 +${rar.safe}</span>${equipped && glv >= 4 ? glBadge : ''}</div>
-    <div class="bc-mid"><span class="bc-atk">공격력 ${atkShown}</span><span class="bc-eff">${b.desc}</span></div>
-    <div class="bc-act">${equipped ? '<span class="eq-tag">장착 중</span>' : owned ? `<button class="btn small" data-act="equipBow" data-bow="${b.id}">장착</button>` : `<button class="btn small primary" data-act="buyBow" data-bow="${b.id}">구매 ${b.price}G</button>`}</div>
+/* ---------- 캐릭터 레벨 & EXP ---------- */
+function gainExp(amount, opts) {
+  opts = opts || {};
+  amount = Math.max(0, Math.floor(Number(amount) || 0));
+  const fromLv = state.level || 1, beforeExp = state.exp || 0, beforeNeed = expNeed(fromLv);
+  const beforePct = clamp(beforeExp / beforeNeed, 0, 1);
+  let exp = beforeExp + amount, lv = fromLv, ups = 0, goldBonus = 0, diaBonus = 0;
+  while (lv < LEVEL_CAP && exp >= expNeed(lv)) {
+    exp -= expNeed(lv); lv++; ups++;
+    goldBonus += 150 * lv; diaBonus += 10 + lv * 2;
+  }
+  if (lv >= LEVEL_CAP) exp = 0;
+  let beforeCp = 0; try { beforeCp = currentCP(); } catch (e) {}
+  state.level = lv; state.exp = exp;
+  lsSet('level', lv); lsSet('exp', exp);
+  if (ups > 0) {
+    state.statPoints += ups * 3; lsSet('statPoints', state.statPoints);
+    state.gold += goldBonus; lsSet('gold', state.gold);
+    state.diamond += diaBonus; lsSet('diamond', state.diamond);
+    refreshMilestones();
+    if (!opts.quiet) showLevelUpFx(ups, lv, goldBonus, diaBonus);
+    if (!opts.noSfx) { try { sfx('jackpot'); } catch (e) {} }
+    if (!opts.noCp) { try { const after = currentCP(); if (after !== beforeCp) showCpPopup(beforeCp, after, '레벨업'); } catch (e) {} }
+    if (!opts.noToast) toast(`🎉 LEVEL UP! Lv.${lv} — 스탯 포인트 +${ups * 3} pt · 🪙+${goldBonus} · 💎+${diaBonus}`, 'gold');
+    updateHeader();
+  }
+  const need = expNeed(lv);
+  return { gain: amount, fromLv, toLv: lv, levelUps: ups, expBefore: beforeExp, expAfter: exp, need, beforePct, afterPct: clamp(exp / need, 0, 1), goldBonus, diaBonus, statPts: ups * 3 };
+}
+let levelUpFxTimer = 0;
+function showLevelUpFx(ups, lv, goldBonus, diaBonus) {
+  const root = document.getElementById('levelUpFx'); if (!root) return;
+  root.innerHTML = `<div class="lvup-box">
+      <div class="lvup-ring"></div>
+      <div class="lvup-kicker">LEVEL UP!</div>
+      <div class="lvup-lv">Lv. ${lv}</div>
+      <div class="lvup-rows"><span>자유 스탯 포인트 <b>+${ups * 3} pt</b></span><span>자동 능력치 상승 <b>HP +${ups * 12} · 공격력 +${ups}</b></span><span>레벨업 보상 <b>🪙 +${fmtDia(goldBonus)} · 💎 +${fmtDia(diaBonus)}</b></span></div>
+      <div class="lvup-hint">탭해서 닫기</div>
+    </div>`;
+  root.classList.add('open'); root.setAttribute('aria-hidden', 'false');
+  clearTimeout(levelUpFxTimer);
+  levelUpFxTimer = setTimeout(() => { root.classList.remove('open'); root.setAttribute('aria-hidden', 'true'); }, 2600);
+}
+function hideLevelUpFx() { const root = document.getElementById('levelUpFx'); if (root) { root.classList.remove('open'); root.setAttribute('aria-hidden', 'true'); } }
+function expRewardHtml(rw) {
+  if (!rw || !rw.exp) return '';
+  const e = rw.exp;
+  const a = Math.round(e.beforePct * 100), b = Math.round(e.afterPct * 100);
+  return `<div class="ov-exp" data-exp-result="1">
+    <div class="ov-exp-head"><span>✨ EXP +${e.gain}</span><b>Lv.${e.toLv}</b><span>${fmtDia(e.expAfter)} / ${fmtDia(e.need)}</span></div>
+    <div class="exp-gain-bar" style="--efrom:${a}%; --eto:${b}%"><i style="width:${a}%"></i><em></em></div>
+    ${e.levelUps ? `<div class="ov-lvup">🎉 LEVEL UP! Lv.${e.toLv} — 자유 스탯 포인트 +${e.levelUps * 3} pt · 🪙+${fmtDia(e.goldBonus)} · 💎+${fmtDia(e.diaBonus)}</div>` : ''}
+  </div>`;
+}
+/* ---------- 로비 성장 스트립 (Lv · EXP · CP · 세트 배지) ---------- */
+function growthStripHtml() {
+  const lv = state.level || 1, need = expNeed(lv), exp = state.exp || 0;
+  const pctW = Math.min(100, Math.round(exp / need * 100));
+  const cp = currentCP();
+  const sets = activeSetInfo();
+  const setBadge = sets.length
+    ? `<span class="set-badge on">✨ 세트 발동 중 — ${sets.map(s => `${s.set.name} ${s.pieces}피스 (${s.active.map(b => b.label).join(' · ')})`).join(' / ')}</span>`
+    : `<span class="set-badge">세트: 같은 세트 2 / 4 / 5피스 장착 시 발동</span>`;
+  const pt = state.statPoints > 0 ? `<span class="pt-badge">스탯 포인트 +${state.statPoints} pt</span>` : '';
+  return `<div class="panel growth-strip">
+    <div class="gv-top">
+      <div class="gv-lv"><span>Lv.</span><b>${lv}</b></div>
+      <div class="gv-cp"><span>종합 전투력</span><b id="lobbyCp">CP ${fmtDia(cp)}</b></div>
+      <button class="btn small" data-act="tab" data-tab="more">장비·성장 →</button>
+    </div>
+    <div class="exp-bar"><i style="width:${pctW}%"></i></div>
+    <div class="gv-sub"><span>EXP ${fmtDia(exp)} / ${fmtDia(need)}</span>${pt}</div>
+    <div class="gv-sets">${setBadge}</div>
+    ${factionMiniHtml()}
+  </div>`;
+}
+/* ---------- 자유 스탯 포인트 ---------- */
+function allocEffectText(id, pts) {
+  pts = pts || 0;
+  if (id === 'atk') return '+' + (pts * 2) + ' 공격력';
+  if (id === 'hp') return '+' + (pts * 25) + ' HP';
+  if (id === 'dodge') return '+' + (Math.round(pts * 4) / 10) + '% 회피';
+  if (id === 'acc') return '+' + (Math.round(pts * 5) / 10) + '% 명중';
+  if (id === 'crit') return '+' + (Math.round(pts * 4) / 10) + '% 치명';
+  return '';
+}
+function allocStat(id, n) {
+  if (!STAT_ALLOC_DEFS.some(d => d.id === id)) return;
+  n = Math.max(1, Math.floor(Number(n) || 1));
+  if (state.statPoints < n) {
+    if (state.statPoints < 1) { toast('스탯 포인트가 없습니다 — 레벨업으로 획득!', ''); sfx('fail'); return; }
+    n = state.statPoints;
+  }
+  const before = currentCP();
+  state.statPoints -= n;
+  state.allocatedStats[id] = (state.allocatedStats[id] || 0) + n;
+  lsSet('statPoints', state.statPoints); lsSet('allocatedStats', state.allocatedStats);
+  sfx('click');
+  cpAfterChange(before, '스탯 투자');
+  updateHeader(); renderGear();
+  if (currentTab === 'battle' && !G) renderLobby();
+}
+function resetStats() {
+  const al = state.allocatedStats || {};
+  const total = Object.values(al).reduce((a, b) => a + (Number(b) || 0), 0);
+  if (!total) { toast('초기화할 투자 포인트가 없습니다', ''); return; }
+  if (state.gold < STAT_RESET_COST) { toast(`골드가 부족합니다 (${STAT_RESET_COST}G)`, 'bad'); sfx('fail'); return; }
+  const before = currentCP();
+  state.gold -= STAT_RESET_COST; lsSet('gold', state.gold);
+  state.statPoints += total;
+  state.allocatedStats = { atk: 0, hp: 0, dodge: 0, acc: 0, crit: 0 };
+  lsSet('statPoints', state.statPoints); lsSet('allocatedStats', state.allocatedStats);
+  sfx('refine'); toast(`🔄 스탯 초기화 완료 — 포인트 +${total} pt 반환`, 'good');
+  cpAfterChange(before, '스탯 초기화');
+  updateHeader(); renderGear();
+  if (currentTab === 'battle' && !G) renderLobby();
+}
+/* ---------- 육성 업적·마일스톤 ---------- */
+function milestonesHtml() {
+  const claimed = state.achievements || [];
+  return milestoneDefs().map(m => {
+    const done = m.done();
+    const cl = claimed.includes(m.id);
+    const rw = [m.gold ? `🪙${fmtDia(m.gold)}` : '', m.dia ? `💎${fmtDia(m.dia)}` : '', m.ticket ? `🛡보호권×${m.ticket}` : ''].filter(Boolean).join(' · ');
+    return `<div class="ms-row ${cl ? 'done' : (done ? 'ready' : '')}"><div class="ms-info"><b>${m.name}</b><small>${m.desc} · 보상 ${rw}</small></div>${cl ? '<span class="ms-ok">✅ 수령 완료</span>' : `<button class="btn small ${done ? 'primary' : ''}" data-act="claimMilestone" data-id="${m.id}" ${done ? '' : 'disabled'}>${done ? '🎁 보상 받기' : '도전 중'}</button>`}</div>`;
+  }).join('');
+}
+function claimMilestone(id) {
+  const m = milestoneDefs().find(x => x.id === id); if (!m) return;
+  if ((state.achievements || []).includes(id) || !m.done()) return;
+  state.achievements.push(id); lsSet('achievements', state.achievements);
+  if (m.gold) { state.gold += m.gold; lsSet('gold', state.gold); }
+  if (m.dia) { state.diamond += m.dia; lsSet('diamond', state.diamond); }
+  if (m.ticket) { state.protectTickets += m.ticket; lsSet('protectTickets', state.protectTickets); }
+  const txt = [m.gold ? '🪙+' + fmtDia(m.gold) : '', m.dia ? '💎+' + fmtDia(m.dia) : '', m.ticket ? '🛡+' + m.ticket : ''].filter(Boolean).join(' · ');
+  sfx('ding'); toast(`🏆 육성 업적 달성: ${m.name} — ${txt}`, 'gold');
+  updateHeader(); renderGear();
+  if (currentTab === 'battle' && !G) renderLobby();
+}
+/* ---------- 필터 탭 (인벤토리 · 상점 공용) ---------- */
+function filterTabsHtml(cur, act, tabs) {
+  return `<div class="ftabs">${tabs.map(t => `<button class="ftab ${cur === t.id ? 'sel' : ''}" data-act="${act}" data-val="${t.id}" aria-pressed="${cur === t.id}">${t.icon ? t.icon + ' ' : ''}${t.label}</button>`).join('')}</div>`;
+}
+/* ---------- 인벤토리 카드 (장착 중 배지 · 강화 단계 · 장착품 대비 ▲/▼ 비교) ---------- */
+function invCardHtml(it) {
+  const d = itemDef(it.itemId); if (!d) return '';
+  const eq = state.equipped[it.slot] === it.uid;
+  const lv = itemEnh(it);
+  const set = d.set ? SETS[d.set] : null;
+  const lines = itemStatLines(d);
+  const curEq = getEquipped(it.slot);
+  const curDef = curEq ? itemDef(curEq.itemId) : null;
+  const cmp = lines.map(l => {
+    if (eq) return `<span class="st-line">${l.text}</span>`;
+    const cv = curDef && curDef.stats ? (curDef.stats[l.k] || 0) : 0;
+    const diff = l.v - cv;
+    const arrow = diff > 0 ? ' ▲' : (diff < 0 ? ' ▼' : '');
+    const cls = diff > 0 ? 'up' : (diff < 0 ? 'down' : '');
+    return `<span class="st-line ${cls}">${l.text}${arrow}</span>`;
+  }).join('');
+  const cpNow = currentCP();
+  const cpIf = eq ? cpNow : cpIfEquipped(it.uid);
+  const cpDelta = cpIf - cpNow;
+  const cpDeltaHtml = eq
+    ? `<span class="cp-eq">장착 중 · CP 반영</span>`
+    : `<span class="cp-delta ${cpDelta > 0 ? 'up' : (cpDelta < 0 ? 'down' : '')}">장착 시 CP ${cpDelta > 0 ? '+' : ''}${fmtDia(cpDelta)} ${cpDelta > 0 ? '▲' : (cpDelta < 0 ? '▼' : '')}</span>`;
+  const gl = lv >= 5 ? ' glow5' : (lv === 4 ? ' glow4' : '');
+  return `<div class="inv-card ${d.rarity} ${eq ? 'eq' : ''}${gl}">
+    <div class="ic-top">
+      <span class="ic-ico">${d.icon}</span>
+      <div class="ic-name"><b>${esc(d.name)}${lv ? ` <em class="ic-lv">+${lv}</em>` : ''}</b>
+        <small>${SLOT_LABEL[it.slot]} · <span class="rar ${d.rarity}">${RARITY[d.rarity].name}</span>${set ? ` · <span style="color:${set.color}">${set.name}</span>` : ''}</small></div>
+      ${eq ? '<span class="ic-eq">장착 중</span>' : ''}
+    </div>
+    <div class="ic-stats">${cmp || '<span class="st-line">기본 스탯 없음</span>'}</div>
+    ${it.talic ? `<div class="ic-talic">🔮 ${TALICS[it.talic.type].name} +${it.talic.lv} · ${TALICS[it.talic.type].stat} +${TALICS[it.talic.type].vals[it.talic.lv - 1]}%</div>` : ''}
+    <div class="ic-foot">
+      <span class="ic-cp">${cpDeltaHtml}</span>
+      <div class="ic-btns">
+        ${eq
+          ? `<button class="btn small" data-act="unequip" data-slot="${it.slot}">해제</button>`
+          : `<button class="btn small primary" data-act="equipItem" data-uid="${it.uid}">장착</button>`}
+        <button class="btn small" data-act="enhPickGo" data-uid="${it.uid}">🔨 강화</button>
+      </div>
+    </div>
+  </div>`;
+}
+function sortedInventory(filter) {
+  const order = { mythic: 0, legendary: 1, heroic: 2, rare: 3, normal: 4 };
+  return state.inventory
+    .filter(it => !filter || filter === 'all' || it.slot === filter)
+    .slice()
+    .sort((a, b) => {
+      const sa = SLOT_IDS.indexOf(a.slot), sb = SLOT_IDS.indexOf(b.slot);
+      if (sa !== sb) return sa - sb;
+      const ea = state.equipped[a.slot] === a.uid ? 0 : 1, eb = state.equipped[b.slot] === b.uid ? 0 : 1;
+      if (ea !== eb) return ea - eb;
+      const ta = order[itemTierOf(a)] ?? 9, tb = order[itemTierOf(b)] ?? 9;
+      if (ta !== tb) return ta - tb;
+      return itemEnh(b) - itemEnh(a);
+    });
+}
+function growthPanelHtml() {
+  const lv = state.level || 1, need = expNeed(lv), exp = state.exp || 0;
+  const pctW = Math.min(100, Math.round(exp / need * 100));
+  const cp = currentCP();
+  const sets = activeSetInfo();
+  const al = state.allocatedStats || {};
+  const setLines = sets.length
+    ? sets.map(s => `<div class="set-line on"><b style="color:${s.set.color}">✨ ${s.set.name} ${s.pieces}피스</b><span>${s.active.map(b => b.label).join(' · ')}${s.next ? ` · 다음 ${s.next.n}피스: ${s.next.label}` : ' · 풀 세트 완성!'}</span></div>`).join('')
+    : `<div class="set-line"><span>같은 세트 장비를 2 / 4 / 5피스 착용하면 세트 보너스가 발동합니다. (예: 수호자 · 질풍 · 성광 · 천상 · 균열의 지배자 세트)</span></div>`;
+  const allocRows = STAT_ALLOC_DEFS.map(d => `<div class="pt-row">
+      <div class="pt-info"><b>${d.icon} ${d.name}${(al[d.id] || 0) ? ` <em>${allocEffectText(d.id, al[d.id])}</em>` : ''}</b><small>${d.desc} · 투자 ${al[d.id] || 0} pt</small></div>
+      <div class="pt-btns"><button class="btn small" data-act="allocStat" data-stat="${d.id}" data-n="1" ${state.statPoints < 1 ? 'disabled' : ''}>+1</button><button class="btn small" data-act="allocStat" data-stat="${d.id}" data-n="5" ${state.statPoints < 1 ? 'disabled' : ''}>+5</button></div>
+    </div>`).join('');
+  return `<div class="panel growth-panel">
+    <div class="panel-title">🌱 내 성장 <small>Lv.${lv} · EXP ${fmtDia(exp)} / ${fmtDia(need)} · 자유 스탯 포인트 ${state.statPoints} pt</small></div>
+    <div class="gv-top">
+      <div class="gv-lv"><span>Lv.</span><b id="growthLv">${lv}</b></div>
+      <div class="gv-cp"><span>종합 전투력 (CP)</span><b id="growthCp">CP ${fmtDia(cp)}</b></div>
+    </div>
+    <div class="exp-bar"><i style="width:${pctW}%"></i></div>
+    <div class="gv-sub"><span>다음 레벨까지 ${fmtDia(Math.max(0, need - exp))} EXP</span><span>레벨업 시 스탯 포인트 +3 pt · 자동 능력치 상승</span></div>
+    <div class="gv-sets">${setLines}</div>
+    <div class="skin-buff-line">🎨 장착 스킨 <b>${esc(equippedSkinDef(state.race).name)}</b> ${skinBuffBadgeHtml(equippedSkinDef(state.race))}<small>스킨을 바꾸면 회피·명중·CP에 즉시 반영됩니다</small></div>
+    <div class="sub-title">자유 스탯 포인트 투자 <small>보유 ${state.statPoints} pt · +1 / +5 단위</small></div>
+    ${allocRows}
+    <div class="rec-row-split"><span>투자 합계 ${Object.values(al).reduce((a, b) => a + (Number(b) || 0), 0)} pt</span><button class="btn small ghost" data-act="resetStats" ${Object.values(al).reduce((a, b) => a + (Number(b) || 0), 0) ? '' : 'disabled'}>초기화 (${STAT_RESET_COST}G)</button></div>
+    <div class="hint-text">EXP 획득: 전투 승리(+60~80) · 패배(+20) · 오어 채굴(+5) · 아이템 강화(+15) · 정제(+5) · 레벨업 보상 🪙·💎 지급.</div>
   </div>`;
 }
 function skCardHtml(sk) {
@@ -2463,7 +3447,21 @@ function renderGear() {
   if (!root) return;
   const s = computePlayerStats(false);
   const rr = RACES[state.race];
+  const inv = sortedInventory(invFilter);
+  const equippedCount = SLOT_IDS.filter(sl => !!getEquipped(sl)).length;
+  const msDone = milestoneDefs().filter(m => m.done() && !(state.achievements || []).includes(m.id)).length;
   root.innerHTML = `
+    ${growthPanelHtml()}
+    <div class="panel">
+      <div class="panel-title">🎒 인벤토리 <small>${state.inventory.length}개 보유 · ${equippedCount}/5부위 장착 · 탭해서 장착/해제</small></div>
+      ${filterTabsHtml(invFilter, 'invFilter', SHOP_SLOTS)}
+      <div class="inv-list">${inv.length ? inv.map(invCardHtml).join('') : '<div class="hint-text">보유한 아이템이 없습니다 — 상점에서 장비를 구매하세요.</div>'}</div>
+      <div class="hint-text">▲ / ▼ 는 현재 장착 중인 아이템 대비 해당 스탯 차이 · 「장착 시 CP」는 이 아이템을 장착했을 때의 종합 전투력 변화입니다. 해제하면 그 부위 보너스와 +4/+5 발광이 즉시 사라집니다.</div>
+    </div>
+    <div class="panel">
+      <div class="panel-title">🏆 육성 업적 <small>달성 ${milestoneDefs().filter(m => m.done()).length} / ${milestoneDefs().length} · ${msDone ? `받을 보상 ${msDone}개 대기 중 🎁` : '모두 수령 완료'}</small></div>
+      <div class="ms-list">${milestonesHtml()}</div>
+    </div>
     <div class="panel">
       <div class="panel-title">내 종족 <small>첫 선택 후 고정 · 변경은 설정 → 진행 초기화</small></div>
       <div class="locked-race ${state.race}">
@@ -2478,10 +3476,6 @@ function renderGear() {
       </div>
       <div class="stat-grid" style="margin-top:8px">${statTiles(s, false)}</div>
       <div class="hint-text">종족은 첫 선택 후 고정됩니다. 바꾸려면 설정 → 진행 초기화 (종족 다시 선택).</div>
-    </div>
-    <div class="panel">
-      <div class="panel-title">🏹 활 6종 <small>상점 구매 · 정제 드롭 · 아르테미스는 +3/+4 오어 정제에서도 드롭</small></div>
-      <div class="bow-list">${BOWS.map(bowCardHtml).join('')}</div>
     </div>
     <div class="panel">
       <div class="panel-title">🎴 스킬 덱 <small>5슬롯 · 12종 중 선택 (아래 슬롯을 고른 뒤 스킬을 탭)</small></div>
@@ -2511,24 +3505,46 @@ function testGrantResources() {
 }
 function testSetGlow(lv) {
   lv = lv >= 5 ? 5 : 4;
-  const bt = state.bowTalics[state.bow];
-  const bowType = (bt && TALICS[bt.type]) ? bt.type : 'ignorant';
-  state.bowTalics[state.bow] = { type: bowType, lv };
-  lsSet('bowTalic.' + state.bow, state.bowTalics[state.bow]);
-  const defTypes = { armor: 'favor', gloves: 'grace', boots: 'mercy', shield: 'darkness' };
-  for (const slot of ['armor', 'gloves', 'boots', 'shield']) {
-    const cur = state.gearTalic[slot];
+  const defTypes = { bow: 'ignorant', armor: 'favor', gloves: 'grace', boots: 'mercy', shield: 'darkness' };
+  let n = 0;
+  for (const slot of SLOT_IDS) {
+    const it = getEquipped(slot); if (!it) continue;
+    const cur = it.talic;
     const type = (cur && TALICS[cur.type] && TALICS[cur.type].slots.includes(slot)) ? cur.type : defTypes[slot];
-    state.gearTalic[slot] = { type, lv };
-    lsSet('gearTalic.' + slot, state.gearTalic[slot]);
-    if (state.gearDestroyed[slot]) { state.gearDestroyed[slot] = false; lsSet('gearDestroyed.' + slot, false); }
+    it.talic = { type, lv }; it.enh = lv; n++;
   }
+  saveInventory();
+  refreshMilestones();
   enhanceGems = { 1: 0, 2: 0, 3: 0, 4: 0 };
+  lastEnhance = null;
   try { sfx(lv >= 5 ? 'jackpot' : 'enhance'); } catch (e) {}
-  toast(lv >= 5 ? '💜 전 부위 +5 신화 발광 세팅 완료 — 전투·강화 탭에서 확인하세요!' : '🤍 전 부위 +4 화이트 발광 세팅 완료 — 전투·강화 탭에서 확인하세요!', 'gold');
+  toast(n ? (lv >= 5 ? '💜 장착 중 전 부위 +5 신화 발광 세팅 완료 — 전투·강화 탭에서 확인하세요!' : '🤍 장착 중 전 부위 +4 화이트 발광 세팅 완료 — 전투·강화 탭에서 확인하세요!') : '장착 중인 아이템이 없습니다 — 상점에서 장비를 사서 장착하세요', n ? 'gold' : '');
   updateHeader();
   renderSettings();
   if (currentTab === 'craft') renderEnhance();
+  if (currentTab === 'battle' && !G) renderLobby();
+}
+function testGrantExp() {
+  gainExp(500, {});
+  updateHeader();
+  renderSettings();
+}
+function testGrantGear() {
+  const ids = ['flame', 'armor', 'glv_t2', 'boot_t2', 'shield'];   // 질풍 세트 5부위 (희귀)
+  const before = currentCP();
+  let n = 0;
+  for (const id of ids) {
+    const def = itemDef(id); if (!def) continue;
+    const inst = addItemInstance(id);
+    if (inst) { state.equipped[inst.slot] = inst.uid; n++; }
+  }
+  state.purchases += n; lsSet('purchases', state.purchases);
+  saveInventory(); refreshMilestones();
+  sfx('enhance');
+  cpAfterChange(before, '질풍 세트 지급');
+  toast(`🧪 질풍 세트 5부위(희귀) 지급 + 장착 완료! (세트 5피스 발동)`, 'gold');
+  updateHeader(); renderSettings(); renderGear();
+  if (currentTab === 'battle' && !G) renderLobby();
 }
 function renderSettings() {
   const root = document.getElementById('settingsRoot');
@@ -2550,7 +3566,7 @@ function renderSettings() {
       </div>
       <div class="set-block">
         <div class="set-label">전설 · 각인석 드롭률</div>
-        <div class="set-desc">오어 정제 시 각인석과 아르테미스 사냥활이 나올 확률입니다.</div>
+        <div class="set-desc">오어 정제 시 각인석·아르테미스 사냥활 확률의 배율입니다 (기본 ×1 · 상향 ×1.6 · 시원하게 ×3, 최대 3.75% 상한).</div>
         <div class="opts">${dropOpts}</div>
       </div>
       <div class="set-block">
@@ -2577,9 +3593,13 @@ function renderSettings() {
         <button class="btn primary test-btn" data-act="testGrant">🧪 테스트 재화 대량 지급</button>
         <button class="btn test-btn glow4" data-act="testGlow4">🤍 전 부위 +4 발광 세팅</button>
         <button class="btn test-btn glow5" data-act="testGlow5">💜 전 부위 +5 신화 발광 세팅</button>
+        <button class="btn test-btn" data-act="testExp">📈 테스트 EXP +500 (레벨업 체험)</button>
+        <button class="btn test-btn" data-act="testGear">🎁 질풍 세트 5부위(희귀) 지급 + 장착</button>
+        <button class="btn test-btn" data-act="settleFaction">🏆 일일 종족 정산 즉시 실행 (+4 오어 해금 확인)</button>
       </div>
       <div class="hint-text">지급 내역: 💎 다이아 +500,000 · 🪙 골드 +10,000,000 · ◆ 오어 +1~+4 각 +100 · 💠 보석 T1~T4 각 +100 · 🔮 각인석 8종 각 +50 · 🛡 강화 보호권 +100</div>
-      <div class="hint-text">발광 세팅: 착용 활 + 방어구·장갑·부츠·방패 5부위 각인석을 지정 단계로 맞추고 파괴 상태를 복구합니다. (활=무지 각인석 기준)</div>
+      <div class="hint-text">발광 세팅: 장착 중인 활·방어구·장갑·부츠·방패 5부위 아이템의 강화 단계를 지정 단계(+4/+5)로 맞춥니다. (활=무지 각인석 기준)</div>
+      <div class="hint-text">EXP 부스트: +500 EXP를 즉시 지급해 레벨업(스탯 포인트 +3 pt · 골드/다이아 보상)을 바로 체험합니다. 장비 지급: 질풍 세트 5부위를 인벤토리에 넣고 바로 장착합니다. (본편 밸런스 불변)</div>
     </div>
     <div class="panel">
       <div class="panel-title">진행도 <small>localStorage 키별 자동 저장</small></div>
@@ -2983,7 +4003,7 @@ function endBattle(win, label, reason) {
   const isWar = G.mode === 'war';
   const isRank = G.mode === 'rank';
   const oreAmt = (n) => oreGain(n * m, isWar);
-  const rewards = { gold: 0, ores: {}, dayRes: null, dia: 0, lp: 0, lpBefore: state.lp };
+  const rewards = { gold: 0, ores: {}, dayRes: null, faction: null, dia: 0, lp: 0, lpBefore: state.lp };
   if (win) {
     state.wins++;
     if (isWar) {
@@ -2996,7 +4016,10 @@ function endBattle(win, label, reason) {
       rewards.dia = 10 + (underdog ? 10 : 0); // 광산전 우승 +10💎 (언더독 역전 +20💎)
       state.exclusiveUntil = Date.now() + 180000;
       lsSet('exclusiveUntil', state.exclusiveUntil);
-      rewards.dayRes = finishWarDay(G.player.race, G.player.race, 'war');
+      /* v10: 일일 종족 승패 집계 (하루 1회 자정 정산 → 우승 종족 +4 오어 해금) */
+      recordFactionBattle(G.player.race, G.enemy.race);
+      rewards.faction = { winRace: G.player.race, loseRace: G.enemy.race };
+      lastWarResult = { day: state.warDay, winner: G.player.race, playerRace: G.player.race, how: 'war' };
     } else if (isRank) {
       const rk = G.rank || {};
       state.pvpWins++; lsSet('pvpWins', state.pvpWins);
@@ -3023,7 +4046,9 @@ function endBattle(win, label, reason) {
     if (label === '준우승') { rewards.gold = 90 * m; const ro = rollBattleOre('runnerUp'); if (ro) rewards.ores[ro] = oreAmt(1); }
     else { rewards.gold = 45 * m; const ro = rollBattleOre('lose'); if (ro) rewards.ores[ro] = oreAmt(1); }
     state.revengeBuff = true; lsSet('revengeBuff', true);
-    rewards.dayRes = finishWarDay(G.enemy.race, G.player.race, 'war');
+    recordFactionBattle(G.enemy.race, G.player.race);
+    rewards.faction = { winRace: G.enemy.race, loseRace: G.player.race };
+    lastWarResult = { day: state.warDay, winner: G.enemy.race, playerRace: G.player.race, how: 'war' };
   } else if (isRank) {
     state.losses++;
     const rk = G.rank || {};
@@ -3043,6 +4068,8 @@ function endBattle(win, label, reason) {
   lsSet('wins', state.wins); lsSet('losses', state.losses);
   lsSet('warWins', state.warWinsAsPlayer); lsSet('warLosses', state.warLossesAsPlayer);
   if (rewards.dia > 0) sfx('diamond');
+  /* v10: 전투 EXP (승리 +60~80 · 패배 +20 · 포기 +5) — 결과 모달의 게이지 애니메이션으로 표시 */
+  rewards.exp = gainExp(win ? (isWar ? 80 : (isRank ? 70 : 60)) : (label === '포기' ? 5 : 20), { quiet: true, noCp: true, noToast: true, noSfx: true });
   /* 일일 미션 진행 기록 */
   bumpDailyMission('plays');
   if (isWar && win) bumpDailyMission('warWins');
@@ -3062,6 +4089,7 @@ function showResultOverlay() {
   const chips = [];
   if (rw.gold > 0) chips.push(`<span class="rchip gem4">🪙 +${rw.gold} G</span>`);
   for (let t = 1; t <= 4; t++) if (rw.ores[t] > 0) chips.push(`<span class="rchip gem${Math.min(t, 4)}">오어 +${t} ×${rw.ores[t]}</span>`);
+  if (rw.faction) chips.push(`<span class="rchip talic">🏆 종족 승패 기록: ${RACES[rw.faction.winRace].short}족 승</span>`);
   if (rw.dayRes) chips.push(`<span class="rchip legend">DAY ${rw.dayRes.day} 우승: ${RACES[rw.dayRes.winner].name}</span>`);
   if (r.win && isWar) chips.push(`<span class="rchip legend">⛏️ 중앙 광산 독점 채굴권 3:00</span>`);
   if (!r.win && isWar && r.label !== '포기') chips.push(`<span class="rchip talic">⚡ 복수 버프: 다음 정제 1회 보너스</span>`);
@@ -3069,9 +4097,10 @@ function showResultOverlay() {
   if (isRank && rw.lp) chips.push(`<span class="rchip gem${rw.lp > 0 ? 4 : 1}">🏆 LP ${rw.lp > 0 ? '+' : ''}${rw.lp} → ${state.lp} ${tierOf(state.lp).name}</span>`);
   const title = r.win ? (isWar ? '🏆 광산전 우승!' : (isRank ? '🏆 랭킹전 승리!' : '🏆 일반 1:1 승리!')) : (r.label === '포기' ? '전투 포기' : (r.label === '준우승' ? '준우승…' : (isWar ? '패배…' : (isRank ? '랭킹전 패배…' : '일반 1:1 패배…'))));
   let note = '';
-  if (isWar && rw.dayRes) {
+  if (isWar && rw.faction) {
     const pm = warMod(state.race), em = warMod(G.enemy.race);
-    note = `DAY ${state.warDay} 전황: ${RACES[state.race].name} — <b>${pm.label}</b> (${pm.desc})<br>${RACES[G.enemy.race].name} — <b>${em.label}</b> (${em.desc})`;
+    const fw = factionWinner();
+    note = `DAY ${state.warDay} 전황: ${RACES[state.race].name} — <b>${pm.label}</b> (${pm.desc})<br>${RACES[G.enemy.race].name} — <b>${em.label}</b> (${em.desc})<br>오늘 종족 승패 누적 → 매일 00:00 KST 정산 · ${fw ? '금일 우승 종족: <b>' + RACES[fw].name + '</b>' : '금일 우승 종족 미확정'}`;
   }
   if (isRank && G.rank) {
     note = `상대: <b>${esc(G.rank.opp.nick)}</b> (${RACES[G.enemy.race].short}족 · ${G.rank.opp.lp} LP) — 비동기 PvP<br>내 전적: ${tierOf(state.lp).name} ${state.lp} LP · ${state.pvpWins}승 ${state.pvpLosses}패`;
@@ -3082,6 +4111,7 @@ function showResultOverlay() {
       <h2 class="${r.win ? '' : 'bad'}">${title}</h2>
       <p class="ov-sub">${isWar ? `DAY ${G.day} · 광산전 (전쟁 보정 ON)` : (isRank ? `랭킹전 (비동기 PvP) · ${tierOf(state.lp).name} ${state.lp} LP` : '일반 1:1 (전쟁 보정 OFF)')}</p>
       <div class="ov-rewards">${chips.join('')}</div>
+      ${expRewardHtml(rw)}
       ${note ? `<p class="ov-note">${note}</p>` : ''}
       <div class="ov-btns">
         <button class="btn primary" data-act="again">한 번 더</button>
@@ -3202,6 +4232,13 @@ function updateBattleChrome() {
   } else {
     if (pb) pb.innerHTML = `<span class="hud-badge neu">전쟁 보정 없음</span>`;
     if (eb) eb.innerHTML = `<span class="hud-badge neu">순수 실력 1:1</span>`;
+  }
+  /* v10: 장착 스킨 버프 배지 (회피/명중) */
+  if (pb) {
+    const skb = activeSkinBuff(); const sp = [];
+    if (skb.dodge) sp.push(`💨 회피 +${pct1(skb.dodge)}`);
+    if (skb.acc) sp.push(`🎯 명중 +${pct1(skb.acc)}`);
+    if (sp.length) pb.innerHTML += `<span class="hud-badge skin">🎨 스킨 ${sp.join(' ')}</span>`;
   }
   const rd = document.getElementById('hudRound'); if (rd) rd.textContent = G.round === 1 ? 'ROUND 1' : 'ROUND 2';
 }
@@ -4171,12 +5208,13 @@ function glowForLv(lv) {
 }
 function glowLvOf(pose, slot) { const gm = pose && pose.glowMap; return gm ? (gm[slot] || 0) : 0; }
 function playerGlowMap() {
+  /* v10: 장착 중인 개별 아이템의 강화 단계(+4 화이트 / +5 퍼플) — 미장착/해제 부위는 발광 없음 */
   const out = { weapon: 0, armor: 0, gloves: 0, boots: 0, shield: 0 };
   try {
-    const bt = state.bowTalics[state.bow]; if (bt && bt.lv) out.weapon = bt.lv;
-    for (const s of ['armor', 'gloves', 'boots', 'shield']) {
-      const g = state.gearTalic[s];
-      if (g && g.lv && !(state.gearDestroyed && state.gearDestroyed[s])) out[s] = g.lv;
+    for (const sl of SLOT_IDS) {
+      const it = getEquipped(sl); if (!it) continue;
+      const lv = itemEnh(it); if (!lv) continue;
+      out[sl === 'bow' ? 'weapon' : sl] = lv;
     }
   } catch (e) {}
   return out;
@@ -6411,7 +7449,7 @@ function drawProjectiles(c, t) {
     }
     // v7: +4 화이트 / +5 퍼플 활 장착 시 화살 궤적·화살 주위 발광 (+5는 보라빛 궤적)
     if (p.owner === 'player' && p.kind !== 'turret' && p.kind !== 'reflect') {
-      const wlv = (state.bowTalics && state.bowTalics[state.bow] && state.bowTalics[state.bow].lv) || 0;
+      const wlv = playerGlowMap().weapon;
       if (wlv >= 4) {
         const gd = glowForLv(wlv);
         c.save(); c.globalCompositeOperation = 'lighter';
@@ -6710,11 +7748,18 @@ function mineIntervalMs() {
   const now = Date.now();
   return (state.mineBoostUntil && state.mineBoostUntil > now) ? MINE_INTERVAL.boost : MINE_INTERVAL.normal;
 }
+/* v10: 비우승 종족 광산 — +4 오어 없음 (+1~+3만), 우승 종족만 +4 오어 해금 */
+const MINE_DROP_NOWIN = {
+  normal:    { find: .20, tiers: [[1, .34], [2, .33], [3, .33]] },
+  boost:     { find: .35, tiers: [[1, .30], [2, .34], [3, .36]] },
+  exclusive: { find: .35, tiers: [[1, .28], [2, .34], [3, .38]] }
+};
 function mineDropProfile() {
   const now = Date.now();
-  if (state.exclusiveUntil > now) return MINE_DROP.exclusive;
-  if (state.mineBoostUntil && state.mineBoostUntil > now) return MINE_DROP.boost;
-  return MINE_DROP.normal;
+  const win = isFactionWinnerRace(state.race);
+  if (state.exclusiveUntil > now) return win ? MINE_DROP.exclusive : MINE_DROP_NOWIN.exclusive;
+  if (state.mineBoostUntil && state.mineBoostUntil > now) return win ? MINE_DROP.boost : MINE_DROP_NOWIN.boost;
+  return win ? MINE_DROP.normal : MINE_DROP_NOWIN.normal;
 }
 function rollMineTier() {
   const p = mineDropProfile();
@@ -6801,12 +7846,15 @@ function refreshPanel() {
 }
 function equipTalic(type) {
   const slot = state.selectedSlot;
-  if (slotDestroyed(slot) || getSlotTalic(slot)) return;
+  const item = enhTargetItem();
+  if (!item) { toast('이 부위에 장착할 아이템이 없습니다', 'bad'); return; }
+  if (item.talic) return;
   const def = TALICS[type]; if (!def || def.consumable || !def.slots.includes(slot)) return;
   if ((state.talics[type] || 0) < 1) return;
   state.talics[type]--; lsSet('talic.' + type, state.talics[type]);
-  setSlotTalic(slot, { type, lv: 1 });
+  item.talic = { type, lv: 1 }; item.enh = 1; saveInventory();
   enhanceGems = { 1: 0, 2: 0, 3: 0, 4: 0 };
+  refreshMilestones();
   lastEnhance = { ok: true, msg: `✦ ${def.name} 장착 (+1) — 안전 구간은 100% 성공` };
   sfx('refine');
   renderEnhance(); updateHeader();
@@ -6822,14 +7870,6 @@ function addGem(tier) {
   sfx('click');
   renderEnhance();
 }
-function restoreGear(slot) {
-  const g = GEAR[slot]; if (!g || !state.gearDestroyed[slot]) return;
-  if (state.gold < g.restoreCost) { toast('골드가 부족합니다 (' + g.restoreCost + 'G)', 'bad'); sfx('fail'); return; }
-  state.gold -= g.restoreCost; lsSet('gold', state.gold);
-  state.gearDestroyed[slot] = false; lsSet('gearDestroyed.' + slot, false);
-  sfx('enhance'); toast(g.name + ' 재구입 완료!', 'good');
-  renderEnhance(); updateHeader();
-}
 function setPenalty(mode) {
   if (!['comfort', 'hardcore'].includes(mode) || state.penalty === mode) return;
   if (mode === 'hardcore') {
@@ -6841,20 +7881,6 @@ function setPenalty(mode) {
     sfx('click'); toast('편안 모드: 실패 시 각인석만 소실', '');
     refreshPanel();
   }
-}
-function buyBow(id) {
-  const b = BOW_BY_ID[id]; if (!b || state.ownedBows.includes(id)) return;
-  if (state.gold < b.price) { toast('골드가 부족합니다 (' + b.price + 'G)', 'bad'); sfx('fail'); return; }
-  state.gold -= b.price; lsSet('gold', state.gold);
-  state.ownedBows.push(id); lsSet('ownedBows', state.ownedBows);
-  sfx('enhance'); toast(b.name + ' 구매 완료!', 'gold');
-  renderGear(); updateHeader();
-}
-function equipBow(id) {
-  const b = BOW_BY_ID[id]; if (!b || !state.ownedBows.includes(id)) return;
-  state.bow = id; lsSet('bow', id);
-  sfx('click');
-  renderGear(); updateHeader();
 }
 function assignSkill(skillId) {
   if (!SKILL_BY_ID[skillId]) return;
@@ -6919,6 +7945,10 @@ document.addEventListener('click', (e) => {
     case 'testGrant': testGrantResources(); break;
     case 'testGlow4': testSetGlow(4); break;
     case 'testGlow5': testSetGlow(5); break;
+    case 'testExp': testGrantExp(); break;
+    case 'testGear': testGrantGear(); break;
+    case 'settleFaction': testSettleFaction(); break;
+    case 'hideFactionBanner': hideFactionBanner(); break;
     case 'gachaClose': closeGacha(); break;
     case 'claimTier': claimTierReward(); break;
     case 'claimDaily': claimRankReward('daily'); break;
@@ -6939,16 +7969,24 @@ document.addEventListener('click', (e) => {
       break;
     case 'simDay': simulateNextDay(); break;
     case 'refine': doRefine(Number(el.dataset.tier), Number(el.dataset.n)); break;
-    case 'slot': state.selectedSlot = el.dataset.slot; lsSet('slotSel', state.selectedSlot); enhanceGems = { 1: 0, 2: 0, 3: 0, 4: 0 }; sfx('click'); renderEnhance(); break;
+    case 'slot': state.selectedSlot = el.dataset.slot; state.selectedItem = null; lsSet('slotSel', state.selectedSlot); enhanceGems = { 1: 0, 2: 0, 3: 0, 4: 0 }; sfx('click'); renderEnhance(); break;
+    case 'enhPick': selectEnhItem(el.dataset.uid); break;
+    case 'enhPickGo': selectEnhItem(el.dataset.uid); setTab('craft'); break;
+    case 'equipItem': equipItem(el.dataset.uid); break;
+    case 'unequip': unequipItem(el.dataset.slot); break;
+    case 'invFilter': invFilter = el.dataset.val || 'all'; sfx('click'); renderGear(); break;
+    case 'shopCat': shopCat = el.dataset.val || 'all'; sfx('click'); renderShop(); break;
+    case 'buyGear': buyGear(el.dataset.item); break;
+    case 'allocStat': allocStat(el.dataset.stat, Number(el.dataset.n)); break;
+    case 'resetStats': resetStats(); break;
+    case 'claimMilestone': claimMilestone(el.dataset.id); break;
+    case 'closeLevelUp': hideLevelUpFx(); break;
     case 'equipTalic': equipTalic(el.dataset.type); break;
     case 'addGem': addGem(Number(el.dataset.tier)); break;
     case 'clearGems': enhanceGems = { 1: 0, 2: 0, 3: 0, 4: 0 }; renderEnhance(); break;
     case 'enhance': doEnhance(); break;
     case 'useRestoration': useRestoration(); break;
-    case 'restoreGear': restoreGear(el.dataset.slot); break;
     case 'penalty': setPenalty(el.dataset.mode); break;
-    case 'buyBow': buyBow(el.dataset.bow); break;
-    case 'equipBow': equipBow(el.dataset.bow); break;
     case 'deckSlot': deckSel = Number(el.dataset.idx); sfx('click'); renderGear(); break;
     case 'assignSkill': assignSkill(el.dataset.skill); break;
     case 'deckPreset': {
@@ -7025,10 +8063,11 @@ function offlineSeedOpponent(lp) {
 }
 function computeRankOpponentStats(opp, raceId) {
   const s = computeEnemyStats(raceId, false);
-  const bow = opp && BOW_BY_ID[opp.bow] ? BOW_BY_ID[opp.bow] : BOWS[0];
+  const bow = (opp && itemDef(opp.bow)) || ITEM_BY_ID.apprentice;
   const ts = opp ? Math.max(0, Number(opp.talicSum) || 0) : 0;
-  s.atk = Math.round((s.atk + (bow.atk - 65)) * 100) / 100;
-  if (bow.id === 'feather') s.fireIntervalMult = 0.9;
+  const bowAtk = (bow.stats && bow.stats.atk) || 65;
+  s.atk = Math.round((s.atk + (bowAtk - 65)) * 100) / 100;
+  if (bow.id === 'feather' || bow.id === 'riftbow') s.fireIntervalMult = 0.9;
   s.bowId = bow.id;
   s.dmgBonus = ts * 0.022;
   s.dodge += Math.min(.08, ts * 0.003);
@@ -7037,9 +8076,9 @@ function computeRankOpponentStats(opp, raceId) {
   return s;
 }
 function computeTalicSum() {
+  /* v10: 장착 중인 5부위 아이템의 강화(각인석) 단계 합 */
   let s = 0;
-  const bt = state.bowTalics[state.bow]; if (bt && !state.gearDestroyed.bow) s += bt.lv;
-  for (const sl of ['armor', 'gloves', 'boots', 'shield']) { if (!state.gearDestroyed[sl] && state.gearTalic[sl]) s += state.gearTalic[sl].lv; }
+  for (const sl of SLOT_IDS) { const it = getEquipped(sl); if (it) s += itemEnh(it); }
   return s;
 }
 
@@ -7063,7 +8102,7 @@ function applyServerMe(me) {
   if (typeof me.pvpLosses === 'number') { state.pvpLosses = me.pvpLosses; lsSet('pvpLosses', state.pvpLosses); }
 }
 function buildProfilePayload(withNick) {
-  const p = { race: state.race, bow: state.bow, talicSum: computeTalicSum(), deck: state.deck.slice(), lp: state.lp };
+  const p = { race: state.race, bow: equippedBowId(), talicSum: computeTalicSum(), deck: state.deck.slice(), lp: state.lp };
   if (withNick !== false) p.nick = state.nick;
   return p;
 }
@@ -7255,6 +8294,7 @@ function skinCardHtml(sk) {
     <div class="skin-prev skin-prev-ill" style="--sk-aura:${sk.aura || '#8fd8ff'}"><span class="sp-aura"></span><img src="assets/skins/${sk.id}.webp" alt="${sk.name} 일러스트" draggable="false"></div>
     <div class="skin-name">${sk.name}</div>
     <div class="skin-tag">${sk.tag}</div>
+    <div class="skin-buffs">${skinBuffBadgeHtml(sk)}</div>
     <div class="skin-foot">${btn}</div>
   </div>`;
 }
@@ -7276,23 +8316,71 @@ function buySkin(id) {
   state.diamond -= sk.price; lsSet('diamond', state.diamond);
   state.skinsOwned.push(id); lsSet('skinsOwned', state.skinsOwned);
   state.skinsEquipped[sk.race] = id; lsSet('skinsEquipped', state.skinsEquipped);
-  sfx('enhance'); toast(`🎨 스킨 해금 + 착용: ${sk.name}!`, 'gold');
-  updateHeader();
+  sfx('enhance'); toast(`🎨 스킨 해금 + 착용: ${sk.name}! (${skinBuffText(sk)})`, 'gold');
+  refreshMilestones();
+  updateHeader(); refreshPanel();
   if (currentTab === 'shop') renderShop(); else if (currentTab === 'rank') renderRank();
 }
 function equipSkin(id, silent) {
   const sk = findSkin(id); if (!sk) return;
   if (!state.skinsOwned.includes(id)) return;
+  const beforeCp = (sk.race === state.race) ? currentCP() : 0;
   state.skinsEquipped[sk.race] = id; lsSet('skinsEquipped', state.skinsEquipped);
-  if (!silent) { sfx('click'); toast(`🎨 ${RACES[sk.race].short}족 스킨 착용: ${sk.name}`, 'good'); }
+  if (!silent) { sfx('click'); toast(`🎨 ${RACES[sk.race].short}족 스킨 착용: ${sk.name} — ${skinBuffText(sk)}`, 'good'); }
   updateHeader();
-  if (currentTab === 'shop') renderShop(); else if (currentTab === 'rank') renderRank(); else if (currentTab === 'battle' && !G) refreshPanel();
+  if (sk.race === state.race) cpAfterChange(beforeCp, '스킨 버프');
+  refreshPanel();
+  if (currentTab === 'shop') renderShop(); else if (currentTab === 'rank') renderRank();
+}
+function buyGear(itemId) {
+  const def = itemDef(itemId); if (!def) return;
+  if (def.priceDia) {
+    if (state.diamond < def.priceDia) { toast(`💎 다이아가 부족합니다 (${fmtDia(def.priceDia)}💎 필요)`, 'bad'); sfx('fail'); return; }
+    state.diamond -= def.priceDia; lsSet('diamond', state.diamond);
+  } else {
+    if (state.gold < def.price) { toast(`🪙 골드가 부족합니다 (${fmtDia(def.price)}G 필요)`, 'bad'); sfx('fail'); return; }
+    state.gold -= def.price; lsSet('gold', state.gold);
+  }
+  const inst = addItemInstance(def.id);
+  state.purchases = (state.purchases || 0) + 1; lsSet('purchases', state.purchases);
+  refreshMilestones();
+  sfx('buy');
+  toast(`🛒 ${def.name} 구매 완료 — 인벤토리에 추가되었습니다`, 'gold');
+  updateHeader();
+  renderShop();
+  if (currentTab === 'more') renderGear();
+  if (currentTab === 'battle' && !G) renderLobby();
+  return inst;
+}
+function gearShopPanelHtml() {
+  const list = ITEMS.filter(d => shopCat === 'all' || d.slot === shopCat);
+  const cards = list.map(d => {
+    const set = d.set ? SETS[d.set] : null;
+    const own = state.inventory.filter(it => it.itemId === d.id).length;
+    const lines = itemStatLines(d).map(l => `<span class="gs-st">${l.text}</span>`).join('');
+    const canDia = !!d.priceDia;
+    const afford = canDia ? state.diamond >= d.priceDia : state.gold >= d.price;
+    const priceTxt = itemPriceText(d);
+    return `<div class="gs-card ${d.rarity}">
+      <div class="gs-top"><span class="gs-ic">${d.icon}</span><div class="gs-name"><b>${esc(d.name)}</b><small>${SLOT_LABEL[d.slot]} · <span class="rar ${d.rarity}">${RARITY[d.rarity].name}</span>${set ? ` · <span style="color:${set.color}">${set.name}</span>` : ''}${own ? ` · 보유 ×${own}` : ''}</small></div></div>
+      <div class="gs-desc">${esc(d.desc)}</div>
+      <div class="gs-stats">${lines}</div>
+      <div class="gs-foot"><span class="gs-price ${canDia ? 'dia' : 'gold'}">${priceTxt}</span><button class="btn small primary" data-act="buyGear" data-item="${d.id}" ${afford ? '' : 'disabled'}>${afford ? '구매' : '재화 부족'}</button></div>
+    </div>`;
+  }).join('');
+  return `<div class="panel">
+    <div class="panel-title">🛒 장비 상점 <small>전 부위 ${ITEMS.length}종 · 일반→신화 5티어 · 구매 즉시 인벤토리에 개별 추가</small></div>
+    ${filterTabsHtml(shopCat, 'shopCat', SHOP_SLOTS)}
+    <div class="gs-list">${cards}</div>
+    <div class="hint-text">무기(활)·방어구·장갑·부츠·방패 모든 부위 판매 · 같은 세트 2/4/5피스 착용 시 세트 보너스 발동 · 최상위 신화 등급은 다이아 구매 · 구매한 장비는 [장비·설정] 탭 인벤토리에서 장착/해제/강화합니다.</div>
+  </div>`;
 }
 function renderShop() {
   const root = document.getElementById('shopRoot'); if (!root) return;
   const bl = boostLeft();
   const talic1Cost = SHOP_BY_ID.talic1.cost;
   root.innerHTML = `
+    ${gearShopPanelHtml()}
     <div class="panel">
       <div class="panel-title">💎 다이아 상점 <small>인게임 획득 재화 전용 · 실제 현금 결제 없음 · v7 가격 ×100</small></div>
       <div class="dia-bal"><div><div class="db-num">💎 ${fmtDia(state.diamond)} <span style="font-size:11px; color:var(--dim)">다이아</span></div><div class="db-sub">보유 보호권 ×${state.protectTickets}${bl > 0 ? ' · ⛏ 부스터 ' + fmtTime(Math.ceil(bl / 1000)) : ''}</div></div>
@@ -7422,8 +8510,7 @@ function claimDailyMission(key) {
 }
 function maxTalicLv() {
   let mx = 0;
-  const bt = state.bowTalics[state.bow]; if (bt) mx = Math.max(mx, bt.lv);
-  for (const s of ['armor', 'gloves', 'boots', 'shield']) { if (!state.gearDestroyed[s] && state.gearTalic[s]) mx = Math.max(mx, state.gearTalic[s].lv); }
+  for (const it of state.inventory) mx = Math.max(mx, itemEnh(it));
   return mx;
 }
 function achievementDefs() {
@@ -7497,7 +8584,7 @@ function renderRank() {
         <span class="prof-emblem prof-emblem-ill" style="--sk-aura:${equippedSkinDef(state.race).aura || RACES[state.race].color}"><img src="assets/skins/${equippedSkinFor(state.race)}.webp" alt="착용 스킨 일러스트" draggable="false"></span>
         <div class="prof-info">
           <span class="prof-nick"><span>${esc(state.nick)}</span> <button class="btn small ghost" data-act="nickEdit" style="min-height:32px;padding:2px 6px;font-size:10px">✏️ 변경</button></span>
-          <span class="prof-sub">${RACES[state.race].name} · 활 ${(BOW_BY_ID[state.bow] || BOWS[0]).name} · 각인석 합 ${computeTalicSum()} · <span class="skin-badge" style="--sk:${equippedSkinDef(state.race).aura}">🎨 ${equippedSkinDef(state.race).name}</span></span>
+          <span class="prof-sub">${RACES[state.race].name} · 활 ${esc(equippedBowDef().name)} · 각인석 합 ${computeTalicSum()} · <span class="skin-badge" style="--sk:${equippedSkinDef(state.race).aura}">🎨 ${equippedSkinDef(state.race).name}</span></span>
           <span class="prof-sub">${myRank ? `현재 <b style="color:#ffd166">${myRank}위</b> / ${total}명` : (rankCache ? '순위 집계 중' : '순위 불러오는 중…')} · 랭킹전 ${state.pvpWins}승 ${state.pvpLosses}패</span>
         </div>
         <div style="text-align:right"><div class="prof-lp">${state.lp}<small> LP</small></div><div>${tierChipHtml(t)}</div></div>
@@ -7594,7 +8681,7 @@ function hideEnhanceFx() {
   const root = document.getElementById('enhanceFx');
   if (root) { root.classList.remove('open'); root.innerHTML = ''; root.setAttribute('aria-hidden', 'true'); }
 }
-function resolveEnhanceNow(slot, talic, er, useProtect) {
+function resolveEnhanceNow(item, talic, er, useProtect) {
   if (!er.inSafe) {
     for (let g = 1; g <= 4; g++) {
       const c = enhanceGems[g] || 0;
@@ -7605,57 +8692,53 @@ function resolveEnhanceNow(slot, talic, er, useProtect) {
   if (useProtect) { state.protectTickets = Math.max(0, state.protectTickets - 1); lsSet('protectTickets', state.protectTickets); }
   const success = Math.random() < er.rate;
   const def = TALICS[talic.type];
+  const itemNm = itemNameOf(item);
   if (success) {
-    talic.lv = er.targetLv; setSlotTalic(slot, talic);
+    talic.lv = er.targetLv; item.talic = talic; item.enh = talic.lv; saveInventory();
     /* v6: +4 성공 +100💎 · +5 성공 +500💎 보너스 */
     let bonusDia = 0;
     if (er.targetLv >= 4) {
       bonusDia = er.targetLv >= 5 ? 500 : 100;
       state.diamond += bonusDia; lsSet('diamond', state.diamond);
     }
-    const msg = `${def.stat} +${def.vals[talic.lv - 1]}%`;
-    lastEnhance = { ok: true, msg: `✦ ${def.name} +${talic.lv} 강화 성공! (${msg})${bonusDia ? ` · 💎 +${bonusDia} 보너스!` : ''}${er.targetLv >= 5 ? ' ⚡ 신화 +5 · 서버급 스펙 폭증!' : (er.targetLv >= 4 ? ' ⚡ 전설의 +4!' : '')}` };
+    refreshMilestones();
+    let expInfo = null;
+    try { expInfo = gainExp(er.targetLv >= 4 ? 40 : 15, { quiet: true, noToast: true, noCp: true, noSfx: true }); } catch (e) {}
+    const msg = `${itemNm} · ${def.stat} +${def.vals[talic.lv - 1]}%${expInfo && expInfo.levelUps ? ' · 🎉 LEVEL UP! Lv.' + expInfo.toLv : ''}`;
+    lastEnhance = { ok: true, msg: `✦ ${itemNm} ${def.name} +${talic.lv} 강화 성공! (${msg})${bonusDia ? ` · 💎 +${bonusDia} 보너스!` : ''}${er.targetLv >= 5 ? ' ⚡ 신화 +5 · 서버급 스펙 폭증!' : (er.targetLv >= 4 ? ' ⚡ 전설의 +4!' : '')}` };
     sfx('enhance'); setTimeout(() => { if (state.sfx) sfx('ding'); }, 180);
     if (er.targetLv >= 4) setTimeout(() => { if (state.sfx) sfx('win'); }, 80);
     return { outcome: 'success', msg, bonusDia };
   }
   if (useProtect) {
-    lastEnhance = { ok: false, msg: `🛡 보호권 발동! 강화 실패 — 푸른 방패가 ${def.name}을(를) 지켜냈습니다 (각인석 유지).` };
+    lastEnhance = { ok: false, msg: `🛡 보호권 발동! 강화 실패 — 푸른 방패가 ${itemNm}의 ${def.name}을(를) 지켜냈습니다 (각인석 유지).` };
     sfx('shield');
     return { outcome: 'protect', msg: lastEnhance.msg };
   }
   if (state.penalty === 'hardcore') {
-    if (slot === 'bow') {
-      const cur = state.bow; const curName = (BOW_BY_ID[cur] || BOWS[0]).name;
-      if (cur !== 'apprentice') {
-        state.ownedBows = state.ownedBows.filter(b => b !== cur); lsSet('ownedBows', state.ownedBows);
-        state.bowTalics[cur] = null; lsSet('bowTalic.' + cur, '');
-        state.bow = 'apprentice'; lsSet('bow', 'apprentice');
-        lastEnhance = { ok: false, msg: `💥 강화 실패! 하드코어 — ${curName} 파괴됨! (견습 활로 대체)` };
-      } else {
-        state.bowTalics[cur] = null; lsSet('bowTalic.' + cur, '');
-        lastEnhance = { ok: false, msg: `💥 강화 실패! 하드코어 — ${def.name} 소실! (견습 활은 파괴되지 않음)` };
-      }
-    } else {
-      setSlotTalic(slot, null);
-      state.gearDestroyed[slot] = true; lsSet('gearDestroyed.' + slot, true);
-      lastEnhance = { ok: false, msg: `💥 강화 실패! 하드코어 — ${GEAR[slot].name} 파괴됨! 재구입 필요` };
-    }
+    /* v10 하드코어: 강화 실패한 아이템 인스턴스 자체가 파괴되어 인벤토리에서 사라짐 */
+    const idx = state.inventory.findIndex(x => x.uid === item.uid);
+    if (idx >= 0) state.inventory.splice(idx, 1);
+    if (state.equipped[item.slot] === item.uid) state.equipped[item.slot] = null;
+    if (state.selectedItem === item.uid) { state.selectedItem = null; lsSet('itemSel', ''); }
+    saveInventory();
+    lastEnhance = { ok: false, msg: `💥 강화 실패! 하드코어 — ${itemNm} +${talic.lv} 파괴됨! (인벤토리에서 소멸 · 상점에서 재구매)` };
     sfx('break');
     return { outcome: 'break', msg: lastEnhance.msg };
   }
-  setSlotTalic(slot, null);
-  lastEnhance = { ok: false, msg: `✖ 강화 실패… ${def.name} 소실 (장비는 유지 · 편안 모드)` };
+  /* 편안 모드: 아이템은 유지, 각인석만 소실 */
+  item.talic = null; item.enh = 0; saveInventory();
+  lastEnhance = { ok: false, msg: `✖ 강화 실패… ${itemNm}의 ${def.name} 소실 (아이템은 유지 · 편안 모드)` };
   sfx('fail');
   return { outcome: 'fail', msg: lastEnhance.msg };
 }
 function doEnhance() {
   if (enhanceBusy) return;
-  const slot = state.selectedSlot;
-  if (slotDestroyed(slot)) return;
-  const talic = getSlotTalic(slot);
+  const item = enhTargetItem();
+  if (!item) return;
+  const talic = item.talic;
   if (!talic || talic.lv >= 5) return;
-  const er = enhanceRate(slot, talic);
+  const er = enhanceRate(item.slot, talic);
   const useProtect = !er.inSafe && enhanceProtect && state.protectTickets > 0;
   enhanceBusy = true;
   if (currentTab === 'craft') renderEnhance();
@@ -7665,11 +8748,14 @@ function doEnhance() {
   setTimeout(() => { if (state.sfx && enhanceBusy) sfx('hammer'); }, 700);
   clearTimeout(enhanceFxTimer);
   enhanceFxTimer = setTimeout(() => {
-    const res = resolveEnhanceNow(slot, talic, er, useProtect);
+    const beforeCp = currentCP();
+    const res = resolveEnhanceNow(item, talic, er, useProtect);
     if (useProtect) enhanceProtect = false;
     showEnhanceOutcome(res.outcome, talic.type, er, res.msg, res.bonusDia);
     enhanceBusy = false;
     renderEnhance(); updateHeader();
+    if (res.outcome === 'success') cpAfterChange(beforeCp, '아이템 강화');
+    if (currentTab === 'battle' && !G) renderLobby();
     clearTimeout(enhanceFxHideTimer);
     enhanceFxHideTimer = setTimeout(hideEnhanceFx, 1600);
   }, 1100);
@@ -7987,6 +9073,15 @@ function init() {
   try { savedTab = sessionStorage.getItem('aog_tab') || 'battle'; } catch (e) {}
   savedTab = normTab(savedTab);
   setTab(savedTab);
+  /* v10: 일일 종족 정산 (자정 KST 1회) · 카운트다운 갱신 */
+  try {
+    ensureFactionDay();
+    if (state.faction && state.faction.bannerPending) { state.faction.bannerPending = false; saveFaction(); setTimeout(() => showFactionBanner(factionWinner()), 500); }
+  } catch (e) {}
+  setInterval(() => {
+    updateFactionCountdown();
+    try { if (ensureFactionDay()) { showFactionBanner(factionWinner()); warTick(); refreshPanel(); } } catch (e) {}
+  }, 1000);
   startLoop();
   setInterval(autoTick, 500);
   try { ensureDailyMissions(); } catch (e) {}
@@ -8009,15 +9104,23 @@ function init() {
     _hit: (dmg) => resolveFighterHit(G.player, G.enemy, dmg || 1, { isSkill: true }),
     lightningFX, fireballImpactFX, freezeImpactFX, spearImpactFX,
     /* v6 */
-    rollMineTier, mineDropProfile, fmtPct, BASE_RATE, RATE_CAP, GEM_GAIN, MINE_DROP, talicChanceForOre, rollGemForOre,
+    rollMineTier, mineDropProfile, fmtPct, BASE_RATE, RATE_CAP, GEM_GAIN, MINE_DROP, MINE_DROP_NOWIN, talicChanceForOre, rollGemForOre,
     /* v7 */
-    MINE_INTERVAL, BATTLE_ORE_DROP, rollBattleOre, mineIntervalMs, REFINE_GEM_TABLE, REFINE_MAX_BATCH, TALIC_DROP_MULT,
+    MINE_INTERVAL, BATTLE_ORE_DROP, rollBattleOre, mineIntervalMs, REFINE_EMPTY, REFINE_GEM_WEIGHTS, REFINE_MAX_BATCH, TALIC_DROP_MULT,
+    rollRefineDrops, rollRefineGemTier, refineGemChance, refineTalicOverall, refineTalicSlotProb, artemisChanceForOre,
     TALICS, resolveFighterHit, scaleDamage,
     SKINS, SKIN_DEFAULT, findSkin, buySkin, equipSkin, skinPal, equippedSkinFor, equippedSkinDef, SHOP_ITEMS, fmtDia, renderSkinPreviews,
     glowForLv, glowLvOf, playerGlowMap, drawHero, drawHeroPreview,
     /* v8 */ SKIN_SPRITES, skinSprite, preloadSkinSprites, testGrantResources, testSetGlow,
     /* v9 */ bowAnchorWorld, bowOrigin, bowLaunchAngle, bowTriggerRelease, cdActive, startCountdown, BOW_ANCHOR,
     /* v11 */ SKIN_DRAW_IDS, SKIN_DRAW_SPRITES, skinDrawSprite, drawSpriteRect, SPRITE_DRAW_K, computeHeroPose, fighterDrawPoseActive, BOW_ANCHOR_DRAW,
+    /* v10 */ ITEMS, ITEM_BY_ID, SETS, RARITY, SLOT_IDS, SLOT_LABEL, SHOP_SLOTS, STAT_ALLOC_DEFS, LEVEL_CAP,
+    itemDef, itemEnh, itemNameOf, statsToCP, currentCP, expNeed, gainExp, allocStat, resetStats, claimMilestone, milestoneDefs, refreshMilestones,
+    equipItem, unequipItem, buyGear, addItemInstance, getEquipped, equippedBowDef, equippedBowId, cpIfEquipped, activeSetInfo, equippedSetCounts, applySetBonuses,
+    selectEnhItem, enhTargetItem, renderGear, renderEnhance, get shopCat() { return shopCat; }, get invFilter() { return invFilter; },
+    SKIN_BUFFS, skinBuffOf, skinBuffText, activeSkinBuff,
+    REFINE_COUNT2_P, todayKSTKey, msUntilNextKSTMidnight, factionLeader, factionWinner, isFactionWinnerRace,
+    recordFactionBattle, settleFactionDay, ensureFactionDay, testSettleFaction, showFactionBanner, renderShop, renderLobby,
     /* v10 온라인 1:1 */ online: onlineDebugApi(), net: () => window.AOGNet
   };
   /* v5: 랭킹판 동기화(열려 있으면 조용히 갱신) — 정적 호스팅(GitHub Pages)에선 생략 */
@@ -8097,7 +9200,7 @@ function tierProgressOf(lp) {
 }
 function onlineMyProfile() {
   return {
-    uid: ONLINE.uid, nick: state.nick, race: state.race, bow: state.bow, talicSum: computeTalicSum(),
+    uid: ONLINE.uid, nick: state.nick, race: state.race, bow: equippedBowId(), talicSum: computeTalicSum(),
     deck: state.deck.slice(), lp: state.lp, pvpWins: state.pvpWins, pvpLosses: state.pvpLosses,
     skin: equippedSkinFor(state.race)
   };
@@ -8109,7 +9212,7 @@ function normPeer(p) {
   while (deck.length < 5) { for (const d of DEFAULT_DECK) if (!deck.includes(d) && deck.length < 5) deck.push(d); }
   return {
     uid: String(p.uid || ''), nick: String(p.nick || '궁수').replace(/[<>]/g, '').slice(0, 16) || '궁수', race,
-    bow: BOW_BY_ID[p.bow] ? p.bow : 'apprentice', talicSum: clamp(Math.floor(Number(p.talicSum) || 0), 0, 40), deck,
+    bow: itemDef(p.bow) ? p.bow : 'apprentice', talicSum: clamp(Math.floor(Number(p.talicSum) || 0), 0, 40), deck,
     lp: clamp(Math.floor(Number(p.lp) || 1000), 0, 4000),
     skin: findSkin(p.skin) ? p.skin : SKIN_DEFAULT[race],
     pvpWins: Math.max(0, Math.floor(Number(p.pvpWins) || 0)), pvpLosses: Math.max(0, Math.floor(Number(p.pvpLosses) || 0))
@@ -8180,7 +9283,7 @@ function onlineProfileCardHtml() {
   return `<div class="online-opp">
     <img src="${skinSpriteSrc(sk.id)}" alt="">
     <div class="op-info"><b>${esc(state.nick)} <span class="tier-chip ${t.code}">${t.name}</span></b>
-    <small>${r.name} · ${esc(sk.name)} · 활 ${esc((BOW_BY_ID[state.bow] || BOWS[0]).name)} · ${state.lp} LP · 온라인 ${state.pvpWins}승 ${state.pvpLosses}패</small></div>
+    <small>${r.name} · ${esc(sk.name)} · 활 ${esc(equippedBowDef().name)} · ${skinBuffText(sk)} · ${state.lp} LP · 온라인 ${state.pvpWins}승 ${state.pvpLosses}패</small></div>
   </div>`;
 }
 function onlinePeerCardHtml(p, label) {
@@ -8191,7 +9294,7 @@ function onlinePeerCardHtml(p, label) {
   return `<div class="online-opp">
     <img src="${skinSpriteSrc(skinId)}" alt="">
     <div class="op-info"><b>${esc(p.nick || '상대')} <span class="tier-chip ${t.code}">${t.name}</span></b>
-    <small>${label || ''}${RACES[race].name} · ${t.name} ${p.lp || 1000} LP · 활 ${esc((BOW_BY_ID[p.bow] || BOWS[0]).name)} · 각인석 +${p.talicSum || 0}</small></div>
+    <small>${label || ''}${RACES[race].name} · ${t.name} ${p.lp || 1000} LP · 활 ${esc(((itemDef(p.bow) || ITEM_BY_ID.apprentice)).name)} · 각인석 +${p.talicSum || 0}</small></div>
   </div>`;
 }
 function onlineBoardHtml() {
@@ -9178,6 +10281,13 @@ function onlineEndBattle(win, label, reason) {
   }
   rewards.lp = state.lp - lpBefore; rewards.lpAfter = state.lp;
   state.gold += rewards.gold; lsSet('gold', state.gold);
+  /* v10: 온라인/봇전 결과 → 종족 승패 집계 + EXP (일일 정산 → 우승 종족 +4 오어 해금) */
+  if (label !== '포기' && on.opp && RACES[on.opp.race]) {
+    const foeRace = on.opp.race;
+    if (win) recordFactionBattle(G.player.race, foeRace); else recordFactionBattle(foeRace, G.player.race);
+    rewards.faction = win ? { winRace: G.player.race, loseRace: foeRace } : { winRace: foeRace, loseRace: G.player.race };
+  }
+  rewards.exp = gainExp(win ? (isBot ? 65 : 75) : (label === '포기' ? 5 : 20), { quiet: true, noCp: true, noToast: true, noSfx: true });
   bumpDailyMission('plays');
   G.rewards = rewards;
   G.result = { win, label: win ? (isBot ? '연습 매치 승리' : '온라인 승리') : (label === '포기' ? '포기' : (isBot ? '연습 매치 패배' : '온라인 패배')), reason: reason || '', bot: isBot };
@@ -9220,6 +10330,12 @@ function onlineGuestResult(msg) {
   lsSet('wins', state.wins); lsSet('losses', state.losses); lsSet('pvpWins', state.pvpWins); lsSet('pvpLosses', state.pvpLosses);
   lsSet('lp', state.lp); lsSet('diamond', state.diamond); lsSet('gold', state.gold);
   rewards.lp = state.lp - lpBefore; rewards.lpAfter = state.lp;
+  /* v10: 게스트도 종족 승패 + EXP 반영 */
+  if (msg.label !== '포기' && G.enemy && G.enemy.race) {
+    if (guestWon) recordFactionBattle(G.player.race, G.enemy.race); else recordFactionBattle(G.enemy.race, G.player.race);
+    rewards.faction = guestWon ? { winRace: G.player.race, loseRace: G.enemy.race } : { winRace: G.enemy.race, loseRace: G.player.race };
+  }
+  rewards.exp = gainExp(guestWon ? 75 : (msg.label === '포기' ? 5 : 20), { quiet: true, noCp: true, noToast: true, noSfx: true });
   bumpDailyMission('plays');
   G.rewards = rewards;
   G.result = { win: guestWon, label: guestWon ? '온라인 승리' : (msg.label === '포기' ? '포기' : '온라인 패배'), reason: msg.reason || '' };
@@ -9239,6 +10355,8 @@ function onlineGuestForfeitWin(reason) {
   state.gold += 160; lsSet('gold', state.gold);
   state.diamond += 10; lsSet('diamond', state.diamond);
   G.rewards = { gold: 160, ores: {}, dayRes: null, dia: 10, lp: state.lp - lpBefore, lpBefore, lpAfter: state.lp };
+  if (G.enemy && G.enemy.race) { recordFactionBattle(G.player.race, G.enemy.race); G.rewards.faction = { winRace: G.player.race, loseRace: G.enemy.race }; }
+  G.rewards.exp = gainExp(75, { quiet: true, noCp: true, noToast: true, noSfx: true });
   G.result = { win: true, label: '온라인 승리', reason: reason || '상대 연결 끊김 — 몰수승' };
   ONLINE.phase = 'over'; ONLINE.stats.endAt = performance.now();
   if (ONLINE.transport === 'ws' && ONLINE.connected) { try { window.AOGNet.send({ type: 'report', winner: 'guest', reason: '포기' }); } catch (e) {} }
@@ -9289,6 +10407,7 @@ function showOnlineResultOverlay(r, rw) {
       ${bigLp}
       ${gauge}
       <div class="ov-rewards">${chips.join('')}</div>
+      ${expRewardHtml(rw)}
       <p class="ov-note">${note}</p>
       <div class="ov-btns">
         <button class="btn primary" data-act="onlineAuto">⚡ 다시 자동 매칭</button>

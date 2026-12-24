@@ -24,7 +24,7 @@ const MAX_PAYLOAD = 32 * 1024;
 const HEARTBEAT_MS = Number(process.env.HEARTBEAT_MS || 15000);
 
 const RACES = ['angel', 'demon', 'armor'];
-const BOWS = ['apprentice', 'feather', 'flame', 'twin', 'radiant', 'artemis'];
+const BOWS = ['apprentice', 'feather', 'flame', 'twin', 'radiant', 'artemis', 'riftbow'];
 const SKILLS = ['fireball', 'double', 'lightning', 'horizontal', 'jumpshot', 'fade', 'turret', 'stonewall', 'spears', 'freeze', 'shield', 'haste'];
 const TIERS = [
   { min: 0, code: 'bronze', name: '브론즈' },
