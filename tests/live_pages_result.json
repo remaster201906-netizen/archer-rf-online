@@ -3,69 +3,139 @@
   "url": "https://remaster201906-netizen.github.io/archer-rf-online/",
   "checks": [
     {
-      "name": "HTTP 200: index.html (564727 bytes) · net.js (20595 bytes) · 스킨 webp (50782 bytes) · server/server.js (21036 bytes)",
+      "name": "HTTP 200: index.html · net.js · privacy.html · manifest.webmanifest · icon-192/512 · 스킨(대기·드로우)",
       "ok": true,
       "detail": {
-        "index": [
+        "index.html": [
           200,
-          564727
+          589459
         ],
         "net.js": [
           200,
-          20595
+          25391
         ],
-        "skin": [
+        "privacy.html": [
           200,
-          50782
+          13037
         ],
-        "server.js": [
+        "manifest.webmanifest": [
           200,
-          21036
+          794
+        ],
+        "icon-192.png": [
+          200,
+          58124
+        ],
+        "icon-512.png": [
+          200,
+          360893
+        ],
+        "assets/skins/armor_titan.webp": [
+          200,
+          34738
+        ],
+        "assets/skins/armor_titan_draw.webp": [
+          200,
+          33732
+        ],
+        "assets/skins/armor_valkyrie_draw.webp": [
+          200,
+          44394
         ]
       }
     },
     {
-      "name": "브라우저 로드 HTTP 200 · 타이틀 아처 오브 갓 × RF 광산전",
+      "name": "privacy.html 필수 항목(문의 이메일 hisambong205@gmail.com · 시행일 2026-12-24 · 로컬 저장·제3자 제공 없음·아동 보호)",
+      "ok": true,
+      "detail": {
+        "hasEmail": true,
+        "hasDate": true
+      }
+    },
+    {
+      "name": "manifest.webmanifest: name/short_name/아이콘 192·512/standalone",
+      "ok": true,
+      "detail": {
+        "name": "아크 리프트 (Arc Rift)",
+        "icons": [
+          "192x192",
+          "512x512",
+          "512x512"
+        ]
+      }
+    },
+    {
+      "name": "라이브 icon-512.png → arcrift_02_icon.png 저장",
       "ok": true,
       "detail": null
     },
     {
-      "name": "정적 호스팅 감지: WS 서버 없음(serverOnline=false, wsUrl=\"\") → P2P 모드 기본",
+      "name": "브라우저 로드 HTTP 200 · 타이틀 \"아크 리프트 (Arc Rift)\"",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "리브랜딩: 타이틀·브랜드 \"아크 리프트 (Arc Rift)\" · 화면 기존 명칭 0",
+      "ok": true,
+      "detail": "아크 리프트 Arc Rift"
+    },
+    {
+      "name": "일러스트 스킨 12종 + 기갑족 활 당기기 포즈 *_draw.webp 4종 라이브 로드",
       "ok": true,
       "detail": {
-        "serverOnline": false,
-        "wsUrl": "",
-        "transport": null,
-        "status": "idle"
+        "idle": 12,
+        "draw": [
+          [
+            318,
+            360
+          ],
+          [
+            308,
+            360
+          ],
+          [
+            364,
+            360
+          ],
+          [
+            382,
+            360
+          ]
+        ]
       }
     },
     {
-      "name": "온라인 1:1 탭 렌더 (방 만들기·방 코드 입력·서버 주소·프로필/랭킹 카드)",
+      "name": "라이브 온라인 탭 최상단 ⚡ 실시간 온라인 대전 원탭 버튼",
+      "ok": true,
+      "detail": "⚡ 실시간 온라인 대전 — 원탭 자동 매칭"
+    },
+    {
+      "name": "라이브 자동 매칭 검색 오버레이 표시 (\"실시간 상대 찾는 중…\" + 카운트다운 + 취소)",
+      "ok": true,
+      "detail": "⚡ | 실시간 상대 찾는 중… | (0/10초) | 같은 시간에 누른 플레이어와 자동으로 매칭됩니다 · P2P 고정 로비 슬롯 | 10초 안에 상대가 없으면 AI 봇과 연습 매치로 바로 시작합니다. | 매칭 취소"
+    },
+    {
+      "name": "라이브(GitHub Pages P2P) 10초 후 AI 봇 폴백 → 전투 시작 (10.9s)",
       "ok": true,
       "detail": {
-        "title": "🌐 실시간 온라인 1:1\n호스트 권한 25Hz 스냅샷 · 게스트 보간 · LP 랭킹 반영",
-        "quickDisabled": true
+        "waited": 10.89
       }
     },
     {
-      "name": "P2P 방 만들기 → 6자리 코드 발급 AOG-664 (PeerJS 공개 시그널링, 0.6s)",
+      "name": "라이브 봇 매치 3→2→1→FIGHT! 진행 + HUD AI 봇 표시",
       "ok": true,
       "detail": {
-        "code": "AOG-664",
-        "transport": "p2p",
-        "status": "waiting",
-        "error": ""
+        "cdT": 3.366399999999999,
+        "opp": {
+          "nick": "청람의 사수",
+          "race": "angel",
+          "lp": 1296,
+          "skin": "angel_light"
+        }
       }
     },
     {
-      "name": "초대 링크 형식 확인",
-      "ok": true,
-      "detail": {
-        "inviteLink": "https://remaster201906-netizen.github.io/archer-rf-online/?room=AOG-664"
-      }
-    },
-    {
-      "name": "콘솔 에러 0건 / JS 예외 0건 / 4xx 실패 요청 0건",
+      "name": "라이브 콘솔 에러 0건 / JS 예외 0건 / 4xx 실패 0건",
       "ok": true,
       "detail": {
         "consoleErrors": [],
@@ -78,5 +148,30 @@
   "consoleErrors": [],
   "pageErrors": [],
   "badResponses": [],
-  "failedRequests": []
+  "failedRequests": [],
+  "boot": {
+    "title": "아크 리프트 (Arc Rift)",
+    "brand": "아크 리프트 Arc Rift",
+    "idle": 12,
+    "draw": [
+      [
+        318,
+        360
+      ],
+      [
+        308,
+        360
+      ],
+      [
+        364,
+        360
+      ],
+      [
+        382,
+        360
+      ]
+    ],
+    "legacy": false,
+    "serverOnline": false
+  }
 }
