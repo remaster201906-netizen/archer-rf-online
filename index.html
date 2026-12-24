@@ -861,6 +861,37 @@ body.rot-stage.ui-narrow .skill-slot .sk-cdtext{font-size:13px;}
 
 /* ===== v10: 전 부위 장비·인벤토리·성장·전투력 ===== */
 .rar.mythic{color:#ff7ad1; border-color:#8a2f6a; background:rgba(255,122,209,.1);}
+/* ===== v11: 레전드(+4 오어 전용) 등급 · 세트 · 황금 오라 ===== */
+.rar.legend{color:#ffe066; border-color:#8a6a1a; background:linear-gradient(90deg, rgba(255,214,80,.22), rgba(255,150,40,.12)); text-shadow:0 0 8px rgba(255,214,80,.65);}
+.gs-card.legend{border-left-color:#ffd24a; background:linear-gradient(90deg, rgba(255,210,74,.14), rgba(255,255,255,.02));}
+.inv-card.legend{border-left-color:#ffd24a; background:linear-gradient(90deg, rgba(255,210,74,.13), rgba(255,255,255,.02));}
+.inv-card.legend.eq{border-color:#ffd24a; box-shadow:0 0 0 1px rgba(255,210,74,.45) inset, 0 0 16px rgba(255,200,60,.28);}
+.legend-badge{display:inline-block; margin:2px 0 0; padding:2px 8px; border-radius:999px; border:1px solid #ffd24a; background:linear-gradient(90deg, rgba(255,190,40,.28), rgba(255,238,160,.18)); color:#fff3b0; font-family:Galmuri11, Pretendard, monospace; font-size:9.5px; line-height:1.5; white-space:nowrap; box-shadow:0 0 10px rgba(255,210,80,.28);}
+.legend-nosell{display:inline-block; margin:2px 0 0 4px; padding:2px 7px; border-radius:999px; border:1px solid #6b5520; background:rgba(20,14,6,.55); color:#ffcf8a; font-family:Galmuri11, Pretendard, monospace; font-size:9.5px; line-height:1.5; white-space:nowrap;}
+.legend-drop-line{margin-top:6px; padding:6px 8px; border-radius:8px; border:1px solid #ffd24a; background:linear-gradient(90deg, rgba(255,190,40,.16), rgba(60,30,0,.25)); color:#fff3b0; font-family:Galmuri11, Pretendard, monospace; font-size:10.5px; line-height:1.55; box-shadow:0 0 14px rgba(255,210,80,.18);}
+.legend-drop-line b{color:#ffe066;}
+.legend-set-line{margin-top:5px; padding:5px 8px; border-radius:8px; border:1px solid #6b5520; background:rgba(245,196,81,.07); font-size:10px; color:var(--text); line-height:1.5;}
+.legend-set-line .ls-prog{font-family:Galmuri11, Pretendard, monospace; color:#ffe066;}
+.legend-set-line .ls-off{color:var(--dim);}
+.legend-set-line.on{border-color:#ffd24a; background:linear-gradient(90deg, rgba(255,190,40,.18), rgba(245,196,81,.05)); box-shadow:0 0 14px rgba(255,210,80,.22);}
+.set-badge.legend-on{border-color:#ffd24a; color:#fff3b0; background:linear-gradient(90deg, rgba(255,190,40,.24), rgba(245,196,81,.08)); box-shadow:0 0 14px rgba(255,210,80,.32);}
+.test-btn.legend{border-color:#ffd24a; color:#fff3b0; background:linear-gradient(180deg, rgba(255,190,40,.28), rgba(120,70,10,.3)); box-shadow:0 0 12px rgba(255,210,80,.3);}
+/* v11: 레전드 드랍 황금 축하 오버레이 */
+#legendDropRoot{position:fixed; inset:0; z-index:90; display:none; align-items:center; justify-content:center; padding:14px; background:radial-gradient(circle at 50% 40%, rgba(120,80,10,.92), rgba(10,6,2,.96) 72%);}
+#legendDropRoot.open{display:flex;}
+.ld-box{position:relative; width:100%; max-width:340px; text-align:center; padding:18px 14px 14px; border-radius:14px; border:2px solid #ffd24a; background:linear-gradient(180deg,#3a2908,#140f06 70%,#0c0814); box-shadow:0 0 50px rgba(255,210,80,.55), 0 0 120px rgba(255,170,40,.35), 0 6px 0 #05030a; animation:ldPop .55s cubic-bezier(.2,1.4,.4,1) both; overflow:hidden;}
+@keyframes ldPop{0%{transform:scale(.55) rotate(-5deg); opacity:0; filter:brightness(2.6);} 65%{transform:scale(1.06) rotate(1.5deg); opacity:1;} 100%{transform:scale(1) rotate(0);}}
+.ld-rays{position:absolute; left:50%; top:40%; width:420px; height:420px; transform:translate(-50%,-50%); pointer-events:none; background:repeating-conic-gradient(from 0deg, rgba(255,224,120,.28) 0deg 8deg, rgba(255,224,120,0) 8deg 20deg); -webkit-mask-image:radial-gradient(circle, #000 0%, rgba(0,0,0,.55) 38%, transparent 68%); mask-image:radial-gradient(circle, #000 0%, rgba(0,0,0,.55) 38%, transparent 68%); animation:ldSpin 9s linear infinite;}
+@keyframes ldSpin{to{transform:translate(-50%,-50%) rotate(360deg);}}
+.ld-kicker{position:relative; font-family:Galmuri11, Pretendard, monospace; font-size:10.5px; letter-spacing:.16em; color:#ffd24a;}
+.ld-icon{position:relative; font-size:56px; line-height:1.1; filter:drop-shadow(0 0 18px rgba(255,220,100,.95)); animation:ldFloat 2.2s ease-in-out infinite;}
+@keyframes ldFloat{0%,100%{transform:translateY(0);} 50%{transform:translateY(-5px);}}
+.ld-name{position:relative; font-family:Galmuri11, Pretendard, monospace; font-size:17px; color:#fff6cc; text-shadow:0 0 14px #ffd24a, 0 0 30px rgba(255,170,40,.7); line-height:1.3;}
+.ld-sub{position:relative; margin-top:4px; font-size:11px; color:#ffe9a8;}
+.ld-stats{position:relative; margin:9px 0 8px; display:flex; flex-wrap:wrap; gap:4px; justify-content:center;}
+.ld-stats span{font-family:Galmuri11, Pretendard, monospace; font-size:10px; padding:2px 7px; border-radius:5px; border:1px solid #6b5520; background:rgba(255,210,74,.1); color:#fff3b0;}
+.ld-note{position:relative; font-size:10px; color:#e8c27a; line-height:1.5; margin-bottom:10px;}
+.ld-box .btn{position:relative;}
 .growth-strip{border-color:#4a3a78; background:radial-gradient(120% 140% at 0% 0%, rgba(143,216,255,.10), rgba(16,12,36,.75) 60%), var(--grad-panel);}
 .gv-top{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
 .gv-lv{display:flex; align-items:baseline; gap:2px; font-family:Galmuri11, Pretendard, monospace; color:#ffe9a8;}
@@ -1214,6 +1245,7 @@ body.rot-stage.ui-narrow .skill-slot .sk-cdtext{font-size:13px;}
 <div id="levelUpFx" aria-hidden="true" data-act="closeLevelUp"></div>
 <div id="factionBanner" aria-hidden="true" data-act="hideFactionBanner"></div>
 <div id="gachaRoot" aria-hidden="true"></div>
+<div id="legendDropRoot" aria-hidden="true"></div>
 <div id="enhanceFx" aria-hidden="true"></div>
 
 <script src="net.js"></script>
@@ -1259,7 +1291,8 @@ const RARITY = {
   rare:      { name: '희귀', safe: 1, color: '#7dc6ff' },
   heroic:    { name: '영웅', safe: 1, color: '#d0a6ff' },
   legendary: { name: '전설', safe: 1, color: '#ffb545' },
-  mythic:    { name: '신화', safe: 1, color: '#ff7ad1' }   /* v10: 최상위 신화 등급 */
+  mythic:    { name: '신화', safe: 1, color: '#ff7ad1' },  /* v10: 최상위 신화 등급 */
+  legend:    { name: '레전드', safe: 1, color: '#ffe066' }  /* v11: +4 오어 0.001% 전용 최상위 등급 (상점 미판매 · 판매 불가) */
 };
 
 const BOWS = [
@@ -1293,9 +1326,17 @@ const SETS = {
   celestial: { id: 'celestial', name: '천상 세트', short: '천상', color: '#ffb545',
     bonuses: [ { n: 2, key: 'atk', pct: .10, label: '공격력 +10%' }, { n: 4, key: 'hp', pct: .15, label: 'HP +15%' }, { n: 5, key: 'crit', pct: .08, label: '치명타 +8%' } ] },
   riftlord: { id: 'riftlord', name: '균열의 지배자 세트', short: '균열의 지배자', color: '#ff7ad1',
-    bonuses: [ { n: 2, key: 'atk', pct: .15, label: '공격력 +15%' }, { n: 4, key: 'hp', pct: .20, label: 'HP +20%' }, { n: 5, key: 'dmg', pct: .15, label: '모든 피해 +15%' } ] }
+    bonuses: [ { n: 2, key: 'atk', pct: .15, label: '공격력 +15%' }, { n: 4, key: 'hp', pct: .20, label: 'HP +20%' }, { n: 5, key: 'dmg', pct: .15, label: '모든 피해 +15%' } ] },
+  /* v11: +4 오어 0.001% 전용 레전드 세트 — 상점 미판매·판매 불가 · 5부위 모두 착용 시 각성 */
+  originrift: { id: 'originrift', name: '원초의 균열 레전드 세트', short: '원초의 균열', color: '#ffd24a', legendOnly: true,
+    awakening: '원초의 균열 각성 ✨',
+    bonuses: [
+      { n: 2, key: 'atk', pct: .18, label: '공격력 +18%' }, { n: 2, key: 'acc', pct: .08, label: '명중 +8%' },
+      { n: 4, key: 'hp', pct: .25, label: '최대 HP +25%' }, { n: 4, key: 'dodge', pct: .10, label: '회피 +10%' }, { n: 4, key: 'block', pct: .08, label: '방패블럭 +8%' },
+      { n: 5, key: 'dmg', pct: .25, label: '최종 피해 +25%' }, { n: 5, key: 'crit', pct: .15, label: '치명타 +15%' }, { n: 5, key: 'cdr', pct: .15, label: '모든 스킬 쿨다운 -15%' }
+    ] }
 };
-const SET_TIER = { normal: 'guardian', rare: 'gale', heroic: 'luminary', legendary: 'celestial', mythic: 'riftlord' };
+const SET_TIER = { normal: 'guardian', rare: 'gale', heroic: 'luminary', legendary: 'celestial', mythic: 'riftlord', legend: 'originrift' };
 /* 무기(활) — 기존 6종 유지 + 신화 활 추가 */
 const ITEMS = [
   { id: 'apprentice', slot: 'bow', name: '견습 천사·악마 활', rarity: 'normal', set: 'guardian', icon: '🏹', price: 0, stats: { atk: 65 }, desc: '효과 없음 — 입문 기본 활' },
@@ -1328,9 +1369,18 @@ const ITEMS = [
   { id: 'shield', slot: 'shield', name: '황동 강철 방패', rarity: 'rare', set: 'gale', icon: '🔰', price: 1000, stats: { block: .06, defense: .03, blockPen: .01 }, desc: '기본 지급 방패 — 방패블럭 +6% · 피해 감소 +3% · 블럭관통 +1%' },
   { id: 'shd_t3', slot: 'shield', name: '성광의 대형 방패', rarity: 'heroic', set: 'luminary', icon: '🔰', price: 2600, stats: { block: .10, defense: .05, blockPen: .03 }, desc: '방패블럭 +10% · 피해 감소 +5% · 블럭관통 +3%' },
   { id: 'shd_t4', slot: 'shield', name: '천상의 성채 방패', rarity: 'legendary', set: 'celestial', icon: '🔰', price: 7500, stats: { block: .14, defense: .08, blockPen: .05, maxHp: 150 }, desc: '방패블럭 +14% · 피해 감소 +8% · 블럭관통 +5% · HP +150' },
-  { id: 'shd_t5', slot: 'shield', name: '균열의 지배자 방패', rarity: 'mythic', set: 'riftlord', icon: '🔰', price: 0, priceDia: 190, stats: { block: .19, defense: .12, blockPen: .08, maxHp: 260 }, desc: '방패블럭 +19% · 피해 감소 +12% · 블럭관통 +8% · HP +260' }
+  { id: 'shd_t5', slot: 'shield', name: '균열의 지배자 방패', rarity: 'mythic', set: 'riftlord', icon: '🔰', price: 0, priceDia: 190, stats: { block: .19, defense: .12, blockPen: .08, maxHp: 260 }, desc: '방패블럭 +19% · 피해 감소 +12% · 블럭관통 +8% · HP +260' },
+  /* ── v11: +4 오어 0.001% 전용 레전드 5부위 (상점 미판매 · 판매 불가 · 풀세트 각성) ── */
+  { id: 'lgd_bow', slot: 'bow', name: '원초의 균열 · 레퀴엠 보우', rarity: 'legend', set: 'originrift', icon: '🏹', price: 0, priceDia: 0, shopExcluded: true, nonSellable: true, legendOnly: true, stats: { atk: 138, crit: .08, dmgBonus: .06, aspd: .06 }, desc: '공격력 +138 · 치명타 +8% · 피해 보너스 +6% · 공격속도 +6% — +4 오어 전용 · 상점 판매 불가' },
+  { id: 'lgd_armor', slot: 'armor', name: '원초의 균열 갑주', rarity: 'legend', set: 'originrift', icon: '🛡', price: 0, priceDia: 0, shopExcluded: true, nonSellable: true, legendOnly: true, stats: { maxHp: 1180, defense: .25, block: .08, dodge: .03 }, desc: 'HP +1180 · 피해 감소 +25% · 방패블럭 +8% · 회피 +3% — +4 오어 전용 · 상점 판매 불가' },
+  { id: 'lgd_gloves', slot: 'gloves', name: '원초의 균열 건틀릿', rarity: 'legend', set: 'originrift', icon: '🧤', price: 0, priceDia: 0, shopExcluded: true, nonSellable: true, legendOnly: true, stats: { atk: 52, acc: .20, crit: .08, blockPen: .05 }, desc: '공격력 +52 · 명중 +20% · 치명타 +8% · 블럭관통 +5% — +4 오어 전용 · 상점 판매 불가' },
+  { id: 'lgd_boots', slot: 'boots', name: '원초의 균열 장화', rarity: 'legend', set: 'originrift', icon: '🥾', price: 0, priceDia: 0, shopExcluded: true, nonSellable: true, legendOnly: true, stats: { dodge: .17, spd: .20, maxHp: 300 }, desc: '회피 +17% · 이동속도 +20% · HP +300 — +4 오어 전용 · 상점 판매 불가' },
+  { id: 'lgd_shield', slot: 'shield', name: '원초의 균열 방패', rarity: 'legend', set: 'originrift', icon: '🔰', price: 0, priceDia: 0, shopExcluded: true, nonSellable: true, legendOnly: true, stats: { block: .24, defense: .16, blockPen: .10, maxHp: 380 }, desc: '방패블럭 +24% · 피해 감소 +16% · 블럭관통 +10% · HP +380 — +4 오어 전용 · 상점 판매 불가' }
 ];
 const ITEM_BY_ID = Object.fromEntries(ITEMS.map(it => [it.id, it]));
+const LEGEND_ITEM_IDS = ['lgd_bow', 'lgd_armor', 'lgd_gloves', 'lgd_boots', 'lgd_shield'];
+const LEGEND_SET_ID = 'originrift';
+const SHOP_ITEMS_COUNT = ITEMS.filter(it => !it.shopExcluded).length;
 /* 미장착 시 기본 지급 나무활 — 스탯 보너스 0, 발사 모션은 정상 작동 */
 const WOODEN_BOW = { id: 'wooden', slot: 'bow', name: '나무 활 (기본 지급)', rarity: 'normal', set: null, icon: '🏹', price: 0, stats: { atk: 65 }, desc: '스탯 보너스 없음 — 활을 해제하면 전투에서 자동 지급됩니다' };
 /* 기존 세이브의 기본 장비 → v10 아이템 id */
@@ -1417,7 +1467,10 @@ function milestoneDefs() {
     { id: 'm_lv5',     name: 'Lv.5 달성',           desc: '캐릭터 레벨 5 도달',               gold: 1000, dia: 20,  done: () => state.level >= 5 },
     { id: 'm_lv10',    name: 'Lv.10 달성',          desc: '캐릭터 레벨 10 도달',              gold: 2000, dia: 50,  done: () => state.level >= 10 },
     { id: 'm_minewin', name: '첫 광산전 승리',       desc: '광산전(전쟁 모드)에서 승리',        gold: 1200, dia: 0,   ticket: 1, done: () => state.warWinsAsPlayer >= 1 },
-    { id: 'm_equipmyth', name: '신화 장비 장착',     desc: '신화 등급 장비를 1개 이상 장착',     gold: 0,    dia: 60,  done: () => SLOT_IDS.some(sl => { const it = getEquipped(sl); return it && itemTierOf(it) === 'mythic'; }) }
+    { id: 'm_equipmyth', name: '신화 장비 장착',     desc: '신화 등급 장비를 1개 이상 장착',     gold: 0,    dia: 60,  done: () => SLOT_IDS.some(sl => { const it = getEquipped(sl); return it && itemTierOf(it) === 'mythic'; }) },
+    /* v11: +4 오어 0.001% 레전드 세트 업적 */
+    { id: 'm_legend1', name: '원초의 전설 획득',     desc: '+4 오어 0.001% 레전드 장비 획득',    gold: 0,    dia: 200, done: () => !!state.flags.legend1 },
+    { id: 'm_legend5', name: '레전드 5부위 풀세트',   desc: '원초의 균열 레전드 5부위 모두 착용',  gold: 0,    dia: 500, done: () => !!state.flags.legend5 }
   ];
 }
 function refreshMilestones() {
@@ -1435,6 +1488,8 @@ function refreshMilestones() {
   if (maxEnh >= 3) setF('enh3');
   if (maxEnh >= 4) setF('enh4');
   if (maxEnh >= 5) setF('enh5');
+  if (state.inventory.some(it => itemTierOf(it) === 'legend')) setF('legend1');
+  if ((counts[LEGEND_SET_ID] || 0) >= 5) setF('legend5');
   if (changed) lsSet('flags', state.flags);
   return changed;
 }
@@ -1460,6 +1515,9 @@ function activeSetInfo() {
   }
   return out;
 }
+/* v11: 원초의 균열 레전드 세트 진행도 — 1부위라도 해제하면 즉시 5/5 각성 효과가 꺼진다 */
+function legendEquippedCount() { return (equippedSetCounts()[LEGEND_SET_ID] || 0); }
+function legendFullActive() { try { return legendEquippedCount() >= 5; } catch (e) { return false; } }
 function applySetBonuses(s, counts) {
   for (const sid of Object.keys(SETS)) {
     const c = counts[sid] || 0; if (c < 2) continue;
@@ -1473,6 +1531,9 @@ function applySetBonuses(s, counts) {
       else if (b.key === 'spd') s.spd = Math.round(s.spd * (1 + b.pct) * 100) / 100;
       else if (b.key === 'def') s.defense += b.pct;
       else if (b.key === 'dmg') s.dmgBonus += b.pct;
+      else if (b.key === 'acc') s.acc += b.pct;
+      else if (b.key === 'block') s.block += b.pct;
+      else if (b.key === 'cdr') s.cdr = Math.min(.6, (s.cdr || 0) + b.pct);
     }
   }
 }
@@ -2343,9 +2404,9 @@ function computePlayerStats(withWar) {
     dodge: race.dodge, crit: race.crit, acc: race.acc,
     block: race.block, blockPen: race.blockPen, stun: race.stun,
     defense: race.defense, skillBonus: race.skillBonus,
-    dmgBonus: 0, lifesteal: 0,
+    dmgBonus: 0, lifesteal: 0, cdr: 0,
     fireIntervalMult: bowDef.id === 'feather' ? .86 : (bowDef.id === 'riftbow' ? .92 : 1),
-    warMod: 0, setList: [], lv: state.level || 1
+    warMod: 0, setList: [], lv: state.level || 1, legendPieces: 0
   };
   /* v10: 장착 중인 5부위 개별 아이템 스탯 + 각인석 */
   for (const slot of SLOT_IDS) {
@@ -2384,6 +2445,7 @@ function computePlayerStats(withWar) {
   /* v10: 세트 보너스 (2/4/5피스) */
   const counts = equippedSetCounts();
   applySetBonuses(s, counts);
+  s.legendPieces = counts[LEGEND_SET_ID] || 0;
   for (const sid of Object.keys(SETS)) if ((counts[sid] || 0) >= 2) s.setList.push({ id: sid, pieces: counts[sid] });
   s.maxHp = Math.round(s.maxHp);
   s.atk = Math.round(s.atk * 100) / 100;
@@ -2469,7 +2531,8 @@ function statTiles(s, isWar) {
     ['블럭관통', pct(s.blockPen), ''],
     ['스턴', pct(s.stun), ''],
     ['방어(피해감소)', pct(s.defense), ''],
-    ['데미지 보너스', pct(s.dmgBonus), '']
+    ['데미지 보너스', pct(s.dmgBonus), ''],
+    ['스킬 쿨감', pct(s.cdr || 0), '']
   ];
   if (isWar) tiles.push(['전쟁 보정', (mod > 0 ? '+' : '') + Math.round(mod * 100) + '%', cls]);
   tiles.push(['🎨 스킨 버프', skinBuffText(equippedSkinDef(state.race)), 'skin']);
@@ -2845,6 +2908,14 @@ const REFINE_GEM_WEIGHTS = {
   4: [[1, .45], [2, .508], [3, .034], [4, .008]]
 };
 const REFINE_MAX_BATCH = 1;
+/* v11: +4 오어 전용 레전드 장비 드랍 — 정확히 0.001% (1 / 100,000), +4 오어에서만 판정 (1~3 오어는 0%) */
+const LEGEND_DROP_P = 0.00001;
+const LEGEND_DROP_ONLY_TIER = 4;
+function rollLegendDrop(tier) {
+  if (tier !== LEGEND_DROP_ONLY_TIER) return null;
+  if (Math.random() >= LEGEND_DROP_P) return null;
+  return LEGEND_ITEM_IDS[Math.floor(Math.random() * LEGEND_ITEM_IDS.length)];
+}
 function rollRefineGemTier(tier) {
   const ws = REFINE_GEM_WEIGHTS[tier] || REFINE_GEM_WEIGHTS[1];
   let total = 0; for (const [, w] of ws) total += w;
@@ -2918,7 +2989,7 @@ function refineCardHtml(t) {
   return `<div class="refine-card t${t}" data-tier="${t}">
     <div class="rc-left">
       <span class="ore-ico t${t}">◆</span>
-      <div><b>${info.name} <em>+${t}</em></b><small>${info.source}</small><small>${info.bonus}</small></div>
+      <div><b>${info.name} <em>+${t}</em></b><small>${info.source}</small><small>${info.bonus}</small>${t === LEGEND_DROP_ONLY_TIER ? `<small style="color:#ffe066">🌟 레전드 전용 장비 (5부위 랜덤): ${fmtPct(LEGEND_DROP_P, 3)} · 상점 판매 불가 / 풀세트 효과</small>` : ''}</div>
     </div>
     <div class="rc-right">
       <span class="rc-count">×${state.ores[t]}</span>
@@ -2941,9 +3012,12 @@ function refineOddsTableHtml() {
       return `<span class="ro-cell g${g} ${p ? '' : 'zero'}">T${g} ${GEMS[g].name} <b>${fmtPct(p, 2)}</b></span>`;
     }).join('');
     const art = artemisChanceForOre(t);
+    const legendRow = t === LEGEND_DROP_ONLY_TIER
+      ? `<div class="legend-drop-line">🌟 레전드 전용 장비 (5부위 랜덤): <b>${fmtPct(LEGEND_DROP_P, 3)}</b> · 상점 판매 불가 / 풀세트 효과<br><span style="color:#e8c27a">+4 오어 정제에서만 별도 판정 · 원초의 균열 레전드 세트 5부위 중 1종 · 1/100,000</span></div>`
+      : '';
     return `<div class="ro-row">
         <div class="ro-head"><b>◆ 오어 +${t} ${ORE_INFO[t].name}</b><span>꽝(광재) <b>${fmtPct(empty, 0)}</b> · 성공 <b>${fmtPct(1 - empty, 0)}</b> · 1개 75% / 2개 25% · 각인석 <b>${fmtPct(refineTalicOverall(t), 2)}</b>${art > 0 ? ' · 전설 활 <b>' + fmtPct(art, 2) + '</b>' : ''}</span></div>
-        <div class="ro-cells">${cells}</div>
+        <div class="ro-cells">${cells}</div>${legendRow}
       </div>`;
   }).join('')}</div>`;
 }
@@ -2957,10 +3031,11 @@ function renderRefinery(pop) {
       ${autoMinePanelHtml()}
     </div>
     <div class="panel">
-      <div class="panel-title">💎 오어 정제소 <small>정제 1회 = 오어 1개 소모 · 꽝 62~78% · 성공 시 1~2개 하드 캡</small></div>
+      <div class="panel-title">💎 오어 정제소 <small>정제 1회 = 오어 1개 소모 · 꽝 62~78% · 성공 시 1~2개 하드 캡 · +4 오어 🌟 레전드 0.001%</small></div>
       <div class="ore-row">${[1, 2, 3, 4].map(t => `<div class="ore-tile t${t}" data-tier="${t}"><span class="ot-name">오어 +${t}</span><span class="ot-num">${state.ores[t]}</span></div>`).join('')}</div>
       <div class="buff-note">현재 오어 획득 배율: 보상 ${state.rewardMult}× · 전쟁 보정 ${RACES[state.race].short}족 ${m.label} (<b>×${oreM}</b>) · 각인석 확률 ${fmtPct(refineTalicOverall(1), 2)}(+1) → ${fmtPct(refineTalicOverall(4), 2)}(+4)</div>
       <div class="buff-note">⏳ 꽝(광재) 확률: +1 <b>78%</b> · +2 <b>72%</b> · +3 <b>66%</b> · +4 <b>62%</b> — 성공해도 보석·각인석 포함 <b>1개(75%) 또는 2개(25%)</b>만 나오며 3개 이상은 절대 나오지 않습니다. (일괄 가공 없음)</div>
+      <div class="legend-drop-line">🌟 레전드 전용 장비 (5부위 랜덤): <b>${fmtPct(LEGEND_DROP_P, 3)}</b> · 상점 판매 불가 / 풀세트 효과 — <b>+4 오어 정제에서만</b> 별도 판정 (1/100,000 · 「원초의 균열 레전드 세트」)</div>
       ${state.revengeBuff ? '<div class="buff-note">⚡ 복수 버프: 다음 빈 정제 1회를 자동 재판정합니다.</div>' : ''}
       <div class="refine-list">${[1, 2, 3, 4].map(t => refineCardHtml(t)).join('')}</div>
       <div class="sub-title">📊 정제 확률표 <small>오어 1개당 실제 확률 · 소수점 2자리 · 보석+각인석 합산 최대 2개</small></div>
@@ -2991,6 +3066,10 @@ function doRefine(tier, times) {
     state.revengeBuff = false; lsSet('revengeBuff', false);
     if (res.empty) { usedRevenge = true; res = rollRefineDrops(tier); }   // 복수 버프: 빈 정제 1회 재판정
   }
+  /* v11: +4 오어에서만 0.001% 확률로 원초의 균열 레전드 장비 1종(5부위 랜덤) 추가 드랍 — 상점 판매 불가 */
+  const legendDropId = rollLegendDrop(tier);
+  let gotLegend = null;
+  if (legendDropId) gotLegend = addItemInstance(legendDropId);
   for (const d of res.drops) {
     if (d.kind === 'gem') gotGems[d.tier]++;
     else if (d.kind === 'talic') gotTalics[d.id] = (gotTalics[d.id] || 0) + 1;
@@ -3004,18 +3083,50 @@ function doRefine(tier, times) {
   for (let g = 1; g <= 4; g++) if (gotGems[g]) chips.push({ cls: 'gem' + g, text: `T${g} ${GEMS[g].name} ×${gotGems[g]}` });
   for (const t in gotTalics) chips.push({ cls: 'talic', text: `${TALICS[t].name} ×${gotTalics[t]}` });
   for (const b of gotBows) chips.push({ cls: 'legend', text: `✦ ${BOW_BY_ID[b].name} 획득!` });
+  if (gotLegend) {
+    const ldef = itemDef(gotLegend.itemId);
+    chips.push({ cls: 'legend', text: `🌟 ${ldef.name} 획득! (레전드 · +4 오어 전용 · 상점 판매 불가)` });
+    refreshMilestones();
+  }
   if (res.empty) chips.push({ cls: 'muted', text: `광재 ×1 (꽝 — ${fmtPct(REFINE_EMPTY[tier], 0)})` });
   else chips.push({ cls: 'muted', text: `총 ${res.drops.length}개 획득 (최대 2개 하드 캡)` });
-  lastRefine = { tier, times, chips, usedRevenge, empty: res.empty, dropCount: res.drops.length };
+  lastRefine = { tier, times, chips, usedRevenge, empty: res.empty, dropCount: res.drops.length, legendId: legendDropId || null };
   try { bumpDailyMission('refines'); } catch (e) {}
   try { gainExp(5, { quiet: true, noToast: true, noCp: true, noSfx: true }); } catch (e) {}
   const anyDrop = Object.keys(gotTalics).length > 0 || Object.values(gotGems).some(v => v > 0);
-  sfx(gotBows.length || anyDrop ? 'enhance' : 'refine');
-  if (gotBows.length) refineToast('전설 활 획득! ' + BOW_BY_ID[gotBows[0]].name, 'gold');
+  sfx(gotLegend ? 'jackpot' : (gotBows.length || anyDrop ? 'enhance' : 'refine'));
+  if (gotLegend) showLegendDropOverlay(gotLegend);
+  else if (gotBows.length) refineToast('전설 활 획득! ' + BOW_BY_ID[gotBows[0]].name, 'gold');
   else if (res.empty) refineToast(`💨 정제 결과: 광재 (꽝) — 오어 +${tier} 소모`, '');
   else refineToast(`✨ 정제 성공! 총 ${res.drops.length}개 획득 — ${chips.filter(c => c.cls !== 'muted').map(c => c.text).join(' · ')}`, 'good');
   renderRefinery(true);
   updateHeader();
+  if (gotLegend) { try { renderGear(); } catch (e) {} }
+}
+/* v11: 레전드 드랍 황금빛 풀스크린 축하 연출 + 인벤토리 자동 추가 */
+function showLegendDropOverlay(inst) {
+  const root = document.getElementById('legendDropRoot'); if (!root) return;
+  const d = itemDef(inst.itemId); if (!d) return;
+  const lines = itemStatLines(d).map(l => `<span>${esc(l.text)}</span>`).join('');
+  const set = SETS[d.set];
+  root.innerHTML = `<div class="ld-box">
+    <div class="ld-rays"></div>
+    <div class="ld-kicker">✦ 0.001% ✦ +4 오어 전용 레전드 드랍 ✦</div>
+    <div class="ld-icon">${d.icon}</div>
+    <div class="ld-name">${esc(d.name)}</div>
+    <div class="ld-sub"><span class="rar legend">레전드</span> · ${SLOT_LABEL[d.slot]} · 🌟 원초의 균열 레전드 세트 · 🔒 상점 판매 불가</div>
+    <div class="ld-stats">${lines}</div>
+    <div class="ld-note">5부위 모두 착용 시 「${set ? set.awakening : '원초의 균열 각성 ✨'}」 — 최종 피해 +25% · 치명타 +15% · 모든 스킬 쿨다운 -15%<br>이 장비는 상점에서 판매하지 않으며 되팔기도 불가합니다.</div>
+    <button class="btn primary" data-act="legendClose">확인 — 인벤토리에 보관됨</button>
+  </div>`;
+  root.classList.add('open'); root.setAttribute('aria-hidden', 'false');
+  try { sfx('jackpot'); } catch (e) {}
+  try { if (navigator.vibrate) navigator.vibrate(120); } catch (e) {}
+}
+function closeLegendDrop() {
+  const root = document.getElementById('legendDropRoot'); if (!root) return;
+  root.classList.remove('open'); root.innerHTML = ''; root.setAttribute('aria-hidden', 'true');
+  updateHeader(); refreshPanel();
 }
 
 /* =====================================================================
@@ -3260,10 +3371,14 @@ function growthStripHtml() {
   const lv = state.level || 1, need = expNeed(lv), exp = state.exp || 0;
   const pctW = Math.min(100, Math.round(exp / need * 100));
   const cp = currentCP();
-  const sets = activeSetInfo();
+  const sets = activeSetInfo().filter(s => s.set.id !== LEGEND_SET_ID);
   const setBadge = sets.length
     ? `<span class="set-badge on">✨ 세트 발동 중 — ${sets.map(s => `${s.set.name} ${s.pieces}피스 (${s.active.map(b => b.label).join(' · ')})`).join(' / ')}</span>`
     : `<span class="set-badge">세트: 같은 세트 2 / 4 / 5피스 장착 시 발동</span>`;
+  const lgdN = legendEquippedCount();
+  const lgdSet = SETS[LEGEND_SET_ID];
+  const lgdAct = lgdSet.bonuses.filter(b => lgdN >= b.n);
+  const legendBadge = `<span class="set-badge ${lgdN >= 5 ? 'legend-on' : (lgdN >= 2 ? 'on' : '')}" style="margin-left:4px">🌟 레전드 ${lgdN}/5${lgdN >= 5 ? ` — ${lgdSet.awakening} (${lgdAct.map(b => b.label).join(' · ')})` : (lgdAct.length ? ` — ${lgdAct.map(b => b.label).join(' · ')}` : ' — 원초의 균열 세트')}</span>`;
   const pt = state.statPoints > 0 ? `<span class="pt-badge">스탯 포인트 +${state.statPoints} pt</span>` : '';
   return `<div class="panel growth-strip">
     <div class="gv-top">
@@ -3273,7 +3388,7 @@ function growthStripHtml() {
     </div>
     <div class="exp-bar"><i style="width:${pctW}%"></i></div>
     <div class="gv-sub"><span>EXP ${fmtDia(exp)} / ${fmtDia(need)}</span>${pt}</div>
-    <div class="gv-sets">${setBadge}</div>
+    <div class="gv-sets">${setBadge}${legendBadge}</div>
     ${factionMiniHtml()}
   </div>`;
 }
@@ -3368,11 +3483,14 @@ function invCardHtml(it) {
     ? `<span class="cp-eq">장착 중 · CP 반영</span>`
     : `<span class="cp-delta ${cpDelta > 0 ? 'up' : (cpDelta < 0 ? 'down' : '')}">장착 시 CP ${cpDelta > 0 ? '+' : ''}${fmtDia(cpDelta)} ${cpDelta > 0 ? '▲' : (cpDelta < 0 ? '▼' : '')}</span>`;
   const gl = lv >= 5 ? ' glow5' : (lv === 4 ? ' glow4' : '');
+  const legendBadges = d.rarity === 'legend'
+    ? `<span class="legend-badge">🌟 레전드 · +4 오어 전용</span><span class="legend-nosell">🔒 상점 판매 불가</span>`
+    : '';
   return `<div class="inv-card ${d.rarity} ${eq ? 'eq' : ''}${gl}">
     <div class="ic-top">
       <span class="ic-ico">${d.icon}</span>
       <div class="ic-name"><b>${esc(d.name)}${lv ? ` <em class="ic-lv">+${lv}</em>` : ''}</b>
-        <small>${SLOT_LABEL[it.slot]} · <span class="rar ${d.rarity}">${RARITY[d.rarity].name}</span>${set ? ` · <span style="color:${set.color}">${set.name}</span>` : ''}</small></div>
+        <small>${SLOT_LABEL[it.slot]} · <span class="rar ${d.rarity}">${RARITY[d.rarity].name}</span>${set ? ` · <span style="color:${set.color}">${set.name}</span>` : ''}</small>${legendBadges}</div>
       ${eq ? '<span class="ic-eq">장착 중</span>' : ''}
     </div>
     <div class="ic-stats">${cmp || '<span class="st-line">기본 스탯 없음</span>'}</div>
@@ -3389,7 +3507,7 @@ function invCardHtml(it) {
   </div>`;
 }
 function sortedInventory(filter) {
-  const order = { mythic: 0, legendary: 1, heroic: 2, rare: 3, normal: 4 };
+  const order = { legend: 0, mythic: 1, legendary: 2, heroic: 3, rare: 4, normal: 5 };
   return state.inventory
     .filter(it => !filter || filter === 'all' || it.slot === filter)
     .slice()
@@ -3407,11 +3525,22 @@ function growthPanelHtml() {
   const lv = state.level || 1, need = expNeed(lv), exp = state.exp || 0;
   const pctW = Math.min(100, Math.round(exp / need * 100));
   const cp = currentCP();
-  const sets = activeSetInfo();
+  const sets = activeSetInfo().filter(s => s.set.id !== LEGEND_SET_ID);
   const al = state.allocatedStats || {};
   const setLines = sets.length
     ? sets.map(s => `<div class="set-line on"><b style="color:${s.set.color}">✨ ${s.set.name} ${s.pieces}피스</b><span>${s.active.map(b => b.label).join(' · ')}${s.next ? ` · 다음 ${s.next.n}피스: ${s.next.label}` : ' · 풀 세트 완성!'}</span></div>`).join('')
-    : `<div class="set-line"><span>같은 세트 장비를 2 / 4 / 5피스 착용하면 세트 보너스가 발동합니다. (예: 수호자 · 질풍 · 성광 · 천상 · 균열의 지배자 세트)</span></div>`;
+    : `<div class="set-line"><span>같은 세트 장비를 2 / 4 / 5피스 착용하면 세트 보너스가 발동합니다. (예: 수호자 · 질풍 · 성광 · 천상 · 균열의 지배자 · 원초의 균열 레전드 세트)</span></div>`;
+  const lgdN = legendEquippedCount();
+  const lgdSet = SETS[LEGEND_SET_ID];
+  const lgdOn = lgdN >= 5;
+  const lgdAct = lgdSet.bonuses.filter(b => lgdN >= b.n);
+  const lgdNext = lgdSet.bonuses.find(b => lgdN < b.n);
+  const legendLine = `<div class="legend-set-line ${lgdOn ? 'on' : ''}" id="legendSetLine">
+      <span class="ls-prog" style="color:#ffe066">🌟 원초의 균열 레전드 세트 <b>${lgdN}/5</b></span>
+      ${lgdOn
+        ? `<span> — ${lgdSet.awakening} 발동! ${lgdAct.map(b => b.label).join(' · ')}</span>`
+        : `<span class="ls-off"> — ${lgdAct.length ? lgdAct.map(b => b.label).join(' · ') + ' 활성' : '세트 효과 대기'}${lgdNext ? ` · 다음 ${lgdNext.n}부위: ${lgdNext.label}` : ''}</span><span class="ls-off"> · 5부위 모두 착용 시 「${lgdSet.awakening}」 · 1부위라도 해제하면 즉시 꺼짐 · 상점 판매 불가</span>`}
+    </div>`;
   const allocRows = STAT_ALLOC_DEFS.map(d => `<div class="pt-row">
       <div class="pt-info"><b>${d.icon} ${d.name}${(al[d.id] || 0) ? ` <em>${allocEffectText(d.id, al[d.id])}</em>` : ''}</b><small>${d.desc} · 투자 ${al[d.id] || 0} pt</small></div>
       <div class="pt-btns"><button class="btn small" data-act="allocStat" data-stat="${d.id}" data-n="1" ${state.statPoints < 1 ? 'disabled' : ''}>+1</button><button class="btn small" data-act="allocStat" data-stat="${d.id}" data-n="5" ${state.statPoints < 1 ? 'disabled' : ''}>+5</button></div>
@@ -3424,7 +3553,7 @@ function growthPanelHtml() {
     </div>
     <div class="exp-bar"><i style="width:${pctW}%"></i></div>
     <div class="gv-sub"><span>다음 레벨까지 ${fmtDia(Math.max(0, need - exp))} EXP</span><span>레벨업 시 스탯 포인트 +3 pt · 자동 능력치 상승</span></div>
-    <div class="gv-sets">${setLines}</div>
+    <div class="gv-sets">${setLines}${legendLine}</div>
     <div class="skin-buff-line">🎨 장착 스킨 <b>${esc(equippedSkinDef(state.race).name)}</b> ${skinBuffBadgeHtml(equippedSkinDef(state.race))}<small>스킨을 바꾸면 회피·명중·CP에 즉시 반영됩니다</small></div>
     <div class="sub-title">자유 스탯 포인트 투자 <small>보유 ${state.statPoints} pt · +1 / +5 단위</small></div>
     ${allocRows}
@@ -3546,6 +3675,22 @@ function testGrantGear() {
   updateHeader(); renderSettings(); renderGear();
   if (currentTab === 'battle' && !G) renderLobby();
 }
+/* v11: 테스트 전용 — +4 오어 0.001% 레전드 5부위 지급 + 장착 (본편 드랍률은 그대로) */
+function testGrantLegendGear() {
+  const before = currentCP();
+  let n = 0;
+  for (const id of LEGEND_ITEM_IDS) {
+    const def = itemDef(id); if (!def) continue;
+    const inst = addItemInstance(id);
+    if (inst) { state.equipped[inst.slot] = inst.uid; n++; }
+  }
+  saveInventory(); refreshMilestones();
+  sfx('jackpot');
+  cpAfterChange(before, '레전드 세트 지급');
+  toast(`🌟🧪 원초의 균열 레전드 5부위(상점 미판매·판매 불가) 지급 + 장착 완료! ${legendFullActive() ? '5/5 「원초의 균열 각성 ✨」 발동!' : ''}`, 'gold');
+  updateHeader(); renderSettings(); renderGear();
+  if (currentTab === 'battle' && !G) renderLobby();
+}
 function renderSettings() {
   const root = document.getElementById('settingsRoot');
   if (!root) return;
@@ -3595,6 +3740,7 @@ function renderSettings() {
         <button class="btn test-btn glow5" data-act="testGlow5">💜 전 부위 +5 신화 발광 세팅</button>
         <button class="btn test-btn" data-act="testExp">📈 테스트 EXP +500 (레벨업 체험)</button>
         <button class="btn test-btn" data-act="testGear">🎁 질풍 세트 5부위(희귀) 지급 + 장착</button>
+        <button class="btn test-btn legend" data-act="testLegendGear">🌟 +4 오어 레전드 5부위 테스트 지급</button>
         <button class="btn test-btn" data-act="settleFaction">🏆 일일 종족 정산 즉시 실행 (+4 오어 해금 확인)</button>
       </div>
       <div class="hint-text">지급 내역: 💎 다이아 +500,000 · 🪙 골드 +10,000,000 · ◆ 오어 +1~+4 각 +100 · 💠 보석 T1~T4 각 +100 · 🔮 각인석 8종 각 +50 · 🛡 강화 보호권 +100</div>
@@ -3872,7 +4018,9 @@ function makeFighter(side, raceId, stats, x) {
   };
 }
 function setupSkills(f, deck, randomStart) {
-  f.skills = deck.map(id => ({ id, cd: randomStart ? 1.0 + Math.random() * 3.0 : 0, max: SKILL_BY_ID[id].cd }));
+  /* v11: 레전드 5세트 '모든 스킬 쿨다운 -15%' → f.stats.cdr 반영 (최대 -60%) */
+  const cdr = clamp((f.stats && f.stats.cdr) || 0, 0, .6);
+  f.skills = deck.map(id => { const max = Math.round(SKILL_BY_ID[id].cd * (1 - cdr) * 100) / 100; return { id, cd: randomStart ? 1.0 + Math.random() * 3.0 : 0, max }; });
 }
 function showOverlay(html) { const ov = document.getElementById('battleOverlay'); ov.innerHTML = html; ov.classList.remove('hidden'); }
 function hideOverlay() { const ov = document.getElementById('battleOverlay'); if (ov) { ov.innerHTML = ''; ov.classList.add('hidden'); } }
@@ -4407,7 +4555,7 @@ function castSkill(f, id) {
       for (let i = 0; i < 6; i++) addParticle({ type: 'mote', x: f.x + (Math.random() * 30 - 15), y: GROUND - 8 - Math.random() * 26, vx: 0, vy: -10, life: .6 + Math.random() * .3, color: '#bff4ff', size: 2 });
       break;
   }
-  entry.cd = sk.cd;
+  entry.cd = entry.max != null ? entry.max : sk.cd;
   f.anim.cast = 0.22;
   if (id !== 'shield') sfx('skill');
   try { skillCastFX(id, f, aim, foe); } catch (e) {}
@@ -5914,6 +6062,68 @@ function drawSpriteRect(img) {
   const h = SPRITE_H * SPRITE_DRAW_K, w = h * ar;
   return { w, h };
 }
+/* ===== v11: 원초의 균열 각성 ✨ — 레전드 5부위 풀세트 전용 황금 오라 ===== */
+function drawLegendAura(c, raceId, pal, t, pose, w, h, offX, offY, bodyRot, front) {
+  c.save();
+  c.translate(offX || 0, offY || 0); c.rotate(bodyRot || 0);
+  c.globalCompositeOperation = 'lighter';
+  if (!front) {
+    const cy = -2;
+    const pulse = .72 + .28 * Math.sin(t * 4.2);
+    const g = c.createRadialGradient(0, cy, 2, 0, cy, 46);
+    g.addColorStop(0, rgbaHex('#ffe9a0', .55 * pulse)); g.addColorStop(.45, rgbaHex('#ffc23a', .28 * pulse)); g.addColorStop(1, rgbaHex('#ff9a1e', 0));
+    c.fillStyle = g; c.beginPath(); c.ellipse(0, cy, 44, 13, 0, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = rgbaHex('#ffe066', .9 * pulse); c.lineWidth = 1.6; c.shadowColor = '#ffd24a'; c.shadowBlur = 10;
+    c.beginPath(); c.ellipse(0, cy, 34, 9.5, 0, 0, Math.PI * 2); c.stroke();
+    c.strokeStyle = rgbaHex('#fff6cc', .75 * pulse); c.lineWidth = 1.0;
+    c.setLineDash([5, 4]); c.lineDashOffset = -t * 22;
+    c.beginPath(); c.ellipse(0, cy, 25, 6.8, 0, 0, Math.PI * 2); c.stroke(); c.setLineDash([]);
+    for (let i = 0; i < 3; i++) {
+      const a = t * 1.7 + i * Math.PI * 2 / 3;
+      const rx = Math.cos(a) * 30, ry = cy + Math.sin(a) * 8.2;
+      c.shadowBlur = 0; c.fillStyle = rgbaHex('#fff3b0', .85);
+      c.beginPath(); c.moveTo(rx, ry - 4); c.lineTo(rx + 3, ry); c.lineTo(rx, ry + 4); c.lineTo(rx - 3, ry); c.closePath(); c.fill();
+    }
+    for (let i = 0; i < 8; i++) {
+      const ph = (t * .55 + i / 8) % 1;
+      const ax = Math.sin((i * 2.1) + t * 1.3) * (18 + (i % 3) * 6);
+      const ay = -6 - ph * 76;
+      c.globalAlpha = Math.sin(ph * Math.PI) * .8; c.shadowBlur = 0;
+      c.fillStyle = i % 2 ? '#fff3b0' : '#ffc23a';
+      c.beginPath(); c.arc(ax, ay, 1.5 + (1 - ph) * 1.6, 0, Math.PI * 2); c.fill();
+    }
+    c.globalAlpha = .55 + .25 * Math.sin(t * 3.1);
+    c.strokeStyle = rgbaHex('#ffd24a', .9); c.lineWidth = 2.0; c.shadowColor = '#ffcc33'; c.shadowBlur = 12;
+    const rr0 = Math.max(w || 60, 62) * .62;
+    c.beginPath(); c.ellipse(0, -(h || 66) * .52, rr0, rr0 * .9, 0, 0, Math.PI * 2); c.stroke();
+  } else {
+    const hh = h || 66, ww = w || 60;
+    const lg = c.createLinearGradient(0, -hh * 1.25, 0, 4);
+    lg.addColorStop(0, rgbaHex('#ffe9a0', 0)); lg.addColorStop(.55, rgbaHex('#ffe066', .16)); lg.addColorStop(1, rgbaHex('#ffb030', .05));
+    c.fillStyle = lg; c.beginPath(); c.moveTo(-ww * .5, 4); c.lineTo(-ww * .2, -hh * 1.25); c.lineTo(ww * .2, -hh * 1.25); c.lineTo(ww * .5, 4); c.closePath(); c.fill();
+    for (let i = 0; i < 6; i++) {
+      const ph = (t * .8 + i / 6) % 1;
+      const sx = Math.sin(t * 1.6 + i * 2.3) * ww * .55;
+      const sy = -hh * .2 - ph * hh * 1.05;
+      c.globalAlpha = (1 - ph) * .8;
+      c.fillStyle = '#fff6cc'; c.shadowColor = '#ffd24a'; c.shadowBlur = 8;
+      const r = 2.0 + (i % 2) * 1.4;
+      c.beginPath(); c.moveTo(sx, sy - r * 1.5); c.lineTo(sx + r * .5, sy); c.lineTo(sx, sy + r * 1.5); c.lineTo(sx - r * .5, sy); c.closePath(); c.fill();
+    }
+  }
+  c.restore();
+}
+function drawLegendAwakenLabel(c, x, yFeet, t) {
+  c.save();
+  c.font = '700 8.5px Galmuri11, Pretendard, monospace';
+  c.textAlign = 'center'; c.textBaseline = 'middle';
+  const y = yFeet - 82 - Math.sin(t * 2.4) * 2.4;
+  const a = .72 + .28 * Math.sin(t * 3.6);
+  c.shadowColor = '#ffd24a'; c.shadowBlur = 8;
+  c.fillStyle = `rgba(255,246,204,${a})`;
+  c.fillText('원초의 균열 각성 ✨', x, y);
+  c.restore();
+}
 function drawHeroSprite(c, raceId, img, pal, t, pose) {
   const skinId = pose.skinId || equippedSkinFor(raceId);
   const drawImg = pose.drawPose ? skinDrawSprite(skinId) : null;
@@ -5935,6 +6145,12 @@ function drawHeroSprite(c, raceId, img, pal, t, pose) {
   for (const sl of ['weapon', 'armor', 'gloves', 'boots', 'shield']) topLv = Math.max(topLv, glowLvOf(pose, sl));
   const topGd = topLv >= 4 ? glowForLv(topLv) : null;
   const topPulse = topGd ? (.72 + .28 * Math.sin(t * (topLv >= 5 ? 5.2 : 3.6))) : 0;
+
+  /* v11(motion): 2차 움직임 뒤쪽 레이어 (날개/망토/부스터 잔상) */
+  if (!pose.noFollow) drawSecondaryMotion(c, raceId, pal, t, pose, offX, offY, bodyRot, w, h, false);
+
+  /* v11: 레전드 5부위 풀세트 황금 오라 — 캐릭터 뒤쪽 */
+  if (pose.legendFull) drawLegendAura(c, raceId, pal, t, pose, w, h, offX, offY, bodyRot, false);
 
   /* 실루엣 외곽 발광 (+4 화이트 / +5 퍼플) — 캐릭터 뒤쪽 */
   const sil = topGd ? (drawFront ? (skinSilhouette(skinId, topGd.col, true) || skinSilhouette(skinId, topGd.col)) : skinSilhouette(skinId, topGd.col)) : null;
@@ -6025,6 +6241,12 @@ function drawHeroSprite(c, raceId, img, pal, t, pose) {
     drawGlowOrb(c, -15, -31, gd, t, 8, .5);
   }
   c.restore();
+
+  /* v11(motion): 2차 움직임 앞쪽 레이어 (깃털 티끌/차징 링/반동 스파크) */
+  if (!pose.noFollow) drawSecondaryMotion(c, raceId, pal, t, pose, offX, offY, bodyRot, w, h, true);
+
+  /* v11: 레전드 5부위 풀세트 황금 오라 — 캐릭터 앞쪽 광휘 */
+  if (pose.legendFull) drawLegendAura(c, raceId, pal, t, pose, w, h, offX, offY, bodyRot, true);
 
   /* v9: 활 발사 모션 오버레이 — 스킨별 활 앵커에서 실제 발사 각도(aimAngle)로 시위·에너지 화살·차지 링·머즐 스냅 */
   /* v11: *_draw 아트가 앞에 있으면 그 캔버스 크기·전용 앵커를 쓰고, 아트의 활/시위/화살은 그대로 둔다 */
@@ -6219,6 +6441,8 @@ function drawHero(c, raceId, x, yFeet, facing, t, pose) {
   const headY = shY - Math.cos(headA) * 8.6;
 
   drawSkinAura(c, raceId, pal, t, pose, hipY);
+  if (pose.legendFull) drawLegendAura(c, raceId, pal, t, pose, 68, 66, 0, 0, pose.bodyRot || 0, false);
+  if (!pose.noFollow) drawSecondaryMotion(c, raceId, pal, t, pose, 0, 0, 0, 64, 66, false);
   drawRimGlow(c, pal, shX, shY, hipY);
   /* v8: 일러스트 스킨 스프라이트 — 로드된 스킨이 있으면 벡터 대신 스프라이트(+발광 연출)로 렌더 */
   if (!pose.noSprite) {
@@ -6244,37 +6468,271 @@ function drawHero(c, raceId, x, yFeet, facing, t, pose) {
   } else if ((pose.shieldRaise || 0) > 0.05) {
     drawGuardArc(c, pal, shX, shY, pose.shieldRaise, t, shGl);
   }
+  if (!pose.noFollow) drawSecondaryMotion(c, raceId, pal, t, pose, 0, 0, 0, 64, 66, true);
+  if (pose.legendFull) drawLegendAura(c, raceId, pal, t, pose, 68, 66, 0, 0, pose.bodyRot || 0, true);
+  c.restore();
+}
+/* ===== v11(motion): 10프레임 리듬 루프 커브 =====
+   Pixelia 릴스 학습 노트 반영 — 32프레임식 급한 흔들림 대신 10스텝(10프레임) 루프를 기준으로
+   발 디딤(착지) → 반동(바운스) → 상승 → 정점 호흡이 매끄럽게 이어지고, 한 프레임만 튀는 급점프를 없앤다. */
+const LOOP10 = {
+  bob:    [-3.2, -1.6, 0.9, 2.2, 1.4, 0.0, -1.5, -2.3, -1.4, -0.2],   /* 0: 착지(최저) → 2~4: 반동·상승 → 5: 정점 호흡 → 7: 하강 */
+  lean:   [ 0.06, 0.03, -0.02, -0.05, -0.03, 0.0, 0.03, 0.05, 0.03, 0.01],
+  legA:   [ 0.86, 0.62, 0.20, -0.35, -0.78, -0.86, -0.60, -0.18, 0.36, 0.74],
+  legB:   [-0.86, -0.60, -0.18, 0.36, 0.74, 0.86, 0.62, 0.20, -0.35, -0.78],
+  kneeA:  [ 0.24, 0.55, 0.86, 0.62, 0.30, 0.22, 0.42, 0.78, 0.92, 0.58],
+  kneeB:  [ 0.22, 0.42, 0.78, 0.92, 0.58, 0.24, 0.55, 0.86, 0.62, 0.30],
+  idle:   [ 0.35, 0.12, 0.0, -0.10, -0.16, -0.14, -0.06, 0.04, 0.16, 0.30],   /* 대기: 정점 호흡이 길게 이어지는 10스텝 */
+  hair:   [ 0.0, 0.55, 0.86, 0.42, -0.22, -0.68, -0.55, -0.05, 0.42, 0.28],
+  cape:   [-0.42, 0.15, 0.70, 0.95, 0.55, -0.12, -0.62, -0.85, -0.50, -0.10],
+  wing:   [-0.85, -0.32, 0.36, 0.88, 0.62, 0.02, -0.58, -0.92, -0.55, -0.12]
+};
+/* 10프레임 배열을 Catmull-Rom 으로 이어 부드럽게 샘플링 — 프레임 경계에서도 속도가 끊기지 않는다 */
+function loop10At(arr, phase) {
+  const n = arr.length;
+  const u = ((((phase / (Math.PI * 2)) % 1) + 1) % 1) * n;
+  const i = Math.floor(u), f = u - i;
+  const p0 = arr[(i - 1 + n) % n], p1 = arr[i % n], p2 = arr[(i + 1) % n], p3 = arr[(i + 2) % n];
+  const f2 = f * f, f3 = f2 * f;
+  return 0.5 * ((2 * p1) + (-p0 + p2) * f + (2 * p0 - 5 * p1 + 4 * p2 - p3) * f2 + (-p0 + 3 * p1 - 3 * p2 + p3) * f3);
+}
+
+/* ===== v11(motion): 2차 움직임(Follow-through / Phase lag) — 0.08~0.14초 늦게 따라 출렁이는 보조 파츠 =====
+   솔라리스: 빛의 날개 잔상·깃털 흔들림 + 헤어/리본 스트림
+   녹투르나: 어둠의 망토/박쥐 날개 펄럭임 잔상 + 그림자 오라 파동
+   아이언코어: 견갑/부스터 추진 불꽃 맥동 + 활 당길 때 차징 에너지 링 & 반동 킥백 */
+function drawSecondaryMotion(c, raceId, pal, t, pose, offX, offY, bodyRot, w, h, front) {
+  if (!pose || (pose.alpha != null && pose.alpha < 0.9)) return;
+  const fw = pose.follow || {};
+  const mv = fw.move != null ? fw.move : (pose.bowMode === 'move' ? 1 : 0);
+  const spd = fw.speed || 0;
+  const dir = fw.dir || 1;
+  const amp = 0.35 + Math.min(1.1, spd) * 0.9 + (fw.dodge || 0) * 0.5 + (fw.air || 0) * 0.35;
+  const land = fw.landing || 0;
+  const landWave = land > 0 ? Math.sin(land * 16) * land : 0;       /* 착지 후 잔물결 — 본체보다 늦게 파동 */
+  const drawK = fw.draw || 0, charge = fw.charge || 0, rel = fw.release || 0;
+  const aura = (pal && (pal.aura || pal.glow)) || '#ffe9a8';
+  /* 각 파츠 위상차: 날개 0.12s · 망토/견갑 0.10s · 머리/리본 0.08s · 추진체 0.09s */
+  const lagW = t - 0.12, lagC = t - 0.10, lagH = t - 0.08, lagJ = t - 0.09;
+  const ww = w || 62, hh = h || 66;
+  c.save();
+  c.translate(offX || 0, offY || 0); c.rotate(bodyRot || 0);
+
+  if (raceId === 'angel') {
+    c.globalCompositeOperation = 'lighter';
+    const flap = loop10At(LOOP10.wing, lagW * 7.2 + (mv ? 0.4 : 0)) * (0.55 + 0.45 * amp);
+    if (!front) {
+      /* 빛의 날개 잔상 2겹 */
+      for (let layer = 0; layer < 2; layer++) {
+        const k = 1 - layer * 0.32, base = -hh * (0.56 - layer * 0.05);
+        const sweep = (0.5 + 0.5 * flap) * (0.22 + 0.18 * amp) + spd * 0.12 + landWave * 0.14;
+        c.save();
+        c.globalAlpha = (layer ? .32 : .5) * (0.7 + 0.3 * Math.sin(t * 3.1 + layer));
+        c.fillStyle = rgbaHex(layer ? '#fff6cc' : aura, .75);
+        c.shadowColor = '#ffe9a8'; c.shadowBlur = 10;
+        c.beginPath();
+        c.moveTo(-4 * dir, base);
+        c.quadraticCurveTo((-ww * 0.42 - sweep * 30) * dir, base - hh * 0.42 * k - sweep * 10, (-ww * 0.86 - sweep * 44) * dir, base - hh * 0.10 + sweep * 8);
+        c.quadraticCurveTo((-ww * 0.55) * dir, base + hh * 0.14, -4 * dir, base + 5);
+        c.closePath(); c.fill();
+        c.strokeStyle = rgbaHex('#ffffff', .6); c.lineWidth = 1.0;
+        for (let fth = 0; fth < 3; fth++) {
+          const a0 = base - 2 - fth * (hh * 0.08);
+          c.beginPath();
+          c.moveTo(-6 * dir, a0);
+          c.quadraticCurveTo((-ww * 0.4 - sweep * 18) * dir, a0 - hh * 0.14 * k + Math.sin(lagW * 9 + fth) * 2.2, (-ww * (0.72 - fth * 0.1) - sweep * 30) * dir, a0 - hh * 0.02 + Math.sin(lagW * 11 + fth * 1.7) * 3.2);
+          c.stroke();
+        }
+        c.restore();
+      }
+      /* 날개 끝에서 지연 출렁이는 깃털 */
+      for (let i = 0; i < 4; i++) {
+        const ph = (((lagW * 0.9 + i * 0.27) % 1) + 1) % 1;
+        const fx = (-ww * 0.55 - ph * 26 - spd * 8) * dir + Math.sin(lagW * 8 + i * 1.9) * 5;
+        const fy = -hh * (0.5 - i * 0.05) - ph * 16 + Math.cos(lagW * 6 + i) * 4 + landWave * 6;
+        c.save(); c.translate(fx, fy); c.rotate(Math.sin(lagW * 7 + i) * 0.9 - 0.4 * dir);
+        c.globalAlpha = (1 - ph) * 0.72;
+        c.fillStyle = rgbaHex('#fff8e0', .95); c.shadowColor = '#ffe9a8'; c.shadowBlur = 6;
+        c.beginPath(); c.ellipse(0, 0, 4.6, 1.7, 0, 0, Math.PI * 2); c.fill();
+        c.restore();
+      }
+      /* 헤어 / 리본 스트림 — 0.08초 지연 */
+      const hy = -hh * 0.80;
+      c.save(); c.globalAlpha = .7; c.lineCap = 'round';
+      for (let r = 0; r < 3; r++) {
+        const sway = loop10At(LOOP10.hair, lagH * 8.5 + r * 1.3) * (5 + spd * 5) + landWave * 4;
+        c.strokeStyle = rgbaHex(r === 1 ? '#ffffff' : aura, .6 - r * 0.12); c.lineWidth = 1.7 - r * 0.35;
+        c.shadowColor = '#ffe9a8'; c.shadowBlur = 5;
+        c.beginPath();
+        c.moveTo(-ww * 0.14 * dir, hy + r * 3);
+        c.quadraticCurveTo(-ww * 0.34 * dir - sway * 0.6, hy + 6 + r * 2, -ww * 0.5 * dir - sway - spd * 7 * dir, hy + 14 + r * 4 + Math.cos(lagH * 6 + r) * 3);
+        c.stroke();
+      }
+      c.restore();
+    } else {
+      /* 앞쪽: 지연 위상으로 반짝이는 깃털 티끌 */
+      for (let i = 0; i < 5; i++) {
+        const ph = (((lagW * 1.1 + i / 5) % 1) + 1) % 1;
+        const px = Math.sin(lagW * 5.5 + i * 2.2) * ww * 0.42;
+        const py = -hh * 0.15 - ph * hh * 0.95;
+        c.globalAlpha = Math.sin(ph * Math.PI) * .75;
+        c.fillStyle = '#fff6cc'; c.shadowColor = '#ffe9a8'; c.shadowBlur = 7;
+        c.beginPath(); c.arc(px, py, 1.3 + (i % 2) * 0.9, 0, Math.PI * 2); c.fill();
+      }
+    }
+  } else if (raceId === 'demon') {
+    const flapD = loop10At(LOOP10.wing, lagW * 7.8 + 1.1) * (0.55 + 0.5 * amp);
+    if (!front) {
+      const sweeps = (0.5 + 0.5 * flapD) * (0.22 + 0.2 * amp) + spd * 0.14 + landWave * 0.15;
+      /* 박쥐 날개 2겹 잔상 (어둠 + 그림자) */
+      for (let layer = 0; layer < 2; layer++) {
+        const k = 1 - layer * 0.35, base = -hh * (0.60 - layer * 0.06);
+        c.save();
+        c.globalAlpha = (layer ? .3 : .48) * (0.72 + 0.28 * Math.sin(t * 2.8 + layer * 1.4));
+        c.fillStyle = layer ? 'rgba(42,6,22,.85)' : 'rgba(122,18,48,.7)';
+        c.strokeStyle = rgbaHex('#ff6a9a', .55); c.lineWidth = 1.1;
+        c.shadowColor = '#ff4d8d'; c.shadowBlur = layer ? 3 : 8;
+        c.beginPath();
+        c.moveTo(-3 * dir, base);
+        c.quadraticCurveTo((-ww * 0.30 - sweeps * 20) * dir, base - hh * 0.48 * k - sweeps * 8, (-ww * 0.62 - sweeps * 34) * dir, base - hh * 0.30 * k);
+        c.lineTo((-ww * 0.50 - sweeps * 30) * dir, base - hh * 0.10 * k + sweeps * 4);
+        c.lineTo((-ww * 0.66 - sweeps * 36) * dir, base + hh * 0.02);
+        c.lineTo((-ww * 0.44 - sweeps * 24) * dir, base + hh * 0.04);
+        c.lineTo((-ww * 0.52 - sweeps * 28) * dir, base + hh * 0.18 + sweeps * 6);
+        c.quadraticCurveTo((-ww * 0.2) * dir, base + hh * 0.2, -3 * dir, base + 5);
+        c.closePath(); c.fill(); c.stroke();
+        c.restore();
+      }
+      /* 망토 꼬리 펄럭임 (10프레임 cape 커브 + 0.10s 지연) */
+      c.save();
+      const capePh = lagC * 6.6;
+      const capeSway = loop10At(LOOP10.cape, capePh) * (7 + spd * 8) + landWave * 5;
+      c.globalAlpha = .55; c.fillStyle = 'rgba(58,10,30,.78)';
+      c.strokeStyle = rgbaHex('#ff4d8d', .5); c.lineWidth = 1.2;
+      c.beginPath();
+      c.moveTo(-ww * 0.10 * dir, -hh * 0.62);
+      c.quadraticCurveTo(-ww * 0.42 * dir - capeSway * 0.5, -hh * 0.34, -ww * 0.56 * dir - capeSway - spd * 8 * dir, -hh * 0.10 + Math.sin(capePh) * 3);
+      c.quadraticCurveTo(-ww * 0.34 * dir - capeSway * 0.4, -hh * 0.03, -ww * 0.08 * dir, -hh * 0.12);
+      c.closePath(); c.fill(); c.stroke();
+      c.restore();
+      /* 그림자 오라 파동 (발밑에서 0.12초 늦게 퍼지는 이중 링) + 어두운 불티 */
+      c.globalCompositeOperation = 'lighter';
+      for (let r = 0; r < 2; r++) {
+        const ph = (((lagW * 0.75 + r * 0.5) % 1) + 1) % 1;
+        c.save(); c.globalAlpha = (1 - ph) * .5;
+        c.strokeStyle = rgbaHex(r ? '#b47cff' : '#ff4d8d', .8); c.lineWidth = 1.4; c.shadowColor = '#ff4d8d'; c.shadowBlur = 7;
+        c.beginPath(); c.ellipse(0, -1, 16 + ph * 26, 4.5 + ph * 7, 0, 0, Math.PI * 2); c.stroke();
+        c.restore();
+      }
+      for (let i = 0; i < 4; i++) {
+        const ph = (((lagW * .9 + i / 4) % 1) + 1) % 1;
+        const ex = Math.sin(lagW * 6 + i * 2.1) * (10 + (i % 2) * 6) - spd * 5 * dir;
+        const ey = -6 - ph * 36;
+        c.globalAlpha = Math.sin(ph * Math.PI) * .6;
+        c.fillStyle = i % 2 ? '#ff6a9a' : '#b47cff';
+        c.beginPath(); c.arc(ex, ey, 1.2 + (1 - ph) * 1.2, 0, Math.PI * 2); c.fill();
+      }
+    } else {
+      c.globalCompositeOperation = 'lighter';
+      for (let i = 0; i < 3; i++) {
+        const ph = (((lagW * .8 + i / 3) % 1) + 1) % 1;
+        c.globalAlpha = (1 - ph) * .45;
+        c.strokeStyle = rgbaHex('#ff4d8d', .7); c.lineWidth = 1.0;
+        c.beginPath(); c.ellipse(0, -hh * .45, 10 + ph * 14, 16 + ph * 12, 0, 0, Math.PI * 2); c.stroke();
+      }
+    }
+  } else if (raceId === 'armor') {
+    c.globalCompositeOperation = 'lighter';
+    const jet = (0.55 + 0.45 * loop10At(LOOP10.wing, lagJ * 11 + 0.7)) * (0.6 + 0.55 * amp);
+    if (!front) {
+      /* 등 뒤 부스터 2기 — 0.09초 지연 맥동 불꽃 */
+      for (let s = 0; s < 2; s++) {
+        const bx = (-ww * (0.20 + s * 0.06)) * dir, by = -hh * (0.52 + s * 0.03);
+        const len = (10 + 16 * jet + spd * 10 + (fw.dodge || 0) * 10) * (0.9 + 0.25 * Math.sin(lagJ * 18 + s * 2.1));
+        const flick = Math.sin(lagJ * 26 + s * 3.3) * 2.2;
+        c.save();
+        const g = c.createLinearGradient(bx, by, bx - dir * 6, by + len);
+        g.addColorStop(0, rgbaHex('#fff3c4', .85)); g.addColorStop(.35, rgbaHex('#ffc23a', .65)); g.addColorStop(1, rgbaHex('#ff7a1e', 0));
+        c.fillStyle = g; c.shadowColor = '#ffd24a'; c.shadowBlur = 8;
+        c.beginPath();
+        c.moveTo(bx - 3.4, by); c.lineTo(bx + 3.4, by);
+        c.quadraticCurveTo(bx + 2 + flick, by + len * .7, bx - dir * 2 + flick, by + len);
+        c.quadraticCurveTo(bx - 2 + flick, by + len * .6, bx - 3.4, by);
+        c.closePath(); c.fill();
+        c.restore();
+      }
+      /* 견갑 충격 링 (착지/회피 시 지연 확산) */
+      if (land > 0.02 || (fw.dodge || 0) > 0.02) {
+        const kk = Math.max(land, fw.dodge || 0);
+        c.save(); c.globalAlpha = kk * .55;
+        c.strokeStyle = rgbaHex('#ffd24a', .85); c.lineWidth = 1.6; c.shadowColor = '#ffd24a'; c.shadowBlur = 8;
+        c.beginPath(); c.ellipse(0, -hh * .48, 12 + (1 - kk) * 20, 5 + (1 - kk) * 8, 0, Math.PI * 1.05, Math.PI * 1.95); c.stroke();
+        c.restore();
+      }
+    } else {
+      /* 차징 에너지 링 (활 당기기) */
+      if (drawK > 0.02) {
+        const cg = Math.min(1, charge || drawK);
+        const rr0 = 16 - cg * 5 + Math.sin(t * 30) * 1.2;
+        c.save(); c.globalAlpha = .35 + .55 * cg;
+        c.strokeStyle = rgbaHex('#ffd24a', .85); c.lineWidth = 1.6; c.shadowColor = '#ffcc33'; c.shadowBlur = 7;
+        for (let i = 0; i < 3; i++) {
+          const a0 = t * (2.6 + i * .8) + i * 2.1;
+          c.beginPath(); c.arc(ww * 0.22 * dir, -hh * 0.48, rr0 - i * 3.2, a0, a0 + 1.0 + cg * 0.5); c.stroke();
+        }
+        c.restore();
+      }
+      /* 발사 반동 킥백 스파크 (지연 0.08s) */
+      if (rel > 0.02) {
+        const kk = clamp(rel, 0, 1);
+        for (let i = 0; i < 3; i++) {
+          const rr = 6 + (1 - kk) * 16 + i * 3;
+          c.globalAlpha = kk * .5;
+          c.strokeStyle = rgbaHex(i % 2 ? '#ffe066' : '#ff9a3a', .85); c.lineWidth = 1.4;
+          c.beginPath(); c.moveTo(-ww * 0.2 * dir - rr * dir, -hh * 0.5 + (i - 1) * 4); c.lineTo(-ww * 0.2 * dir - (rr + 8) * dir, -hh * 0.5 + (i - 1) * 6); c.stroke();
+        }
+      }
+    }
+  }
   c.restore();
 }
 function computeHeroPose(f, t) {
-  const breathe = Math.sin(t * 2.6 + (f.side === 'player' ? 0 : 1.5));
   const mb = f.anim.moveBlend || 0;
   const speedK = clamp(Math.abs(f.vel || 0) / 150, 0, 1.35);
   const idleLegs = [{ thigh: 0.14, knee: 0.06 }, { thigh: -0.12, knee: 0.08 }];
   const ph = f.anim.walk;
-  const s = Math.sin(ph);
+  /* v11(motion): 걷기 10프레임 루프 — 발 디딤(착지) → 반동 → 상승 → 정점 호흡 */
+  const stepA = loop10At(LOOP10.legA, ph), stepB = loop10At(LOOP10.legB, ph);
   const runLegs = [
-    { thigh: 0.85 * s, knee: 0.2 + Math.max(0, Math.sin(ph + 1.3)) * 1.05 },
-    { thigh: -0.85 * s, knee: 0.2 + Math.max(0, Math.sin(ph + Math.PI + 1.3)) * 1.05 }
+    { thigh: 0.85 * stepA, knee: 0.2 + Math.abs(loop10At(LOOP10.kneeA, ph)) * 1.05 },
+    { thigh: 0.85 * stepB, knee: 0.2 + Math.abs(loop10At(LOOP10.kneeB, ph)) * 1.05 }
   ];
+  /* v11(motion): 대기 10프레임 루프 (약 2.4초 주기) — 정점에서의 호흡이 길게 이어진다 */
+  const idlePh = t * (Math.PI * 2 / 2.4) + (f.side === 'player' ? 0 : 1.2);
+  const idleBreath = loop10At(LOOP10.idle, idlePh) * 3.0;
+  const walkBob = loop10At(LOOP10.bob, ph) * 0.9 + 0.4;
+  const idleLean = loop10At(LOOP10.lean, idlePh) * 0.05;
+  const walkLean = loop10At(LOOP10.lean, ph) * 0.32;
+  /* 2차 움직임 위상차(0.08~0.14초) — 보조 파츠가 본체 리듬보다 살짝 늦게 따라 출렁인다 */
+  const lagWingPh = idlePh - 0.72, lagCapePh = idlePh - 0.55;
   const pose = {
     state: 'idle',
     legs: [
       { thigh: lerp(idleLegs[0].thigh, runLegs[0].thigh, mb), knee: lerp(idleLegs[0].knee, runLegs[0].knee, mb) },
       { thigh: lerp(idleLegs[1].thigh, runLegs[1].thigh, mb), knee: lerp(idleLegs[1].knee, runLegs[1].knee, mb) }
     ],
-    lean: lerp(0.02, 0.16 + speedK * 0.09, mb),
-    bob: lerp(breathe * 1.1, -Math.abs(Math.sin(ph)) * 3.4 + 1.2, mb),
+    lean: lerp(0.02 + idleLean, 0.16 + speedK * 0.09 + walkLean, mb),
+    bob: lerp(idleBreath, walkBob, mb),
     crouch: 0, headTilt: 0,
     aim: null, pull: 0, recoil: 0, bowGlow: 0, bowMode: mb > 0.5 ? 'move' : 'idle', drawPose: false, drawFade: 0,
     /* v9: 스프라이트용 실제 회전각·반동 밀림·피격 쉐이크·차지 */
-    bodyRot: (0.15 * clamp((f.vel || 0) * f.facing / 150, -1.25, 1.25) + 0.035 * Math.sin(ph)) * mb,
+    bodyRot: (0.15 * clamp((f.vel || 0) * f.facing / 150, -1.25, 1.25) + 0.085 * loop10At(LOOP10.lean, ph)) * mb,
     push: 0, shakeX: 0, charge: 0,
     flash: 0, alpha: 1,
     capeStream: lerp(0.26, 0.72 + speedK * 0.22, mb),
-    capeWave: Math.sin(t * lerp(4.2, 10.5, mb) + (f.side === 'player' ? 0 : 1.1)),
-    wingFlap: Math.sin(t * lerp(2.4, 8.5, mb) + (f.side === 'player' ? 0 : .9)),
-    shieldRaise: 0, sx: 1, sy: 1, backArmSwing: lerp(Math.sin(t * 2.6) * 0.05, Math.sin(ph) * 0.55, mb)
+    capeWave: lerp(loop10At(LOOP10.cape, lagCapePh), loop10At(LOOP10.cape, ph - 0.45), mb),
+    wingFlap: lerp(loop10At(LOOP10.wing, lagWingPh), loop10At(LOOP10.wing, ph - 0.55), mb),
+    shieldRaise: 0, sx: 1, sy: 1, backArmSwing: lerp(loop10At(LOOP10.lean, idlePh) * 0.18, loop10At(LOOP10.legB, ph) * 0.55, mb)
   };
   const yFeet = GROUND - f.jumpH;
   const aim = G ? aimPointFor(f) : null;
@@ -6290,8 +6748,10 @@ function computeHeroPose(f, t) {
     pose.aim = null; pose.pull = 0; pose.bowMode = 'aim'; pose.bowGlow = 0.2;
     /* 점프 상승 스트레치(sx 0.93 / sy 1.08) → 정점 → 하강 */
     const jk = clamp(f.jumpT / (f.jumpDur || 0.55), 0, 1);
-    const up = jk < 0.5 ? (1 - Math.pow(jk / 0.5, 2)) : 0;
-    pose.sx = 1 - 0.07 * up; pose.sy = 1 + 0.08 * up;
+    /* v11(motion): 상승 스트레치(세로 ↑) → 정점 → 하강(약한 스트레치) — cos² 커브로 경계에서도 매끄럽게 */
+    const up = jk < 0.5 ? Math.pow(Math.cos(jk * Math.PI), 2) : 0;
+    const fall = jk > 0.5 ? Math.pow(Math.sin((jk - 0.5) * Math.PI), 2) * 0.45 : 0;
+    pose.sx = 1 - 0.07 * up + 0.025 * fall; pose.sy = 1 + 0.09 * up + 0.03 * fall;
     pose.bodyRot = 0.03 + 0.07 * jk;
   } else if (f.windup > 0.02) {
     const w = clamp(f.windup / WINDUP, 0, 1);
@@ -6379,9 +6839,11 @@ function computeHeroPose(f, t) {
   }
   if (f.cc.stun > 0) { pose.lean += Math.sin(t * 30) * 0.06; pose.headTilt = Math.sin(t * 20) * 0.22; pose.bob += Math.sin(t * 30) * 1; }
   if (f.anim.landing > 0) {
-    /* 착지 순간 스쿼시 (sx 1.10 / sy 0.88) */
+    /* v11(motion): 착지 스쿼시(가로 ↑·세로 ↓) → 탄성 복귀 → 대기 — 먼지 링(addDust/addRing)과 같은 리듬 */
     const k = clamp(f.anim.landing / 0.18, 0, 1);
-    pose.sy *= (1 - 0.12 * k); pose.sx *= (1 + 0.10 * k); pose.crouch += 2.4 * k;
+    const impact = Math.pow(k, 0.72);
+    const rebound = Math.sin((1 - k) * Math.PI * 2) * 0.032 * (1 - k) * (1 - k);
+    pose.sy *= (1 - 0.13 * impact + rebound); pose.sx *= (1 + 0.11 * impact - rebound * 0.8); pose.crouch += 2.6 * impact;
   }
   if (f.cc.freeze > 0) { pose.flash = Math.max(pose.flash, 0.15); pose.alpha = 1; }
 
@@ -6403,6 +6865,22 @@ function computeHeroPose(f, t) {
   } else if (G && G.phase === 'round1win' && f.side === 'player') {
     victoryPose();
   }
+  /* v11(motion): 2차 움직임(Follow-through / Phase lag) 신호 — 0.08~0.14초 늦게 따라오는 보조 파츠용 */
+  const fw = pose.follow || (pose.follow = {});
+  fw.t = t;
+  fw.move = mb;
+  fw.speed = speedK * mb;
+  fw.dir = Math.sign(f.vel || 0) || f.facing;
+  fw.air = f.airborne ? 1 : 0;
+  fw.jumpK = f.airborne ? clamp(f.jumpT / (f.jumpDur || 0.55), 0, 1) : 1;
+  fw.landing = clamp((f.anim.landing || 0) / 0.22, 0, 1);
+  fw.dodge = f.dodgeT > 0 ? clamp(f.dodgeT / (DODGE_IFRAME + 0.06), 0, 1) : 0;
+  fw.dodgeDir = f.dodgeDir || 1;
+  fw.hit = clamp((f.anim.hit || 0) / 0.18, 0, 1);
+  fw.draw = (pose.state === 'draw' || pose.state === 'aim') ? clamp(pose.pull || 0, 0, 1.1) : 0;
+  fw.charge = (pose.state === 'draw' || pose.state === 'aim') ? clamp(pose.charge != null ? pose.charge : pose.pull || 0, 0, 1) : 0;
+  fw.release = pose.state === 'release' ? 1 : (pose.state === 'recover' ? clamp(1 - ((f.shotFx ? f.shotFx.t - BOW_REL_T : 0) / BOW_REC_T), 0, 1) : 0);
+  fw.stun = f.cc.stun > 0 ? 1 : 0;
   return pose;
 }
 function drawHeroPreview(cv, raceId, t, skinId) {
@@ -6419,12 +6897,14 @@ function drawHeroPreview(cv, raceId, t, skinId) {
   c.fillStyle = bg; c.fillRect(0, 0, 88, 88);
   c.fillStyle = rgbaHex('#000000', .5);
   c.beginPath(); c.ellipse(44, 80, 22, 5, 0, 0, Math.PI * 2); c.fill();
+  const pvPh = t * (Math.PI * 2 / 2.4);
   const pose = {
     state: 'idle', legs: [{ thigh: 0.14, knee: 0.06 }, { thigh: -0.12, knee: 0.08 }],
-    lean: 0.02, bob: Math.sin(t * 2.6) * 1.1, crouch: 0, headTilt: 0,
-    aim: null, pull: 0, recoil: 0, bowMode: 'idle', flash: 0, alpha: 1,
-    capeStream: 0.3, capeWave: Math.sin(t * 4.2), wingFlap: Math.sin(t * 2.4), shieldRaise: 0, sx: 1, sy: 1, backArmSwing: Math.sin(t * 2.6) * .05,
-    skinId: skinId || equippedSkinFor(raceId), glowMap: playerGlowMap()
+    lean: 0.02 + loop10At(LOOP10.lean, pvPh) * 0.05, bob: loop10At(LOOP10.idle, pvPh) * 3.0, crouch: 0, headTilt: 0,
+    aim: null, pull: 0, recoil: 0, bowMode: 'idle', flash: 0, alpha: 1, bodyRot: 0, push: 0, shakeX: 0,
+    capeStream: 0.3, capeWave: loop10At(LOOP10.cape, pvPh - 0.55), wingFlap: loop10At(LOOP10.wing, pvPh - 0.72), shieldRaise: 0, sx: 1, sy: 1, backArmSwing: loop10At(LOOP10.lean, pvPh) * 0.18,
+    skinId: skinId || equippedSkinFor(raceId), glowMap: playerGlowMap(),
+    follow: { t: t, move: 0, speed: 0, dir: 1, air: 0, jumpK: 1, landing: 0, dodge: 0, hit: 0, draw: 0, charge: 0, release: 0, stun: 0 }
   };
   drawHero(c, raceId, 42, 79, 1, t, pose);
 }
@@ -7219,6 +7699,7 @@ function drawFighter(c, f, t) {
   if (!f) return;
   const x = f.x, yFeet = GROUND - f.jumpH;
   const dead = f.hp <= 0 || f.down;
+  const legendFull = f.side === 'player' && legendFullActive();
   // grounded shadow (shrinks & fades with jump height)
   const jk = clamp(f.jumpH / 74, 0, 1);
   const shW = 20 * (1 - jk * 0.45), shA = 0.5 * (1 - jk * 0.6);
@@ -7235,7 +7716,7 @@ function drawFighter(c, f, t) {
       state: 'defeat', legs: [{ thigh: 1.2, knee: 1.75 }, { thigh: 0.9, knee: 1.65 }], lean: 0.48, bob: 0, crouch: 13, headTilt: 0.5,
       aim: null, pull: 0, bowMode: 'none', flash: 0, alpha: 0.92,
       capeStream: 0.04, capeWave: 0, wingFlap: 0, shieldRaise: 0, sx: 1, sy: 1, backArmSwing: 0.2,
-      skinId: f.skinId || equippedSkinFor(f.race), glowMap: f.side === 'player' ? playerGlowMap() : null
+      skinId: f.skinId || equippedSkinFor(f.race), glowMap: f.side === 'player' ? playerGlowMap() : null, legendFull
     };
     drawHero(c, f.race, x, yFeet, f.facing, t, pose);
     return;
@@ -7243,7 +7724,9 @@ function drawFighter(c, f, t) {
   const pose = computeHeroPose(f, t);
   pose.skinId = f.skinId || equippedSkinFor(f.race);
   pose.glowMap = f.side === 'player' ? playerGlowMap() : null;
+  pose.legendFull = legendFull;
   drawHero(c, f.race, x, yFeet, f.facing, t, pose);
+  if (legendFull) drawLegendAwakenLabel(c, x, yFeet, t);
   /* v5: 화이트 림 플래시 — 강타/크리/스킬 적중 순간 캐릭터 테두리가 하얗게 번짝 */
   if (f.anim.rim > 0) {
     const rk = clamp(f.anim.rim / 0.15, 0, 1);
@@ -7949,9 +8432,11 @@ document.addEventListener('click', (e) => {
     case 'testGlow5': testSetGlow(5); break;
     case 'testExp': testGrantExp(); break;
     case 'testGear': testGrantGear(); break;
+    case 'testLegendGear': testGrantLegendGear(); break;
     case 'settleFaction': testSettleFaction(); break;
     case 'hideFactionBanner': hideFactionBanner(); break;
     case 'gachaClose': closeGacha(); break;
+    case 'legendClose': closeLegendDrop(); break;
     case 'claimTier': claimTierReward(); break;
     case 'claimDaily': claimRankReward('daily'); break;
     case 'claimWeekly': claimRankReward('weekly'); break;
@@ -8336,6 +8821,8 @@ function equipSkin(id, silent) {
 }
 function buyGear(itemId) {
   const def = itemDef(itemId); if (!def) return;
+  /* v11: 레전드(+4 오어 전용) 장비는 상점 미판매 · 구매 불가 */
+  if (def.shopExcluded || def.nonSellable) { toast(`🌟 ${def.name} — +4 오어 전용 레전드 장비는 상점에서 판매하지 않습니다 (판매 불가)`, 'bad'); sfx('fail'); return; }
   if (def.priceDia) {
     if (state.diamond < def.priceDia) { toast(`💎 다이아가 부족합니다 (${fmtDia(def.priceDia)}💎 필요)`, 'bad'); sfx('fail'); return; }
     state.diamond -= def.priceDia; lsSet('diamond', state.diamond);
@@ -8354,8 +8841,17 @@ function buyGear(itemId) {
   if (currentTab === 'battle' && !G) renderLobby();
   return inst;
 }
+/* v11: 판매 불가 가드 — +4 오어 전용 레전드 장비는 상점 미판매·되팔기 불가 */
+function canSellItem(inst) { const def = inst ? itemDef(inst.itemId) : null; return !!(def && !def.nonSellable && !def.shopExcluded); }
+function sellItem(uid) {
+  const inst = state.inventory.find(it => it.uid === uid); if (!inst) return { ok: false, reason: 'missing' };
+  const def = itemDef(inst.itemId); if (!def) return { ok: false, reason: 'missing' };
+  if (def.nonSellable || def.shopExcluded) { toast(`🌟 판매 불가 — ${def.name}은(는) +4 오어 전용 레전드 장비라 되팔 수 없습니다`, 'bad'); sfx('fail'); return { ok: false, reason: 'nonSellable' }; }
+  return { ok: false, reason: 'noVendor' };
+}
 function gearShopPanelHtml() {
-  const list = ITEMS.filter(d => shopCat === 'all' || d.slot === shopCat);
+  /* v11: 레전드 전용 장비는 상점 전 탭(전체/활/방어구/장갑/부츠/방패)에서 제외 */
+  const list = ITEMS.filter(d => !d.shopExcluded && (shopCat === 'all' || d.slot === shopCat));
   const cards = list.map(d => {
     const set = d.set ? SETS[d.set] : null;
     const own = state.inventory.filter(it => it.itemId === d.id).length;
@@ -8371,10 +8867,10 @@ function gearShopPanelHtml() {
     </div>`;
   }).join('');
   return `<div class="panel">
-    <div class="panel-title">🛒 장비 상점 <small>전 부위 ${ITEMS.length}종 · 일반→신화 5티어 · 구매 즉시 인벤토리에 개별 추가</small></div>
+    <div class="panel-title">🛒 장비 상점 <small>전 부위 ${SHOP_ITEMS_COUNT}종 · 일반→신화 5티어 · 구매 즉시 인벤토리에 개별 추가</small></div>
     ${filterTabsHtml(shopCat, 'shopCat', SHOP_SLOTS)}
     <div class="gs-list">${cards}</div>
-    <div class="hint-text">무기(활)·방어구·장갑·부츠·방패 모든 부위 판매 · 같은 세트 2/4/5피스 착용 시 세트 보너스 발동 · 최상위 신화 등급은 다이아 구매 · 구매한 장비는 [장비·설정] 탭 인벤토리에서 장착/해제/강화합니다.</div>
+    <div class="hint-text">무기(활)·방어구·장갑·부츠·방패 모든 부위 판매 · 같은 세트 2/4/5피스 착용 시 세트 보너스 발동 · 최상위 신화 등급은 다이아 구매 · 구매한 장비는 [장비·설정] 탭 인벤토리에서 장착/해제/강화합니다.<br><b style="color:#ffe066">🌟 레전드(+4 오어 0.001% 전용) 장비 5종은 상점 미판매·판매 불가</b> — 인벤토리에서 장착/해제만 가능합니다.</div>
   </div>`;
 }
 function renderShop() {
@@ -9116,6 +9612,8 @@ function init() {
     /* v8 */ SKIN_SPRITES, skinSprite, preloadSkinSprites, testGrantResources, testSetGlow,
     /* v9 */ bowAnchorWorld, bowOrigin, bowLaunchAngle, bowTriggerRelease, cdActive, startCountdown, BOW_ANCHOR,
     /* v11 */ SKIN_DRAW_IDS, SKIN_DRAW_SPRITES, skinDrawSprite, drawSpriteRect, SPRITE_DRAW_K, computeHeroPose, fighterDrawPoseActive, BOW_ANCHOR_DRAW,
+    /* v11 legend */ LEGEND_ITEM_IDS, LEGEND_SET_ID, LEGEND_DROP_P, LEGEND_DROP_ONLY_TIER, SHOP_ITEMS_COUNT, rollLegendDrop, testGrantLegendGear, legendEquippedCount, legendFullActive, showLegendDropOverlay, closeLegendDrop, drawLegendAura, sellItem, canSellItem,
+    /* v11 motion */ LOOP10, loop10At, drawSecondaryMotion,
     /* v10 */ ITEMS, ITEM_BY_ID, SETS, RARITY, SLOT_IDS, SLOT_LABEL, SHOP_SLOTS, STAT_ALLOC_DEFS, LEVEL_CAP,
     itemDef, itemEnh, itemNameOf, statsToCP, currentCP, expNeed, gainExp, allocStat, resetStats, claimMilestone, milestoneDefs, refreshMilestones,
     equipItem, unequipItem, buyGear, addItemInstance, getEquipped, equippedBowDef, equippedBowId, cpIfEquipped, activeSetInfo, equippedSetCounts, applySetBonuses,
