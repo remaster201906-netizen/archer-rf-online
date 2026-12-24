@@ -1,0 +1,364 @@
+{
+  "tests": [
+    {
+      "name": "GET /api/health 200 + service=aog-online",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "service": "aog-online"
+      }
+    },
+    {
+      "name": "GET /api/leaderboard 200 (초기 시드)",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "total": 4
+      }
+    },
+    {
+      "name": "GET /index.html 정적 서빙 200 (게임 페이지)",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "bytes": 564728
+      }
+    },
+    {
+      "name": "GET /net.js 정적 서빙 200",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "bytes": 20595
+      }
+    },
+    {
+      "name": "server_hello 수신",
+      "ok": true,
+      "detail": {
+        "v": "1.0.0"
+      }
+    },
+    {
+      "name": "A hello_ok · 신규 등록 LP=1200",
+      "ok": true,
+      "detail": {
+        "lp": 1200,
+        "rank": 5
+      }
+    },
+    {
+      "name": "A create → 6자리 방 코드 발급 (AOG-###)",
+      "ok": true,
+      "detail": "AOG-461"
+    },
+    {
+      "name": "B hello_ok · 신규 등록 LP=1100",
+      "ok": true,
+      "detail": {
+        "lp": 1100
+      }
+    },
+    {
+      "name": "A가 peerJoined 수신 (게스트 프로필)",
+      "ok": true,
+      "detail": {
+        "uid": "test-guest-b",
+        "nick": "게스트코라",
+        "race": "demon",
+        "bow": "apprentice",
+        "talicSum": 3,
+        "deck": [
+          "freeze",
+          "lightning",
+          "double",
+          "shield",
+          "haste"
+        ],
+        "lp": 1100,
+        "skin": "demon_blood",
+        "pvpWins": 0,
+        "pvpLosses": 0
+      }
+    },
+    {
+      "name": "B가 room(role=guest) + 호스트 프로필 수신",
+      "ok": true,
+      "detail": {
+        "uid": "test-host-a",
+        "nick": "호스트윤",
+        "race": "angel",
+        "bow": "apprentice",
+        "talicSum": 3,
+        "deck": [
+          "fireball",
+          "double",
+          "jumpshot",
+          "shield",
+          "haste"
+        ],
+        "lp": 1200,
+        "skin": "angel_solar",
+        "pvpWins": 0,
+        "pvpLosses": 0
+      }
+    },
+    {
+      "name": "없는 방 코드 → error no_room",
+      "ok": true,
+      "detail": "no_room"
+    },
+    {
+      "name": "A ready → B에게 릴레이 (from=host)",
+      "ok": true,
+      "detail": {
+        "from": "host"
+      }
+    },
+    {
+      "name": "B ready → A에게 릴레이 (from=guest)",
+      "ok": true,
+      "detail": {
+        "from": "guest"
+      }
+    },
+    {
+      "name": "서버 ping → pong (RTT 측정)",
+      "ok": true,
+      "detail": {
+        "rttMs": 1
+      }
+    },
+    {
+      "name": "호스트 start → 게스트 릴레이 (startAt/cdDur)",
+      "ok": true,
+      "detail": {
+        "startAt": 1798092522597,
+        "from": "host"
+      }
+    },
+    {
+      "name": "게스트 input 3건 → 호스트 릴레이 (dir/jump/skill)",
+      "ok": true,
+      "detail": {
+        "a1": {
+          "type": "input",
+          "dir": 1,
+          "seq": 1,
+          "ev": [
+            {
+              "k": "jump"
+            }
+          ],
+          "from": "guest",
+          "_recvAt": 1798092521847
+        },
+        "a2": {
+          "type": "input",
+          "dir": 1,
+          "seq": 2,
+          "ev": [
+            {
+              "k": "skill",
+              "slot": 0
+            }
+          ],
+          "from": "guest",
+          "_recvAt": 1798092521848
+        },
+        "a3": {
+          "type": "input",
+          "dir": 0,
+          "seq": 3,
+          "from": "guest",
+          "_recvAt": 1798092521848
+        }
+      }
+    },
+    {
+      "name": "state 25Hz 릴레이 (40/40 수신) · 평균 지연 0.48ms · 평균 501B",
+      "ok": true,
+      "detail": {
+        "received": 40,
+        "sent": 40,
+        "avgLatencyMs": 0.48,
+        "avgBytes": 501,
+        "rttNote": "same-process loopback"
+      }
+    },
+    {
+      "name": "서버 state 스로틀(30Hz) 동작 — 버스트 드롭",
+      "ok": true,
+      "detail": {
+        "dropped": 119,
+        "maxStateHz": 30
+      }
+    },
+    {
+      "name": "report → 양쪽 rankUpdate 수신",
+      "ok": true,
+      "detail": {
+        "hostDelta": 12,
+        "guestDelta": -12
+      }
+    },
+    {
+      "name": "ELO 제로섬: hostDelta = -guestDelta",
+      "ok": true,
+      "detail": {
+        "hostDelta": 12,
+        "guestDelta": -12
+      }
+    },
+    {
+      "name": "LP 반영: host 1200→1212, guest 1100→1088",
+      "ok": true,
+      "detail": {
+        "hostLp": 1212,
+        "guestLp": 1088
+      }
+    },
+    {
+      "name": "전적 반영: host pvpWins+1 / guest pvpLosses+1",
+      "ok": true,
+      "detail": {
+        "hostTier": {
+          "min": 1200,
+          "code": "gold",
+          "name": "골드"
+        },
+        "guestTier": {
+          "min": 1000,
+          "code": "silver",
+          "name": "실버"
+        }
+      }
+    },
+    {
+      "name": "중복 report 멱등(추가 변동 없음)",
+      "ok": true,
+      "detail": {
+        "duplicate": true,
+        "lp": 1212
+      }
+    },
+    {
+      "name": "GET /api/leaderboard 에 실제 플레이어 LP·순위 반영",
+      "ok": true,
+      "detail": {
+        "host": {
+          "lp": 1212,
+          "rank": 5
+        },
+        "guest": {
+          "lp": 1088,
+          "rank": 6
+        },
+        "total": 7
+      }
+    },
+    {
+      "name": "JSON 파일 영속 저장 확인 (leaderboard.json)",
+      "ok": true,
+      "detail": {
+        "file": "/tmp/aog-srv-test-UeJ0Ff/leaderboard.json"
+      }
+    },
+    {
+      "name": "게스트 연결 종료 → 호스트 peerLeft",
+      "ok": true,
+      "detail": "guest_left"
+    },
+    {
+      "name": "같은 방 코드로 새 게스트 입장 (호스트 재알림)",
+      "ok": true,
+      "detail": {
+        "peer": "게스트세컨"
+      }
+    },
+    {
+      "name": "C quick → FIFO 큐 대기(queue in=true, pos=1)",
+      "ok": true,
+      "detail": {
+        "type": "queue",
+        "in": true,
+        "pos": 1,
+        "_recvAt": 1798092523667
+      }
+    },
+    {
+      "name": "D quick → FIFO 매칭 성사 (C=host, D=guest, 같은 방 코드)",
+      "ok": true,
+      "detail": {
+        "room": "AOG-643",
+        "cRole": "host",
+        "dRole": "guest"
+      }
+    },
+    {
+      "name": "매칭된 상대 프로필 교환",
+      "ok": true,
+      "detail": {
+        "cPear": "퀵D",
+        "dPeer": "퀵C"
+      }
+    },
+    {
+      "name": "퀵매치 방 state 릴레이 (C→D)",
+      "ok": true,
+      "detail": {
+        "from": "host"
+      }
+    }
+  ],
+  "ok": true,
+  "summary": {
+    "http": {
+      "health": 200,
+      "leaderboard": 200,
+      "players": 7
+    },
+    "roomCodeMatch": {
+      "code": "AOG-461",
+      "peerJoined": true,
+      "readyRelay": true,
+      "startRelay": true
+    },
+    "inputRelay": {
+      "sent": 3,
+      "received": 3
+    },
+    "stateRelay": {
+      "sent": 40,
+      "received": 40,
+      "avgLatencyMs": 0.48,
+      "avgBytes": 501,
+      "throttleDropped": 119
+    },
+    "ranking": {
+      "hostLp": 1212,
+      "guestLp": 1088,
+      "hostDelta": 12,
+      "zeroSum": true,
+      "file": "/tmp/aog-srv-test-UeJ0Ff/leaderboard.json"
+    },
+    "quickMatch": {
+      "matched": true,
+      "room": "AOG-643",
+      "cRole": "host",
+      "dRole": "guest"
+    },
+    "peerLeft": "guest_left",
+    "stats": {
+      "startedAt": 1798092521785,
+      "connections": 6,
+      "roomsCreated": 2,
+      "matches": 3,
+      "relayed": 48,
+      "relayedBytes": 19656,
+      "stateMsgs": 42,
+      "stateDropped": 119,
+      "reports": 1
+    }
+  }
+}

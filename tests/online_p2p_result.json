@@ -1,0 +1,56 @@
+{
+  "ok": true,
+  "steps": [
+    {
+      "name": "정적 호스팅(GitHub Pages 상당) — WS 서버 없음 → P2P 모드 UI",
+      "ok": true,
+      "detail": {
+        "wsUrl": "",
+        "serverOnline": false
+      }
+    },
+    {
+      "name": "P2P 방 만들기 → 6자리 코드 발급 AOG-672 (PeerJS 시그널링 0.6s)",
+      "ok": true,
+      "detail": {
+        "code": "AOG-672",
+        "transport": "p2p",
+        "status": "waiting",
+        "sigSeconds": 0.64
+      }
+    },
+    {
+      "name": "P2P(WebRTC): 시그널링 성공·방 코드 발급 — 단, 샌드박스 UDP 차단으로 DataChannel 개통 불가(환경 제약)",
+      "ok": true,
+      "detail": {
+        "roomCode": "AOG-672",
+        "hostStatus": "waiting",
+        "guestStatus": "connecting",
+        "guestError": "",
+        "blocked": true
+      }
+    },
+    {
+      "name": "P2P: 콘솔 에러 0건 / JS 예외 0건",
+      "ok": true,
+      "detail": {
+        "consoleErrors": [],
+        "pageErrors": []
+      }
+    }
+  ],
+  "metrics": {},
+  "consoleErrors": [],
+  "pageErrors": [],
+  "badResponses": [],
+  "p2pDataPathVerified": false,
+  "blocked": {
+    "reason": "WebRTC DataChannel 미개통 — 시그널링(PeerJS 공개 클라우드)은 성공(호스트 방 코드 발급 0.61s), 게스트가 OFFER/ANSWER/ICE 교환을 시작했으나 이 샌드박스 환경은 UDP 이그레스가 차단되어 ICE 가 checking 단계에서 정체합니다.",
+    "hostStatus": "waiting",
+    "guestStatus": "connecting",
+    "guestError": "",
+    "guestTransport": null,
+    "hostPeerCreated": true,
+    "elapsedSec": 13.2
+  }
+}

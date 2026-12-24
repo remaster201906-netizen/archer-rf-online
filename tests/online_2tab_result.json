@@ -1,0 +1,303 @@
+{
+  "ok": true,
+  "steps": [
+    {
+      "name": "호스트 페이지: WS 서버 자동 감지 + 온라인 탭 렌더",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "방 만들기 → 6자리 방 코드 발급 AOG-827",
+      "ok": true,
+      "detail": {
+        "code": "AOG-827",
+        "inviteLink": "http://127.0.0.1:51535/index.html?room=AOG-827",
+        "transport": "ws",
+        "status": "waiting"
+      }
+    },
+    {
+      "name": "초대 링크(?room=) 자동 입장 → 양쪽 방 상태(role/peer) 동기화",
+      "ok": true,
+      "detail": {
+        "hostPeer": {
+          "nick": "게스트김지현",
+          "race": "demon",
+          "lp": 1190,
+          "skin": "demon_frost"
+        },
+        "guestPeer": {
+          "nick": "호스트윤주성",
+          "race": "angel",
+          "lp": 1280,
+          "skin": "angel_solar"
+        },
+        "transport": "ws",
+        "guestTransport": "ws",
+        "rttHost": 5,
+        "rttGuest": 4
+      }
+    },
+    {
+      "name": "양쪽 READY → 3→2→1→FIGHT! 동시 카운트다운 (양쪽 모두 사전 대기 cdT<0 관찰, 시작 시각차)",
+      "ok": true,
+      "detail": {
+        "cdT_first": {
+          "host": [
+            -0.636,
+            -0.536,
+            -0.469
+          ],
+          "guest": [
+            -0.586,
+            -0.519,
+            -0.453
+          ]
+        },
+        "preDelaySeen": {
+          "host": true,
+          "guest": true
+        },
+        "fightStartSkewMs": 27.4,
+        "cdMinMax": {
+          "host": [
+            -0.636,
+            2.264
+          ],
+          "guest": [
+            -0.586,
+            2.297
+          ]
+        }
+      }
+    },
+    {
+      "name": "게스트 이동(→) → 호스트 시뮬레이션의 상대 위치·속도 실시간 반영",
+      "ok": true,
+      "detail": {
+        "hostEnemyX": [
+          524,
+          455
+        ],
+        "guestPlayerX_mirrored": [
+          116,
+          185
+        ],
+        "guestKeydownToHostMoveMs": 71
+      }
+    },
+    {
+      "name": "호스트 이동(←) → 게스트 화면의 상대(enemy) 위치 반영",
+      "ok": true,
+      "detail": {
+        "hostPlayerX": [
+          112,
+          46
+        ],
+        "guestEnemyX_mirrored": [
+          528,
+          594
+        ]
+      }
+    },
+    {
+      "name": "게스트 점프(W) → 호스트 sim·게스트 화면 모두 jumpH 상승",
+      "ok": true,
+      "detail": {
+        "hostEnemyMaxJumpH": 57,
+        "guestPlayerMaxJumpH": 38
+      }
+    },
+    {
+      "name": "게스트 스킬(1) → 호스트 권한 시전(쿨다운)·화살이 양쪽 화면에 실시간 반영",
+      "ok": true,
+      "detail": {
+        "hostEnemySkill0Cd": 10.92,
+        "hostProjectiles": [
+          "normal:player"
+        ],
+        "guestProjectiles": [
+          "normal:enemy"
+        ],
+        "hostPrjCount": 1,
+        "guestPrjCount": 1
+      }
+    },
+    {
+      "name": "게스트 활 발사 모션(draw→release shotFx) + 화살이 호스트·게스트 화면에 반영",
+      "ok": true,
+      "detail": {
+        "hostSawGuestShotFxAt": true,
+        "guestSawOwnShotFxAt": true,
+        "hostToGuestShotFxMs_inPage": 196,
+        "projectilesHost(host-frame)": [
+          "normal:enemy",
+          "normal:player"
+        ],
+        "projectilesGuest(guest-frame)": [
+          "normal:enemy",
+          "normal:player"
+        ]
+      }
+    },
+    {
+      "name": "실시간 2P 전투 스크린샷 캡처 (화살 비행 중, 세로 화면)",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "KO → 승패 확정: 호스트 G.result.win=true / 게스트 G.result.win=false",
+      "ok": true,
+      "detail": {
+        "hostResult": {
+          "win": true,
+          "label": "온라인 승리",
+          "reason": "KO 피니셔!"
+        },
+        "guestResult": {
+          "win": false,
+          "label": "온라인 패배",
+          "reason": "KO 피니셔!"
+        }
+      }
+    },
+    {
+      "name": "랭킹(LP) 변동 동기화: 호스트 +12 / 게스트 -12 (제로섬) · 서버 리더보드 반영",
+      "ok": true,
+      "detail": {
+        "hostLp": [
+          1280,
+          1292
+        ],
+        "guestLp": [
+          1190,
+          1178
+        ],
+        "serverHostLp": 1292,
+        "serverGuestLp": 1178,
+        "serverHostTier": {
+          "min": 1200,
+          "code": "gold",
+          "name": "골드"
+        },
+        "serverRank": [
+          5,
+          6
+        ],
+        "hostPvp": [
+          1,
+          0
+        ],
+        "guestPvp": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "결과 오버레이 표시 (호스트/게스트 서로 다른 승패 문구)",
+      "ok": true,
+      "detail": {
+        "hostOverlayTitle": "🏆 온라인 1:1 승리!",
+        "guestOverlayTitle": "온라인 1:1 패배…"
+      }
+    },
+    {
+      "name": "실시간 동기화 실측값 기록",
+      "ok": true,
+      "detail": {
+        "transport": "ws",
+        "serverUrl": "http://127.0.0.1:51535",
+        "rttHost_ms": 44,
+        "rttGuest_ms": 93,
+        "stateMsgsHostSent": 229,
+        "stateMsgsGuestRecv": 228,
+        "snapAvgBytesHost": 1025.2,
+        "inputMsgsGuestSent": 4,
+        "inputMsgsHostRecv": 4,
+        "fightWallSec": 9936.5,
+        "fightDurationInGameSec": 5.13,
+        "stateHzHost": 23.0,
+        "guestInputToHostMs": 71,
+        "hostToGuestShotFxMs": 196,
+        "fightStartSkewMs": 27.4
+      }
+    },
+    {
+      "name": "콘솔 에러 0건 / JS 예외 0건",
+      "ok": true,
+      "detail": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "badResponses": []
+      }
+    }
+  ],
+  "metrics": {
+    "server": {
+      "url": "http://127.0.0.1:51535",
+      "health": {
+        "ok": true,
+        "service": "aog-online",
+        "version": "1.0.0",
+        "serverTime": 1798092552842,
+        "rooms": 0,
+        "queued": 0,
+        "online": 0,
+        "uptimeSec": 0,
+        "stats": {
+          "startedAt": 1798092552732,
+          "connections": 0,
+          "roomsCreated": 0,
+          "matches": 0,
+          "relayed": 0,
+          "relayedBytes": 0,
+          "stateMsgs": 0,
+          "stateDropped": 0,
+          "reports": 0
+        }
+      }
+    },
+    "realtime": {
+      "transport": "ws",
+      "serverUrl": "http://127.0.0.1:51535",
+      "rttHost_ms": 44,
+      "rttGuest_ms": 93,
+      "stateMsgsHostSent": 229,
+      "stateMsgsGuestRecv": 228,
+      "snapAvgBytesHost": 1025.2,
+      "inputMsgsGuestSent": 4,
+      "inputMsgsHostRecv": 4,
+      "fightWallSec": 9936.5,
+      "fightDurationInGameSec": 5.13,
+      "stateHzHost": 23.0,
+      "guestInputToHostMs": 71,
+      "hostToGuestShotFxMs": 196,
+      "fightStartSkewMs": 27.4
+    },
+    "serverStatsAfter": {
+      "ok": true,
+      "service": "aog-online",
+      "version": "1.0.0",
+      "serverTime": 1798092569511,
+      "rooms": 1,
+      "queued": 0,
+      "online": 2,
+      "uptimeSec": 16,
+      "stats": {
+        "startedAt": 1798092552732,
+        "connections": 2,
+        "roomsCreated": 1,
+        "matches": 1,
+        "relayed": 274,
+        "relayedBytes": 243018,
+        "stateMsgs": 230,
+        "stateDropped": 1,
+        "reports": 1
+      }
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "badResponses": []
+}

@@ -1,0 +1,19 @@
+{
+  "name": "archer-rf-online-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "아처 오브 갓 × RF 실시간 온라인 1:1 WebSocket 서버 (방 코드 매칭 · 랜덤 퀵매치 · 릴레이 · 서버 권한 LP 랭킹)",
+  "main": "server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test_server.js",
+    "smoke": "node test_server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "ws": "^8.18.0"
+  }
+}
