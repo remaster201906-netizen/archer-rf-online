@@ -7740,9 +7740,11 @@ const BATTLE_ORE_DROP = {
 function rollBattleOre(profileKey) {
   const p = BATTLE_ORE_DROP[profileKey] || BATTLE_ORE_DROP.normalWin;
   if (Math.random() >= p.chance) return 0;
-  const r = Math.random(); let acc = 0;
-  for (const [t, w] of p.tiers) { acc += w; if (r < acc) return t; }
-  return p.tiers[p.tiers.length - 1][0];
+  const r = Math.random(); let acc = 0; let tier = p.tiers[p.tiers.length - 1][0];
+  for (const [t, w] of p.tiers) { acc += w; if (r < acc) { tier = t; break; } }
+  /* v10: +4 오어는 금일 우승 종족만 — 비우승 종족 전투 보상에서는 +4 → +3 으로 대체 */
+  if (tier === 4 && !isFactionWinnerRace(state.race)) tier = 3;
+  return tier;
 }
 function mineIntervalMs() {
   const now = Date.now();
