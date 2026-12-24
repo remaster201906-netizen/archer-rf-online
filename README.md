@@ -44,7 +44,7 @@ v9(일러스트 스킨 12종 · 5단계 활 발사 모션 · `3→2→1→FIGHT!
 
 | 검증 | 결과 |
 |---|---|
-| `node server/test_server.js` (Node 20 · Express+ws 로컬 기동) | **34/34 PASS** — `/api/health` 200(`service=arc-rift-online`), 방 코드 `ARC-###` 발급·매칭·ready/start/input/state 릴레이·30Hz 스로틀·ELO 제로섬·JSON 영속·이탈 peerLeft·퀵매치 FIFO + **v11 봇 `botResult` LP (+10/+12/-5/0 하한, botReports 누적)** |
+| `node server/test_server.js` (Node 20 · Express+ws 로컬 기동) | **36/36 PASS** — `/api/health` 200(`service=arc-rift-online`), 방 코드 `ARC-###` 발급·매칭·ready/start/input/state 릴레이·30Hz 스로틀·ELO 제로섬·JSON 영속·이탈 peerLeft·퀵매치 FIFO + **v11 봇 `botResult` LP (+10/+12/-5/0 하한, botReports 누적)** |
 | Playwright **원탭 자동 매칭 E2E** `tests/test_automatch.py` | **19/19 PASS** — ① WS 2탭 동시 클릭 → 실제 유저 자동 매칭(769ms, 같은 방 `ARC-###`, 자동 READY, 스냅샷 75개 동기화) ② 1탭 단독 → (0/10초)~(9/10초) 카운트다운 → **10.1s AI 봇 폴백**(“상대 발견!”) → HUD `AI 봇` 표시 → 승리 **`+10 LP ↑` 배지·게이지·서버 리더보드 1290 LP 반영** → 패배 `-5 LP ↓` ③ 정적 P2P 모드에서도 10s 후 봇 폴백 → FIGHT! · 콘솔/JS 에러 0 |
 | Playwright **2탭 동시 접속 (WS 서버 모드)** `tests/test_online_2tab.py` | **15/15 PASS** — 방 만들기(`ARC-###`) → 초대 링크 자동 입장 → READY → 동시 카운트다운(시작 편차 ~24ms) → 실시간 전투 → KO → LP +12/−12 제로섬 & 서버 리더보드 반영 → 콘솔/JS 에러 0 |
 | Playwright 2탭 (P2P 모드) `tests/test_online_p2p.py` | 시그널링(PeerJS 공개 클라우드) 성공·방 코드 0.6s 발급, 콘솔 에러 0 — **단 이 샌드박스는 UDP 이그레스가 차단되어 ICE 가 `checking` 에서 정체(DataChannel 미개통)**. 실제 기기에서는 검증 필요 (아래 한계 참고) |
@@ -68,7 +68,7 @@ v9(일러스트 스킨 12종 · 5단계 활 발사 모션 · `3→2→1→FIGHT!
 cd server
 npm install
 npm start            # PORT=8787 (기본) · GET /api/leaderboard · ws://localhost:8787/ws
-npm test             # 자동 검증 34 항목 (v11 봇 LP 포함)
+npm test             # 자동 검증 36 항목 (v11 봇 LP 포함)
 ```
 
 클라이언트에서 쓰는 법: 배포 후 `https://your-app.onrender.com/` 를 직접 열면 자동 감지(WS 모드), GitHub Pages 에서는 온라인 탭의 **WS 서버 주소** 칸에 `wss://your-app.onrender.com/ws` 를 저장하거나 `?ws=wss://your-app.onrender.com/ws` 로 엽니다. 자세한 배포 가이드는 [`server/README.md`](server/README.md).
